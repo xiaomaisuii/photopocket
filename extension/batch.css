@@ -1,0 +1,31 @@
+body { width: auto; }
+.batch-page { width: min(100%, 648px); margin: 0 auto; padding: 36px 18px; }
+.batch-header { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 19px; }
+.batch-header img { border-radius: 12px; }
+.batch-header h1 { font-size: 22px; letter-spacing: normal; }
+.batch-header p { margin-top: 4px; color: #4f625a; }
+.batch-header a { margin-left: auto; text-decoration: none; }
+.batch-card { margin-bottom: 14px; padding: 16px 18px; background: #fff; border: 1px solid #dbe8df; border-radius: 12px; }
+.batch-card fieldset { display: grid; gap: 12px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.batch-field { display: grid; gap: 6px; }
+.batch-field label, .batch-import label { font-weight: 650; }
+.batch-field textarea, .batch-field select { font: inherit; color: inherit; background: #f8faf7; border: 1px solid #d5e3d9; border-radius: 8px; padding: 8px 10px; }
+.batch-field textarea { width: 100%; min-height: 108px; resize: vertical; }
+.batch-page :is(a, input, select, textarea):focus-visible { outline: 2px solid #17684f; outline-offset: 2px; }
+.batch-help { color: #4f625a; font-size: 12px; line-height: 1.5; overflow-wrap: anywhere; }
+.batch-import { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+.batch-import input { width: 100%; max-width: 240px; font: inherit; }
+.batch-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.batch-task { display: grid; gap: 10px; }
+.batch-task-header { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.batch-task-summary { display: grid; gap: 8px; }
+.batch-task progress { width: 100%; accent-color: #15694e; }
+.batch-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; margin: 0; }
+.batch-metrics div { padding: 7px 8px; background: #f1f6f2; border-radius: 8px; }
+.batch-metrics dt { font-size: 12px; color: #4f625a; }
+.batch-metrics dd { margin: 1px 0 0; font-size: 17px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.batch-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.batch-actions:not(:has(button:not([hidden]))) { display: none; }
+.batch-actions .cancel { color: #973b32; background: #faeeec; }
+.batch-actions .cancel:hover:not(:disabled) { background: #f4dfdc; }
+.batch-error { color: #973b32; font-size: 12px; overflow-wrap: anywhere; }

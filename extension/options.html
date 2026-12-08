@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>下载设置 · 拾图</title>
+  <link rel="stylesheet" href="popup.css">
+  <link rel="stylesheet" href="options.css">
+  <script src="media.js" defer></script>
+  <script src="archive.js" defer></script>
+  <script src="output.js" defer></script>
+  <script src="options.js" defer></script>
+</head>
+<body>
+  <main class="options">
+    <header class="options-header">
+      <img src="icons/48.png" width="42" height="42" alt="">
+      <h1>拾图下载设置</h1>
+    </header>
+    <section class="media-access" aria-labelledby="media-access-title">
+      <h2 id="media-access-title">授权媒体站点</h2>
+      <p>打包 ZIP 或写入自选文件夹时，需要读取媒体文件。已授权的站点可重复使用。若照片来自其他域名，请授权本次所需的站点。</p>
+      <button class="select-all" id="grant-cdn" type="button" hidden>授权 cdninstagram.com 媒体站点</button>
+      <div class="field" id="media-pending" hidden>
+        <p class="media-hosts" id="media-hosts"></p>
+        <button class="select-all" id="grant-media" type="button">授权本次所需的站点</button>
+      </div>
+      <p id="media-check" class="status" role="status"></p>
+      <p id="media-feedback" class="status" role="status"></p>
+    </section>
+    <form id="preferences">
+      <fieldset id="fields" disabled>
+        <div class="field">
+          <label for="destination">保存位置</label>
+          <select id="destination">
+            <option value="downloads">Chrome 下载位置</option>
+            <option value="directory">自选文件夹</option>
+          </select>
+          <div id="local-controls" class="field" hidden>
+            <p id="local-status" role="status">尚未选择文件夹。</p>
+            <div class="inline-actions">
+              <button class="select-all" id="choose-directory" type="button">选择文件夹…</button>
+              <button class="select-all" id="grant-directory" type="button" hidden>重新授权文件夹</button>
+            </div>
+          </div>
+          <button class="select-all" id="chrome-downloads" type="button">打开 Chrome 下载位置设置 ↗</button>
+        </div>
+        <div class="field">
+          <label for="folder">下载子目录</label>
+          <input id="folder" type="text" maxlength="100" spellcheck="false" aria-describedby="folder-help">
+          <p id="folder-help">可用 / 建立多层目录。留空时直接保存到所选位置。</p>
+        </div>
+        <div class="field">
+          <label for="layout">文件夹整理方式</label>
+          <select id="layout">
+            <option value="profile">博主主页按账号和帖子分组</option>
+            <option value="post">只按帖子分组</option>
+            <option value="flat">所有媒体放在同一目录</option>
+            <option value="custom">自定义分组</option>
+          </select>
+          <div id="group-controls" class="field" hidden>
+            <div class="group-controls" id="groups"></div>
+            <p>按所选顺序建立最多三层文件夹。缺少作者或日期时使用对应的 unknown 文件夹。</p>
+          </div>
+        </div>
+        <div class="field">
+          <label for="naming">文件命名方式</label>
+          <select id="naming">
+            <option value="original">保留原文件名</option>
+            <option value="sequence">帖子编号 + 三位序号</option>
+            <option value="prefixed">帖子编号 + 原文件名</option>
+            <option value="template">自定义命名模板</option>
+          </select>
+          <div id="template-controls" class="field" hidden>
+            <label for="template">命名模板</label>
+            <input id="template" type="text" maxlength="100" spellcheck="false" aria-describedby="template-help">
+            <p id="template-help"><code>{author}</code> 作者、<code>{date}</code> 发布日期、<code>{time}</code> 发布时间、<code>{downloadTime}</code> 下载时间（UTC）、<code>{type}</code> 媒体类型、<code>{mediaId}</code> 媒体 ID、<code>{code}</code> 帖子编号、<code>{index}</code> 序号、<code>{name}</code> 原文件名。扩展名会自动添加。缺少媒体 ID 时使用帖子编号。</p>
+          </div>
+        </div>
+        <div class="sample">
+          <label for="example">主页批量下载示例</label>
+          <output id="example"></output>
+        </div>
+        <div class="form-actions">
+          <button class="download" type="submit">保存设置</button>
+          <p id="feedback" class="status" role="status"></p>
+        </div>
+      </fieldset>
+    </form>
+  </main>
+</body>
+</html>

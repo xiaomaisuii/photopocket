@@ -1,0 +1,56 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+  color: #1b312b;
+  background: #f8faf7;
+  font-size: 13px;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { width: 382px; margin: 0; }
+button { font: inherit; cursor: pointer; }
+button:focus-visible, .tile:focus-within { outline: 2px solid #17684f; outline-offset: 3px; }
+button:disabled { cursor: default; }
+.brand { display: flex; align-items: center; gap: 12px; padding: 18px 18px 16px; background: #fff; border-bottom: 1px solid #e1eae3; }
+.brand-icon { border-radius: 12px; }
+h1, h2, p { margin: 0; }
+h1 { font-size: 20px; line-height: 1.15; letter-spacing: .06em; }
+.brand p { margin-top: 4px; color: #566a61; font-size: 12px; }
+.refresh { display: grid; place-items: center; width: 36px; height: 36px; margin-left: auto; padding: 0; border: 1px solid #dbe8df; border-radius: 10px; background: #f8faf7; color: #236652; }
+.refresh:hover:not(:disabled) { background: #e5f2e9; }
+.refresh:disabled { opacity: .5; }
+.batch-link { margin-left: auto; }
+.settings-link, .batch-link { white-space: nowrap; }
+.brand .refresh { margin-left: 0; }
+main { padding: 14px 18px; }
+.toolbar { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; }
+h2 { font-size: 14px; }
+.select-all { border: 0; border-radius: 8px; background: #e7f3eb; color: #21563f; font-size: 12px; font-weight: 650; padding: 6px 10px; }
+.select-all:hover:not(:disabled) { background: #d8ede1; }
+.select-all:disabled { opacity: .5; }
+.limit { color: #54665e; font-size: 12px; margin: 2px 0 10px; }
+.gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; max-height: 310px; min-height: 108px; overflow: auto; list-style: none; padding: 3px; margin: -3px; }
+.tile { display: block; aspect-ratio: 1; position: relative; border-radius: 10px; overflow: hidden; cursor: pointer; background: #e4eee7; }
+.tile img { width: 100%; height: 100%; object-fit: cover; display: block; color: #43574e; font-size: 11px; }
+.tile:has(input:checked)::after { content: ""; position: absolute; inset: 0; border: 2px solid #258565; border-radius: inherit; pointer-events: none; }
+.tile input { position: absolute; z-index: 1; top: 7px; right: 7px; width: 18px; height: 18px; margin: 0; accent-color: #136b50; cursor: pointer; }
+.empty { display: grid; justify-items: center; align-content: center; gap: 9px; min-height: 187px; border: 1px dashed #cbded0; border-radius: 14px; background: #eff5ef; text-align: center; padding: 16px; }
+.empty svg { color: #477d67; margin-bottom: 1px; }
+.empty p { color: #4c6358; font-size: 12px; line-height: 1.5; }
+.empty button { margin-top: 3px; }
+footer { padding: 12px 18px 16px; border-top: 1px solid #e1eae3; background: #fff; }
+.status { color: #4f625a; font-size: 12px; min-height: 16px; margin-bottom: 8px; line-height: 1.45; }
+.download { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 41px; gap: 8px; padding: 8px; border: 0; border-radius: 10px; color: white; background: #15694e; font-weight: 700; }
+.download:hover:not(:disabled) { background: #0e573f; }
+.download:disabled { background: #dbe9df; color: #456456; }
+.download-actions { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 7px; }
+.tile-type { position: absolute; bottom: 6px; left: 6px; border-radius: 5px; padding: 3px 6px; background: #173d30; color: white; font-size: 11px; }
+.photopocket-download-progress {
+  display: grid;
+  gap: 3px;
+  margin: 0 0 8px;
+  font-size: 12px;
+}
+.photopocket-download-progress p { margin: 0; }
+.photopocket-download-progress progress { width: 100%; accent-color: #17664f; }
+.photopocket-download-progress progress[hidden], #download-progress:not(:empty) ~ .status { display: none; }

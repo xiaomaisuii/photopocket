@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>链接批量下载 · 拾图</title>
+  <link rel="stylesheet" href="popup.css">
+  <link rel="stylesheet" href="batch.css">
+  <script src="media.js" defer></script>
+  <script src="media-sources.js" defer></script>
+  <script src="download-progress.js" defer></script>
+  <script src="profile-job.js" defer></script>
+  <script src="job-state.js" defer></script>
+  <script src="batch-runner.js" defer></script>
+  <script src="link-import.js" defer></script>
+  <script src="batch-controls.js" defer></script>
+  <script src="batch.js" defer></script>
+</head>
+<body>
+  <main class="batch-page">
+    <header class="batch-header">
+      <img src="icons/48.png" width="42" height="42" alt="">
+      <div>
+        <h1>链接批量下载</h1>
+        <p>保存公开或获授权的 Instagram 帖子和 Reels。</p>
+      </div>
+      <a class="select-all" href="options.html">下载设置</a>
+    </header>
+
+    <form class="batch-card" id="link-form">
+      <fieldset id="link-fields" disabled>
+        <div class="batch-field">
+          <label for="link-text">Instagram 链接</label>
+          <textarea id="link-text" rows="6" spellcheck="false" autocapitalize="off"
+            placeholder="https://www.instagram.com/p/…/&#10;https://www.instagram.com/reel/…/"
+            aria-describedby="link-help link-count"></textarea>
+          <p class="batch-help" id="link-help">每行一个链接。CSV 文件的链接可位于任意列。</p>
+        </div>
+        <div class="batch-import">
+          <label for="link-file">导入 TXT 或 CSV</label>
+          <input id="link-file" type="file" accept=".txt,.csv,text/plain,text/csv">
+        </div>
+        <p class="batch-help" id="import-feedback" role="status" hidden></p>
+        <p class="batch-help" id="link-count" role="status"></p>
+        <div class="batch-options">
+          <div class="batch-field">
+            <label for="link-media">媒体类型</label>
+            <select id="link-media">
+              <option value="all">照片和视频</option>
+              <option value="photo">仅照片</option>
+              <option value="video">仅视频</option>
+            </select>
+          </div>
+          <div class="batch-field">
+            <label for="link-format">下载方式</label>
+            <select id="link-format">
+              <option value="files">单独文件</option>
+              <option value="zip">ZIP 压缩包</option>
+            </select>
+          </div>
+        </div>
+        <button class="download" id="start-batch" type="submit" disabled>开始下载</button>
+      </fieldset>
+    </form>
+
+    <section class="batch-card batch-task" id="batch-task" aria-labelledby="task-heading">
+      <header class="batch-task-header">
+        <h2 id="task-heading">任务进度</h2>
+        <p class="batch-help" data-batch-status role="status">正在读取上次任务…</p>
+      </header>
+      <div class="batch-task-summary" data-batch-summary hidden>
+        <label data-batch-position for="batch-progress"></label>
+        <progress id="batch-progress" data-batch-progress value="0" max="1"></progress>
+        <label data-batch-media-position for="batch-media-progress" hidden></label>
+        <progress id="batch-media-progress" data-batch-media-progress max="1" value="0" hidden></progress>
+        <dl class="batch-metrics">
+          <div><dt>已保存</dt><dd data-batch-saved>0</dd></div>
+          <div><dt>下载中</dt><dd data-batch-queued>0</dd></div>
+          <div><dt>失败</dt><dd data-batch-failed>0</dd></div>
+          <div><dt>跳过</dt><dd data-batch-skipped>0</dd></div>
+        </dl>
+        <p class="batch-help" data-batch-detail role="status" hidden></p>
+      </div>
+      <div class="batch-actions">
+        <button class="select-all" type="button" data-batch-pause hidden>暂停</button>
+        <button class="select-all" type="button" data-batch-resume hidden>继续</button>
+        <button class="select-all" type="button" data-batch-retry hidden>重试失败项</button>
+        <button class="select-all cancel" type="button" data-batch-cancel hidden>取消任务</button>
+      </div>
+      <p class="batch-error" id="task-error" role="alert" hidden></p>
+    </section>
+  </main>
+</body>
+</html>

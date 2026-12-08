@@ -1,0 +1,200 @@
+const { downloadFolder } = PhotoPocketMedia;
+const { folderHandle, normalize, pathFor, validTemplate, PENDING_KEY, MEDIA_CDN, pendingOrigin } = PhotoPocketOutput;
+const form = document.getElementById("preferences");
+const fields = document.getElementById("fields");
+const destination = document.getElementById("destination");
+const folderInput = document.getElementById("folder");
+const layoutInput = document.getElementById("layout");
+const groupContainer = document.getElementById("groups");
+const namingInput = document.getElementById("naming");
+const templateInput = document.getElementById("template");
+const example = document.getElementById("example");
+const feedback = document.getElementById("feedback");
+const localStatus = document.getElementById("local-status");
+const grantDirectory = document.getElementById("grant-directory");
+const mediaPending = document.getElementById("media-pending");
+const grantMedia = document.getElementById("grant-media");
+const grantCdn = document.getElementById("grant-cdn");
+const mediaCheck = document.getElementById("media-check");
+const mediaFeedback = document.getElementById("media-feedback");
+const sample = { code: "AbC12", author: "photographer", date: "2025-03-12", time: "15:30:00", mediaId: "734" };
+const samplePhoto = { filename: "photo.jpg", kind: "photo" };
+const GROUP_LABELS = { "": "不分组", author: "作者", date: "发布日期", type: "媒体类型", post: "帖子" };
+let selectedFolder = null;
+let pendingOrigins = [];
+let mediaRefresh = 0;
+
+const groups = Array.from({ length: 3 }, (_, index) => {
+  const label = document.createElement("label");
+  label.textContent = `第 ${index + 1} 层`;
+  const select = document.createElement("select");
+  for (const [value, name] of Object.entries(GROUP_LABELS)) select.add(new Option(name, value));
+  label.append(select);
+  groupContainer.append(label);
+  return select;
+});
+
+function readForm() {
+  return {
+    destination: destination.value,
+    folder: downloadFolder(folderInput.value),
+    naming: namingInput.value,
+    template: templateInput.value.trim(),
+    groups: layoutInput.value === "custom" ? groups.map((group) => group.value).filter(Boolean) : null,
+    profileFolders: layoutInput.value === "profile",
+    postFolders: layoutInput.value === "profile" || layoutInput.value === "post"
+  };
+}
+
+function updateExample() {
+  const settings = readForm();
+  const local = settings.destination === "directory";
+  const custom = settings.naming === "template";
+  document.getElementById("local-controls").hidden = !local;
+  document.getElementById("chrome-downloads").hidden = local;
+  document.getElementById("group-controls").hidden = settings.groups === null;
+  document.getElementById("template-controls").hidden = !custom;
+  for (const group of groups) {
+    const otherGroups = groups.filter((item) => item !== group).map((item) => item.value);
+    for (const option of group.options) option.disabled = Boolean(option.value && otherGroups.includes(option.value));
+  }
+  if (settings.folder === null) example.textContent = "请输入有效的相对路径";
+  else if (custom && !validTemplate(settings.template)) example.textContent = "请输入有效的命名模板";
+  else example.textContent = `${local && selectedFolder ? `${selectedFolder.name}/` : ""}${pathFor(sample, samplePhoto, settings, "photographer", 2)}`;
+  return settings;
+}
+
+async function updateFolderStatus() {
+  const handle = selectedFolder;
+  const permission = handle ? await handle.queryPermission({ mode: "readwrite" }).catch(() => "denied") : "denied";
+  if (handle !== selectedFolder) return;
+  localStatus.textContent = !handle ? "尚未选择文件夹。" : permission === "granted" ? `已授权写入 ${handle.name}。` : `${handle.name} 需要重新授权。`;
+  grantDirectory.hidden = !handle || permission === "granted";
+  updateExample();
+}
+
+async function refreshMediaAccess() {
+  const refresh = ++mediaRefresh;
+  const { [PENDING_KEY]: pending } = await chrome.storage.session.get(PENDING_KEY);
+  const valid = Array.isArray(pending) ? pending.filter(pendingOrigin) : [];
+  const [cdnGranted, ...missing] = await Promise.all([
+    chrome.permissions.contains({ origins: [MEDIA_CDN] }),
+    ...valid.map(async (origin) => await chrome.permissions.contains({ origins: [origin] }) ? null : origin)
+  ]);
+  const outstanding = missing.filter(Boolean);
+  if (refresh !== mediaRefresh) return outstanding.length;
+  pendingOrigins = outstanding;
+  grantCdn.hidden = cdnGranted;
+  mediaPending.hidden = !pendingOrigins.length;
+  document.getElementById("media-hosts").textContent = pendingOrigins.map((origin) => new URL(origin).hostname).join("、");
+  mediaCheck.textContent = pendingOrigins.length ? `本次仍有 ${pendingOrigins.length} 个媒体站点待授权。`
+    : valid.length ? "本次所需的媒体站点均已授权。" : cdnGranted ? "cdninstagram.com 媒体站点已授权。" : "";
+  return pendingOrigins.length;
+}
+
+form.addEventListener("input", () => {
+  folderInput.setCustomValidity("");
+  templateInput.setCustomValidity("");
+  feedback.textContent = "";
+  updateExample();
+});
+
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const settings = updateExample();
+  if (settings.folder === null) {
+    folderInput.setCustomValidity("请输入相对于保存位置的目录名，不能使用绝对路径或 ..。");
+    folderInput.reportValidity();
+    return;
+  }
+  if (settings.naming === "template" && !validTemplate(settings.template)) {
+    templateInput.setCustomValidity("请检查模板中的占位符，文件名不能包含斜线等路径字符。");
+    templateInput.reportValidity();
+    return;
+  }
+  if (settings.destination === "directory" && !selectedFolder) {
+    feedback.textContent = "请先选择文件夹。";
+    return;
+  }
+  fields.disabled = true;
+  try {
+    await chrome.storage.local.set({ downloadSettings: normalize(settings) });
+    folderInput.value = settings.folder;
+    feedback.textContent = "设置已保存。";
+  } catch {
+    feedback.textContent = "设置保存失败，请重试。";
+  } finally {
+    fields.disabled = false;
+  }
+});
+
+document.getElementById("chrome-downloads").addEventListener("click", () => {
+  chrome.tabs.create({ url: "chrome://settings/downloads" });
+});
+
+document.getElementById("choose-directory").addEventListener("click", async () => {
+  if (typeof window.showDirectoryPicker !== "function") {
+    localStatus.textContent = "当前浏览器不支持选择文件夹，请使用 Chrome 下载位置。";
+    return;
+  }
+  try {
+    const handle = await window.showDirectoryPicker({ mode: "readwrite", id: "photo-pocket-downloads" });
+    selectedFolder = await folderHandle(handle);
+    await updateFolderStatus();
+  } catch (error) {
+    if (error.name !== "AbortError") localStatus.textContent = "文件夹访问失败，请重新选择一个可写文件夹。";
+  }
+});
+
+grantDirectory.addEventListener("click", async () => {
+  try {
+    await selectedFolder.requestPermission({ mode: "readwrite" });
+    await updateFolderStatus();
+  } catch {
+    localStatus.textContent = "文件夹授权失败，请重新选择文件夹。";
+  }
+});
+
+async function requestMediaAccess(button, origins) {
+  if (!origins.length) return;
+  button.disabled = true;
+  try {
+    const granted = await chrome.permissions.request({ origins });
+    const remaining = await refreshMediaAccess();
+    mediaFeedback.textContent = !granted ? "未授予全部站点访问权限。"
+      : remaining ? "已授权所选站点。请继续授权上方列出的站点。" : "可以返回 Instagram 重试。";
+  } catch {
+    mediaFeedback.textContent = "站点授权失败，请重试。";
+  } finally {
+    button.disabled = false;
+  }
+}
+
+grantCdn.addEventListener("click", () => requestMediaAccess(grantCdn, [MEDIA_CDN]));
+grantMedia.addEventListener("click", () => requestMediaAccess(grantMedia, pendingOrigins));
+
+chrome.storage.onChanged.addListener((changes, area) => {
+  if (area === "session" && PENDING_KEY in changes) {
+    mediaFeedback.textContent = "";
+    void refreshMediaAccess().catch(() => {});
+  }
+});
+
+async function initialize() {
+  const [stored, handle] = await Promise.all([
+    chrome.storage.local.get("downloadSettings"), folderHandle().catch(() => null)
+  ]);
+  const settings = normalize(stored.downloadSettings);
+  destination.value = settings.destination;
+  folderInput.value = settings.folder;
+  layoutInput.value = settings.groups ? "custom" : settings.profileFolders ? "profile" : settings.postFolders ? "post" : "flat";
+  groups.forEach((group, index) => { group.value = settings.groups?.[index] ?? ""; });
+  namingInput.value = settings.naming;
+  templateInput.value = settings.template;
+  selectedFolder = handle;
+  await updateFolderStatus();
+  fields.disabled = false;
+}
+
+initialize().catch(() => { feedback.textContent = "设置读取失败，请重新打开此页。"; });
+void refreshMediaAccess().catch(() => {});

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>拾图</title>
+  <link rel="stylesheet" href="popup.css">
+  <script src="download-progress.js" defer></script>
+  <script src="popup.js" defer></script>
+</head>
+<body>
+  <header class="brand">
+    <img class="brand-icon" src="icons/48.png" width="42" height="42" alt="">
+    <div>
+      <h1>拾图</h1>
+      <p>Instagram 照片下载</p>
+    </div>
+    <button class="select-all batch-link" id="batch-links" type="button">链接批量</button>
+    <button class="select-all settings-link" id="settings" type="button">下载设置</button>
+    <button class="refresh" type="button" id="refresh" aria-label="重新扫描" title="重新扫描">
+      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M20 7v5h-5M4 17v-5h5"/>
+        <path d="M6.1 7.6A7 7 0 0 1 18 6.4l2 5.6M4 12l2 5.6a7 7 0 0 0 11.9-1.2"/>
+      </svg>
+    </button>
+  </header>
+  <main>
+    <div class="toolbar" id="toolbar" hidden>
+      <h2 id="count">当前页媒体</h2>
+      <button class="select-all" type="button" id="select-all">取消全选</button>
+    </div>
+    <p id="limit" class="limit" hidden>当前显示最近收集的 200 张。</p>
+    <section id="empty" class="empty" aria-label="扫描结果">
+      <svg viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="6" y="8" width="36" height="32" rx="7"/>
+        <circle cx="17" cy="18" r="3"/>
+        <path d="m7 33 8-7a3 3 0 0 1 4 0l5 4 7-9a3 3 0 0 1 4.5 0l6 7"/>
+      </svg>
+      <h2 id="empty-title">正在扫描…</h2>
+      <p id="empty-copy">正在查找当前页已加载的照片。</p>
+      <button type="button" id="open-instagram" class="select-all" hidden>打开 Instagram ↗</button>
+    </section>
+    <ul class="gallery" id="gallery" aria-label="可下载媒体" hidden></ul>
+  </main>
+  <footer>
+    <div id="download-progress"></div>
+    <p id="status" class="status" role="status" aria-atomic="true">相册翻页后会继续收集照片。</p>
+    <div class="download-actions">
+    <button id="download" class="download" type="button" disabled>
+      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3v12m-5-5 5 5 5-5M5 16v4h14v-4"/>
+      </svg>
+      <span id="download-label">下载所选</span>
+    </button>
+    <button id="download-zip" class="select-all" type="button" disabled>打包 ZIP</button>
+    </div>
+  </footer>
+</body>
+</html>
