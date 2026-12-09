@@ -50,10 +50,21 @@ globalThis.PhotoPocketJob = (() => {
     const unique = new Map();
     for (const entry of raw.slice(0, cap * 2)) {
       if (typeof entry?.code !== "string" || !codePattern.test(entry.code) || !["post", "reel"].includes(entry.kind)) continue;
-      if (!unique.has(entry.code)) unique.set(entry.code, { code: entry.code, kind: entry.kind });
+      if (!unique.has(entry.code)) {
+        unique.set(entry.code, { code: entry.code, kind: entry.kind, ...(entry.provider === "meta" ? { provider: "meta" } : {}) });
+      }
       if (unique.size >= cap) break;
     }
     return [...unique.values()].slice(options.first - 1, options.last || undefined);
+  }
+
+  function publicationDate({ time, date = "" }, timeZone) {
+    if (typeof time !== "string" || !Number.isFinite(Date.parse(time))) return cleanDate(date);
+    const parts = new Intl.DateTimeFormat("en-CA", {
+      year: "numeric", month: "2-digit", day: "2-digit", timeZone
+    }).formatToParts(new Date(time));
+    const calendar = Object.fromEntries(parts.map(({ type, value }) => [type, value]));
+    return cleanDate(`${calendar.year}-${calendar.month}-${calendar.day}`);
   }
 
   function dateMatch(value, options) {
@@ -80,5 +91,5 @@ globalThis.PhotoPocketJob = (() => {
     };
   }
 
-  return { batchSource, normalizeOptions, entriesFrom, dateMatch, entryKey, batchSnapshot };
+  return { batchSource, normalizeOptions, entriesFrom, publicationDate, dateMatch, entryKey, batchSnapshot };
 })();

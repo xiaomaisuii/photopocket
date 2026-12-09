@@ -1,6 +1,7 @@
 (() => {
-  const { listPosts, postReport } = PhotoPocketProfileJob;
-  const { batchSource, normalizeOptions, entriesFrom } = PhotoPocketJob;
+  const { listPosts, discoverPosts, postReport } = PhotoPocketProfileJob;
+  const { batchSource, normalizeOptions, entriesFrom, dateMatch, publicationDate } = PhotoPocketJob;
+  const maxPosts = 20000;
   const { MAX_ITEMS, postReference } = PhotoPocketMedia;
   const { embeddedPost, readPhoto, readPostData, EMBEDDED_SCRIPTS,
     downloadStatus, downloadNeedsRefresh, RELOAD_DOWNLOAD_LABEL } = PhotoPocketMediaSources;
@@ -42,8 +43,14 @@
       if (task.view?.status === "paused") runAction(task, () => task.controller.resume());
       else startScan(task, defaults(task), false);
     });
+    task.auto = button(source.kind === "profile" ? "↓ 下载全部照片" : "自动加载后下载",
+      "photopocket-profile-action photopocket-load-action",
+      () => startScan(task, defaults(task), false, allMode(task)));
+    task.auto.title = source.kind === "profile"
+      ? "优先用 Meta 接口读取专业账号，其他情况在当前页自动加载"
+      : "自动下滑收集帖子，加载结束后回到原位置";
     task.config = button("批量选项", "photopocket-progress-action", () => openOptions(task));
-    task.toolbar.append(task.primary, task.config);
+    task.toolbar.append(task.primary, task.auto, task.config);
 
     task.panel = make("section", "", "photopocket-progress");
     task.panel.setAttribute("aria-label", "拾图批量下载");
@@ -59,8 +66,16 @@
     const actions = make("div", "", "photopocket-job-actions");
     task.pause = button("暂停", "photopocket-progress-action", () => runAction(task, () => task.controller.pause()));
     task.resume = button("继续", "photopocket-progress-action", () => runAction(task, () => task.controller.resume()));
-    task.retry = button("重试失败", "photopocket-progress-action", () => runAction(task, () => task.controller.retry()));
-    task.cancel = button("取消任务", "photopocket-progress-action", () => runAction(task, () => task.controller.cancel()));
+    task.retry = button("重试失败", "photopocket-progress-action", () => {
+      task.metaPosts = undefined;
+      runAction(task, () => task.controller.retry());
+    });
+    task.cancel = button("取消任务", "photopocket-progress-action", () => {
+      if (task.discovery) {
+        task.discovery.cancelled = true;
+        render(task, task.view);
+      } else runAction(task, () => task.controller.cancel());
+    });
     task.close = button("关闭", "photopocket-progress-action", () => { task.panel.hidden = true; });
     actions.append(task.pause, task.resume, task.retry, task.cancel, task.close);
     task.panel.append(heading, task.status, task.progress, task.mediaPosition, task.mediaProgress, task.counts, actions);
@@ -72,6 +87,14 @@
     });
     task.controller.restore().catch((reason) => error(task, reason.message));
     return task;
+  }
+
+  function allMode(task) {
+    return task.source.kind === "profile" ? "auto" : "scroll";
+  }
+
+  function sameProfile(task) {
+    return context === task && batchSource(location.href)?.key === task.source.key;
   }
 
   function defaults(task) {
@@ -88,14 +111,35 @@
     if (context && context !== task) return;
     const running = state.status === "running";
     const paused = state.status === "paused";
-    task.primary.disabled = running;
-    task.config.disabled = running;
+    const busy = Boolean(task.discovery || task.queueing);
+    task.primary.disabled = running || busy;
+    task.auto.disabled = running || paused || busy;
+    task.config.disabled = running || busy;
+    task.cancel.disabled = task.discovery?.cancelled === true;
+    task.cancel.textContent = task.discovery ? "停止加载" : "取消任务";
+    if (task.discovery) {
+      const { count, cancelled, mode } = task.discovery;
+      task.panel.hidden = false;
+      task.status.textContent = cancelled ? "正在停止加载…" : [
+        mode === "meta" ? "正在通过 Meta 接口加载" : "正在自动下滑加载",
+        `已找到 ${count} 条帖子`, task.discoveryNote
+      ].filter(Boolean).join(" · ");
+      task.progress.hidden = false;
+      task.progress.removeAttribute("value");
+      task.progress.setAttribute("aria-label", "正在加载主页帖子");
+      task.mediaPosition.hidden = task.mediaProgress.hidden = true;
+      task.counts.textContent = "";
+      task.pause.hidden = task.resume.hidden = task.retry.hidden = task.close.hidden = true;
+      task.cancel.hidden = false;
+      return;
+    }
     task.pause.hidden = !running;
     task.resume.hidden = !paused;
     task.cancel.hidden = !running && !paused;
     task.retry.hidden = running || paused || !state.failures;
     task.close.hidden = running || paused;
     task.progress.hidden = !state.total;
+    task.progress.setAttribute("aria-label", "已处理的帖子");
     task.progress.max = state.total || 1;
     task.progress.value = state.cursor || 0;
     if (state.status === "idle") {
@@ -106,7 +150,10 @@
     const labels = { running: "正在处理", paused: "已暂停", complete: "已处理", cancelled: "已取消" };
     const { saved = 0, queued = 0, failed = 0, skipped = 0 } = state.totals;
     const incomplete = state.failures ? ` · ${state.failures} 条需重试` : "";
-    task.status.textContent = `${labels[state.status] || ""} ${state.cursor} / ${state.total} 条帖子${state.detail ? `。 ${state.detail}` : ""}`;
+    task.status.textContent = [
+      `${labels[state.status] || ""} ${state.cursor} / ${state.total} 条帖子。`,
+      task.discoveryNote, state.detail
+    ].filter(Boolean).join(" ");
     renderBatch(task.mediaProgress, task.mediaPosition, state.totals);
     task.counts.textContent = `已保存 ${saved} · 下载中 ${queued} · 失败 ${failed} · 跳过 ${skipped}${incomplete}`;
   }
@@ -129,10 +176,12 @@
   }
 
   function rememberGrid(task, main) {
+    const links = [];
     for (const link of gridLinks(task, main)) {
       const permalink = link.getAttribute("href");
       const entry = postReference(permalink, location.href);
       if (!entry) continue;
+      links.push(permalink);
       const image = link.querySelector("img");
       const labels = [...link.querySelectorAll("svg[aria-label], svg title")].map((icon) =>
         icon.getAttribute("aria-label") || icon.textContent.trim());
@@ -145,6 +194,7 @@
           preview: item ? { ...item, author: task.source.owner } : previous?.preview });
       }
     }
+    return links;
   }
 
   async function readGridPost(entry, { signal, onEmbed } = {}) {
@@ -157,6 +207,16 @@
   }
 
   async function readBatchEntry(task, entry, signal) {
+    if (entry.provider === "meta") {
+      if (!task.metaPosts) {
+        const result = await readMetaPosts(task, maxPosts, () => sameProfile(task) && !signal.aborted);
+        if (result.reason === "cancelled") return postReport(null);
+        if (result.reason === "unconfigured") throw new Error("请在拾图下载设置中重新连接 Meta，再继续此任务。");
+        if (result.reason === "unsupported") throw new Error("Meta 当前无法读取这个主页，任务已暂停。");
+        task.metaPosts = result.posts;
+      }
+      return postReport(task.metaPosts.get(entry.code)?.data);
+    }
     const visible = task.seen.get(entry.code);
     const result = await readGridPost({ ...entry, permalink: visible?.permalink, carousel: visible?.carousel }, { signal });
     return postReport(result, task.view?.options?.media === "video" ? null : visible?.preview);
@@ -294,24 +354,143 @@
     task.cardHosts = hosts;
   }
 
-  async function startScan(task, input, manual) {
-    if (context !== task || task.view?.status === "running") return;
+  function gridViewport(task, main) {
+    let node = gridLinks(task, main).next().value?.parentElement || main;
+    for (; node && node !== document.body; node = node.parentElement) {
+      if (/^(?:auto|scroll)$/.test(getComputedStyle(node).overflowY)
+          && node.scrollHeight > node.clientHeight + 4) return node;
+    }
+    return document.scrollingElement;
+  }
+
+  function readMetaPosts(task, limit, running, onCount) {
+    return PhotoPocketMetaProfile.collect({
+      readPage: (cursor) => send("meta-profile", { key: task.source.key, pageUrl: location.href, cursor }),
+      limit, running, onCount
+    });
+  }
+
+  async function loadProfile(task, scanOptions, discovery) {
+    const main = document.querySelector("main, [role='main']");
+    const viewport = gridViewport(task, main);
+    if (!main || !viewport) throw new Error("当前页面没有可加载的帖子网格。");
+    const original = { top: viewport.scrollTop, left: viewport.scrollLeft, behavior: "instant" };
+    const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+    const onCount = (count) => {
+      discovery.count = count;
+      render(task, task.view);
+    };
+    try {
+      viewport.scrollTo({ ...original, top: 0 });
+      await wait(250);
+      return await discoverPosts({
+        read: () => listPosts(rememberGrid(task, main), scanOptions),
+        advance: () => {
+          const before = viewport.scrollTop;
+          viewport.scrollTo({ ...original, top: before + Math.max(1, Math.floor(viewport.clientHeight * 0.85)) });
+          const bottom = Math.ceil(viewport.scrollTop + viewport.clientHeight) >= viewport.scrollHeight - 4;
+          const loading = [...main.querySelectorAll("[aria-busy='true'], [role='progressbar'], svg[aria-label*='loading' i], svg[aria-label*='加载']")]
+            .some((node) => !node.closest("header, article, aside, [role='dialog']") && node.getClientRects().length > 0);
+          return { bottom, moved: viewport.scrollTop !== before, loading };
+        },
+        wait,
+        running: () => sameProfile(task) && !discovery.cancelled,
+        limit: scanOptions.limit,
+        onCount
+      });
+    } finally {
+      if (sameProfile(task)) viewport.scrollTo(original);
+    }
+  }
+
+  async function startScan(task, input, manual, mode = "loaded") {
+    if (context !== task || task.discovery || task.queueing || task.view?.status === "running") return;
     const options = normalizeOptions(input);
     if ((options.last && options.last < options.first) || (options.from && options.to && options.to < options.from)) {
       error(task, "范围结束值须大于或等于起始值。");
       return;
     }
-    task.scanOptions = options;
-    const entries = listPosts([...task.seen.values()].map(({ permalink }) => permalink), {
+    task.scanOptions = { ...options, mode, manual };
+    task.discoveryNote = "";
+    const scanOptions = {
       base: location.href, owner: task.source.owner, limit: options.last,
-      acceptReels: options.media !== "photo", allowOtherOwners: task.source.kind === "saved"
-    });
+      acceptReels: task.source.kind === "profile" || options.media !== "photo", allowOtherOwners: task.source.kind === "saved"
+    };
+    let entries;
+    if (mode === "loaded") {
+      entries = listPosts([...task.seen.values()].map(({ permalink }) => permalink), scanOptions);
+    } else {
+      const limit = Math.min(options.last || maxPosts, maxPosts);
+      const discovery = { count: 0, cancelled: false, mode: mode === "auto" ? "meta" : "scroll" };
+      task.discovery = discovery;
+      render(task, task.view);
+      let scanError;
+      try {
+        let result;
+        if (mode === "auto") {
+          result = await readMetaPosts(task, limit, () => sameProfile(task) && !discovery.cancelled, (count) => {
+            discovery.count = count;
+            render(task, task.view);
+          });
+          if (result.reason === "unconfigured" || result.reason === "unsupported") {
+            task.discoveryNote = result.reason === "unconfigured"
+              ? "尚未连接 Meta，本次使用网页加载。"
+              : "Meta 未提供该主页的数据，本次使用网页加载。";
+            discovery.mode = "scroll";
+            render(task, task.view);
+          } else {
+            task.metaPosts = result.posts;
+            entries = [...result.posts.values()].map(({ entry }) => entry);
+            task.discoveryNote = result.reason === "incomplete"
+              ? PhotoPocketMetaProfile.incomplete : "帖子列表来自 Meta 接口。";
+          }
+        }
+        if (discovery.mode === "scroll" && sameProfile(task) && !discovery.cancelled) {
+          result = await loadProfile(task, { ...scanOptions, limit }, discovery);
+          entries = result.entries;
+          if (result.reason === "stalled") task.discoveryNote += " 等待后续帖子超时，本次处理已找到的帖子。";
+        }
+        if (discovery.cancelled || result?.reason === "cancelled") {
+          scanError = `已停止加载 · 找到 ${discovery.count} 条帖子，下载尚未开始。`;
+        }
+        if (result?.reason === "limit" && limit < (options.last || Infinity)) {
+          task.discoveryNote += ` 本次已达到 ${limit} 条帖子的任务上限。`;
+        }
+      } catch (reason) {
+        scanError = discovery.cancelled ? "已停止加载，下载尚未开始。" : reason.message || "自动加载失败，请重试。";
+      } finally {
+        task.discovery = undefined;
+      }
+      if (!sameProfile(task)) return;
+      render(task, task.view);
+      if (scanError) {
+        error(task, scanError);
+        task.progress.hidden = task.mediaProgress.hidden = task.mediaPosition.hidden = true;
+        task.counts.textContent = "";
+        return;
+      }
+    }
     if (!entries.length) {
-      error(task, "当前主页还没有加载可处理的帖子。");
+      error(task, ["当前主页还没有可处理的帖子。", task.discoveryNote].filter(Boolean).join(" "));
       return;
     }
     if (manual) openSelection(task, entriesFrom(entries, options), options);
-    else await runAction(task, () => task.controller.start(entries, options));
+    else await queuePosts(task, entries, options);
+  }
+
+  async function queuePosts(task, entries, options) {
+    if (task.queueing) return;
+    task.queueing = true;
+    render(task, task.view);
+    try {
+      await task.controller.start(entries, options);
+    } catch (reason) {
+      task.queueing = false;
+      error(task, reason.message);
+      return;
+    }
+    task.queueing = false;
+    render(task, task.view);
   }
 
   function dialog(task, title) {
@@ -359,20 +538,24 @@
     const form = make("form", "", "photopocket-dialog-form");
     const media = select([["photo", "只下载照片"], ["video", "只下载视频"], ["all", "照片和视频"]], options.media);
     const format = select([["files", "分别保存文件"], ["zip", "分批打包 ZIP"]], options.format || "files");
+    const modes = [["scroll", "在当前页自动下滑"], ["loaded", "只处理已加载帖子"]];
+    if (task.source.kind === "profile") modes.unshift(["auto", "自动判断（优先使用 Meta 接口）"]);
+    const load = select(modes, options.mode || allMode(task));
     const first = input("number", options.first || 1);
     const last = input("number", options.last);
     const from = input("date", options.from);
     const to = input("date", options.to);
     const manual = input("checkbox");
+    manual.checked = options.manual === true;
     const feedback = make("p", "", "photopocket-dialog-status");
     feedback.setAttribute("role", "status");
     const actions = make("div", "", "photopocket-job-actions");
-    const submit = make("button", "处理已加载帖子", "photopocket-progress-action");
+    const submit = make("button", "开始处理", "photopocket-progress-action");
     submit.type = "submit";
     actions.append(button("关闭", "photopocket-progress-action", () => popup.close()), submit);
-    form.append(field("媒体", media), field("保存方式", format), field("从第几条开始", first),
-      field("到第几条结束", last), field("最早日期", from), field("最晚日期", to),
-      field("手动选择已加载帖子", manual), feedback, actions);
+    form.append(field("媒体", media), field("保存方式", format), field("加载方式", load), field("从第几条开始", first),
+      field("到第几条结束", last), field("最早发布日期", from), field("最晚发布日期", to),
+      field("加载后手动选择帖子", manual), feedback, actions);
     form.addEventListener("submit", (event) => {
       event.preventDefault();
       if (!event.isTrusted) return;
@@ -385,7 +568,7 @@
         return;
       }
       popup.close();
-      startScan(task, config, manual.checked);
+      startScan(task, config, manual.checked, load.value);
     });
     popup.append(form);
     popup.showModal();
@@ -394,10 +577,14 @@
   function openSelection(task, entries, options) {
     const popup = dialog(task, "选择要保存的帖子");
     const list = make("div", "", "photopocket-selection");
-    const checks = entries.map((entry, index) => {
+    const choices = entries.flatMap((entry, index) => {
+      const data = entry.provider === "meta" ? task.metaPosts?.get(entry.code)?.data : null;
+      const date = data ? publicationDate(data) : "";
+      if (dateMatch(date, options) === "skip") return [];
       const check = input("checkbox");
-      const row = field(`第 ${index + options.first} 条 · ${entry.code}`, check);
-      const url = task.seen.get(entry.code)?.preview?.url;
+      const title = [`第 ${index + options.first} 条`, date, entry.code].filter(Boolean).join(" · ");
+      const row = field(title, check);
+      const url = data?.items.find((item) => item.kind === "photo")?.url || task.seen.get(entry.code)?.preview?.url;
       if (url) {
         const image = make("img");
         image.loading = "lazy";
@@ -406,21 +593,22 @@
         row.prepend(image);
       }
       list.append(row);
-      return check;
+      return [{ check, entry }];
     });
     const actions = make("div", "", "photopocket-job-actions");
     const feedback = make("p", "", "photopocket-dialog-status");
     feedback.setAttribute("role", "status");
-    actions.append(button("全选", "photopocket-progress-action", () => checks.forEach((check) => { check.checked = true; })),
+    if (!choices.length) feedback.textContent = "所选日期内没有可处理的帖子。";
+    actions.append(button("全选", "photopocket-progress-action", () => choices.forEach(({ check }) => { check.checked = true; })),
       button("关闭", "photopocket-progress-action", () => popup.close()),
       button("下载所选帖子", "photopocket-progress-action", () => {
-        const selected = entries.filter((_, index) => checks[index].checked);
+        const selected = choices.filter(({ check }) => check.checked).map(({ entry }) => entry);
         if (!selected.length) {
           feedback.textContent = "请至少选择一条帖子。";
           return;
         }
         popup.close();
-        runAction(task, () => task.controller.start(selected, { ...options, first: 1, last: null }));
+        queuePosts(task, selected, { ...options, first: 1, last: null });
       }));
     popup.append(list, feedback, actions);
     popup.showModal();

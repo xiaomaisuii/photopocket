@@ -26,14 +26,39 @@ globalThis.PhotoPocketProfileJob = (() => {
     return [...entries.values()];
   }
 
+  async function discoverPosts({ read, advance, wait, running, limit = 20000, onCount }) {
+    const found = new Map();
+    let quiet = 0;
+    let waiting = 0;
+    const result = (reason) => ({ entries: [...found.values()], reason });
+    while (running()) {
+      const previous = found.size;
+      for (const entry of read()) {
+        if (!found.has(entry.code)) found.set(entry.code, entry);
+        if (found.size >= limit) break;
+      }
+      if (found.size !== previous) onCount?.(found.size);
+      if (found.size >= limit) return result("limit");
+
+      const { bottom, moved, loading } = advance();
+      const unchanged = found.size === previous && (bottom || !moved);
+      quiet = unchanged && !loading ? quiet + 1 : 0;
+      waiting = unchanged ? waiting + 1 : 0;
+      if (quiet >= 5) return result(bottom ? "end" : "stalled");
+      if (waiting >= 18) return result("stalled");
+      await wait(bottom || !moved ? 900 : 400);
+    }
+    return result("cancelled");
+  }
+
   function postReport(data, preview) {
     const photos = data?.items.map((item) => ({ ...item, author: data.author, date: data.date, time: data.time })) || [];
     const usedPreview = !photos.length && preview && !data?.unavailableVideo;
     if (usedPreview) photos.push(preview);
-    return { photos, date: data?.date, author: data?.author || preview?.author,
+    return { photos, date: data?.date, time: data?.time, author: data?.author || preview?.author,
       incomplete: !data?.complete, unavailableVideo: data?.unavailableVideo === true,
       preview: Boolean(usedPreview), unreadable: !data && !usedPreview };
   }
 
-  return { profileName, listPosts, postReport };
+  return { profileName, listPosts, discoverPosts, postReport };
 })();

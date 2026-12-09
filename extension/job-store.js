@@ -1,6 +1,6 @@
 globalThis.PhotoPocketJobStore = (() => {
   const { MAX_ITEMS, mediaUrl } = PhotoPocketMedia;
-  const { normalizeOptions, entriesFrom, dateMatch, entryKey, batchSnapshot } = PhotoPocketJob;
+  const { normalizeOptions, entriesFrom, publicationDate, dateMatch, entryKey, batchSnapshot } = PhotoPocketJob;
   const statePrefix = "photopocket-job:";
   const locks = new Map();
   const leaseDuration = 45000;
@@ -138,12 +138,12 @@ globalThis.PhotoPocketJobStore = (() => {
     const entry = queue[job.cursor];
     if (!entry || report.code !== entry.code || report.kind !== entry.kind) return false;
     const record = getRecord(job, entry);
-    const date = dateMatch(report.date, job.options);
+    const date = dateMatch(publicationDate(report), job.options);
     record.failed = 0;
     record.incomplete = (date === "match" && (report.incomplete === true
       || (job.options.media !== "photo" && report.unavailableVideo === true))) || date === "unknown";
     if (date === "unknown") job.detail = `帖子 ${entry.code} 的发布日期未能读取，可重试。`;
-    else if (report.unreadable) job.detail = `帖子 ${entry.code} 的网页未提供可下载媒体，可重试。`;
+    else if (report.unreadable) job.detail = `未能读取帖子 ${entry.code} 的可下载媒体，可重试。`;
     else if (report.preview === true) job.detail = `帖子 ${entry.code} 只读到了主页预览图。`;
     else if (record.incomplete) {
       job.detail = report.unavailableVideo ? `帖子 ${entry.code} 有视频未提供可直接保存的文件地址。`

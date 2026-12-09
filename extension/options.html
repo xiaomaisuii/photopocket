@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="popup.css">
   <link rel="stylesheet" href="options.css">
   <script src="media.js" defer></script>
+  <script src="meta-profile.js" defer></script>
   <script src="archive.js" defer></script>
   <script src="output.js" defer></script>
   <script src="options.js" defer></script>
@@ -27,6 +28,21 @@
       </div>
       <p id="media-check" class="status" role="status"></p>
       <p id="media-feedback" class="status" role="status"></p>
+    </section>
+    <section class="media-access" aria-labelledby="meta-discovery-title">
+      <h2 id="meta-discovery-title">Meta 专业账号接口</h2>
+      <p>连接后，批量下载会优先通过 Meta Business Discovery 读取商业或创作者主页。凭据仅保存在这次 Chrome 会话中。<a href="https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-user/business_discovery" target="_blank" rel="noopener noreferrer">Meta 接口和授权说明 ↗</a></p>
+      <form id="meta-discovery" class="field" autocomplete="off">
+        <label for="meta-account">发起查询的专业账号 ID</label>
+        <input id="meta-account" type="text" inputmode="numeric" pattern="[0-9]{5,30}" required>
+        <label for="meta-token">Facebook 用户访问令牌</label>
+        <input id="meta-token" type="password" spellcheck="false" maxlength="4096" required>
+        <div class="inline-actions">
+          <button class="select-all" id="connect-meta" type="submit">授权并保存</button>
+          <button class="select-all" id="clear-meta" type="button" hidden>清除凭据</button>
+        </div>
+      </form>
+      <p id="meta-feedback" class="status" role="status"></p>
     </section>
     <form id="preferences">
       <fieldset id="fields" disabled>

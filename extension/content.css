@@ -78,12 +78,15 @@ button.photopocket-profile-action:focus-visible, button.photopocket-progress-act
 
 .photopocket-profile-toolbar {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
   gap: 10px;
   margin: 12px 0 16px;
 }
 .photopocket-profile-toolbar button.photopocket-profile-action { margin: 0; }
+button.photopocket-load-action { background: #fff; color: #173d30; }
+button.photopocket-load-action:hover:not(:disabled) { background: #e5f3eb; }
 .photopocket-job-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 7px; }
 .photopocket-progress[hidden], .photopocket-progress [hidden] { display: none !important; }
 dialog.photopocket-dialog {
@@ -99,7 +102,7 @@ dialog.photopocket-dialog {
   font: 13px/1.5 system-ui, sans-serif;
 }
 dialog.photopocket-dialog::backdrop { background: #132f2590; }
-.photopocket-dialog > h2 { font-size: 18px; margin: 0 0 15px; }
+dialog.photopocket-dialog > h2 { color: #173d30; font-size: 18px; margin: 0 0 15px; }
 .photopocket-dialog-form { display: grid; gap: 10px; }
 .photopocket-dialog-field {
   display: flex;

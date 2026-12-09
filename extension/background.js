@@ -1,4 +1,4 @@
-importScripts("media.js", "profile-job.js", "job-state.js", "job-store.js", "archive.js", "output.js");
+importScripts("media.js", "profile-job.js", "job-state.js", "meta-profile.js", "job-store.js", "archive.js", "output.js");
 
 const { MAX_ITEMS, instagramPage } = PhotoPocketMedia;
 const { batchSource } = PhotoPocketJob;
@@ -61,6 +61,12 @@ chrome.runtime.onMessage.addListener((message, sender, respond) => {
   if (message.type === "photo-pocket:download-progress" && (extensionPopup || page)) {
     if (!Array.isArray(message.ids) || message.ids.length > MAX_ITEMS) return;
     transferStates(message.ids).then(respond, () => respond(null));
+    return true;
+  }
+  if (message.type === "photo-pocket:meta-profile" && page && source?.kind === "profile" && message.key === source.key) {
+    PhotoPocketMetaProfile.readPage(source.owner, message.cursor).then(respond, () => respond({
+      status: "error", error: "无法连接 Meta 接口，请稍后重试或在批量选项中选择自动下滑。"
+    }));
     return true;
   }
   if (message.type === "photo-pocket:batch" && (dashboard || page)) {

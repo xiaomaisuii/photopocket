@@ -2,11 +2,11 @@
   "manifest_version": 3,
   "minimum_chrome_version": "116",
   "name": "拾图 · Instagram 照片下载",
-  "version": "2.0.8",
+  "version": "2.0.9",
   "description": "保存 Instagram 照片和可用视频，按主页、收藏夹或链接批量下载并支持暂停续跑。",
   "permissions": ["activeTab", "downloads", "storage", "offscreen"],
   "host_permissions": ["https://www.instagram.com/*"],
-  "optional_host_permissions": ["https://*.cdninstagram.com/*", "https://*.fbcdn.net/*"],
+  "optional_host_permissions": ["https://*.cdninstagram.com/*", "https://*.fbcdn.net/*", "https://graph.facebook.com/*"],
   "background": { "service_worker": "background.js" },
   "options_ui": { "page": "options.html", "open_in_tab": true },
   "action": {
@@ -24,7 +24,7 @@
     },
     {
       "matches": ["https://www.instagram.com/*", "https://instagram.com/*"],
-      "js": ["media.js", "media-sources.js", "download-progress.js", "profile-job.js", "job-state.js", "batch-runner.js", "content.js", "stories.js", "profile.js"],
+      "js": ["media.js", "media-sources.js", "download-progress.js", "profile-job.js", "job-state.js", "meta-profile.js", "batch-runner.js", "content.js", "stories.js", "profile.js"],
       "css": ["content.css"]
     }
   ]

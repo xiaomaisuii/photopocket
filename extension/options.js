@@ -173,6 +173,65 @@ async function requestMediaAccess(button, origins) {
 grantCdn.addEventListener("click", () => requestMediaAccess(grantCdn, [MEDIA_CDN]));
 grantMedia.addEventListener("click", () => requestMediaAccess(grantMedia, pendingOrigins));
 
+const meta = PhotoPocketMetaProfile;
+const metaForm = document.getElementById("meta-discovery");
+const metaAccount = document.getElementById("meta-account");
+const metaToken = document.getElementById("meta-token");
+const connectMeta = document.getElementById("connect-meta");
+const clearMeta = document.getElementById("clear-meta");
+const metaFeedback = document.getElementById("meta-feedback");
+const metaOrigins = { origins: [meta.permission] };
+
+async function refreshMetaSettings() {
+  const { [meta.settingsKey]: settings } = await chrome.storage.session.get(meta.settingsKey);
+  const saved = meta.validSettings(settings);
+  clearMeta.hidden = !saved;
+  if (!saved) {
+    metaFeedback.textContent = "未配置 Meta。全量下载会在当前 Instagram 网页自动加载。";
+    return;
+  }
+  metaAccount.value = settings.id;
+  metaFeedback.textContent = await chrome.permissions.contains(metaOrigins)
+    ? "凭据已保存。首次查询时会验证权限和令牌。"
+    : "已保存凭据，请重新授权 Meta 站点。";
+}
+
+metaForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const settings = { id: metaAccount.value.trim(), token: metaToken.value.trim() };
+  if (!meta.validSettings(settings)) {
+    metaFeedback.textContent = "请检查专业账号 ID 和访问令牌。";
+    return;
+  }
+  connectMeta.disabled = clearMeta.disabled = true;
+  try {
+    if (await chrome.permissions.request(metaOrigins)) {
+      await chrome.storage.session.set({ [meta.settingsKey]: settings });
+      metaToken.value = "";
+      await refreshMetaSettings();
+    } else metaFeedback.textContent = "Meta 站点未获授权。";
+  } catch {
+    metaFeedback.textContent = "Meta 设置未能保存，请重试。";
+  } finally {
+    connectMeta.disabled = clearMeta.disabled = false;
+  }
+});
+
+clearMeta.addEventListener("click", async () => {
+  connectMeta.disabled = clearMeta.disabled = true;
+  try {
+    await chrome.storage.session.remove(meta.settingsKey);
+    metaAccount.value = metaToken.value = "";
+    await refreshMetaSettings();
+  } catch {
+    metaFeedback.textContent = "Meta 设置未能清除，请重试。";
+  } finally {
+    connectMeta.disabled = clearMeta.disabled = false;
+  }
+});
+
+void refreshMetaSettings().catch(() => { metaFeedback.textContent = "Meta 设置未能读取，请重试。"; });
+
 chrome.storage.onChanged.addListener((changes, area) => {
   if (area === "session" && PENDING_KEY in changes) {
     mediaFeedback.textContent = "";
