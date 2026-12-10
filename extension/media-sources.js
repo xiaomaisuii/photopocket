@@ -77,7 +77,7 @@ globalThis.PhotoPocketMediaSources = (() => {
       const index = itemIndex(node);
       parts.push(`${node.currentSrc || node.src || node.poster || "video"}@${Math.round(bounds.left)}:${index}`);
       const asset = item ? { ...item, index, bounds } : null;
-      slides.push({ asset, index });
+      slides.push({ asset, index, node, bounds });
       if (asset) items.push(asset);
       else unavailableVideo = true;
     }

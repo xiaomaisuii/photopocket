@@ -91,7 +91,7 @@ test("limits story routes and accumulated viewer media to the same story owner o
   assert.equal(stories.storyReference("https://lookalike.test/stories/photographer/123/"), null);
 });
 
-function scanFixture(path, assets, embedded) {
+function scanFixture(path, assets, embedded, { withoutArticle = false } = {}) {
   const href = `${origin}${path}`;
   const node = (attributes) => ({
     getAttribute: (name) => attributes[name] || null
@@ -102,19 +102,30 @@ function scanFixture(path, assets, embedded) {
   const buttons = [];
   const createElement = (tag) => {
     const element = {
-      dataset: {}, isConnected: true, addEventListener: (_, handler) => { element.onClick = handler; },
-      append() {}, remove() {}
+      dataset: {}, style: {}, isConnected: true, addEventListener: (_, handler) => { element.onClick = handler; },
+      setAttribute() {}, append() {}, remove() {}
     };
     if (tag === "button") buttons.push(element);
     return element;
   };
   const bounds = { left: 100, right: 500, top: 100, bottom: 500, width: 400, height: 400 };
+  const placement = [];
+  const mount = (host) => (element) => {
+    placement.push(host);
+    element.parentElement = host;
+  };
+  const mediaHost = {
+    clientLeft: 0, clientTop: 0, scrollLeft: 0, scrollTop: 0, classList: { add() {}, remove() {} },
+    getBoundingClientRect: () => bounds
+  };
+  mediaHost.append = mount(mediaHost);
   const media = assets.map((asset) => ({
     naturalWidth: 400, videoWidth: 400, querySelectorAll: () => [], getBoundingClientRect: () => bounds,
-    closest: () => null, ...asset
+    parentElement: mediaHost, closest: () => null, ...asset
   }));
   const article = {
-    tagName: "ARTICLE", querySelector: () => null, prepend() {},
+    tagName: withoutArticle ? "MAIN" : "ARTICLE", querySelector: () => null,
+    getBoundingClientRect: () => ({ left: 0, top: 0, right: 1280, bottom: 800, width: 1280, height: 800 }),
     querySelectorAll(selector) {
       if (selector === "img, video") return media;
       if (selector === "header a[href]") return [author];
@@ -122,7 +133,9 @@ function scanFixture(path, assets, embedded) {
       return [];
     }
   };
-  const main = { querySelectorAll: (selector) => selector === "article" ? [article] : [] };
+  article.prepend = mount(article);
+  mediaHost.parentElement = article;
+  const main = withoutArticle ? article : { querySelectorAll: (selector) => selector === "article" ? [article] : [] };
   let listener;
   let reloads = 0;
   const page = new URL(href);
@@ -152,9 +165,18 @@ function scanFixture(path, assets, embedded) {
     runtime,
     fixture,
     button: buttons[0],
-    buttons
+    buttons,
+    placement,
+    mediaHost
   };
 }
+
+test("a permalink without an article still mounts its actions beside the media", async () => {
+  const post = scanFixture("/p/XYZ/", [{ tagName: "IMG", currentSrc: `${cdn}/one.jpg` }], undefined, { withoutArticle: true });
+  assert.deepEqual(post.placement, [post.mediaHost]);
+  await post.request("photo-pocket:scan");
+  assert.deepEqual(post.placement, [post.mediaHost]);
+});
 
 test("a visible blob-only Reel reports unavailable video even if embedded data supplies a cover", async () => {
   const { request, button } = scanFixture("/reel/XYZ/", [{ tagName: "VIDEO", currentSrc: "blob:https://www.instagram.com/opaque" }], {

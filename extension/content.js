@@ -81,12 +81,37 @@
     button.title = "拾图已重载。刷新此页面后可重新提交下载。";
   }
 
-  function mountButtons(article, code) {
+  function mediaHost(article, slide) {
+    let host = slide.node.parentElement;
+    for (let node = host; node; node = node.parentElement) {
+      const box = node.getBoundingClientRect();
+      if (["left", "top", "right", "bottom"].every((edge) => Math.abs(box[edge] - slide.bounds[edge]) <= 12)) {
+        host = node;
+      }
+      if (node === article) break;
+    }
+    return host;
+  }
+
+  function removeButtons(control) {
+    control.positionedHost?.classList.remove("photopocket-media-anchor");
+    control.element.remove();
+  }
+
+  function mountButtons(article, code, detailed, slide) {
+    const host = detailed && slide && mediaHost(article, slide);
     let control = controls.get(article);
+    if (detailed && !host && article.tagName !== "ARTICLE") {
+      if (control) removeButtons(control);
+      controls.delete(article);
+      return;
+    }
     if (!control?.element.isConnected || control.code !== code) {
-      control?.element.remove();
+      if (control) removeButtons(control);
       const element = document.createElement("div");
       element.className = "photopocket-post-actions";
+      element.setAttribute("role", "group");
+      element.setAttribute("aria-label", "帖子下载");
       const primary = document.createElement("button");
       const all = document.createElement("button");
       control = { article, code, element, primary, all };
@@ -96,11 +121,35 @@
         button.addEventListener("click", (event) => submitPost(control, button, everything, event));
       }
       element.append(primary, all);
-      const layout = getComputedStyle(article);
-      const row = ["flex", "inline-flex"].includes(layout.display) && layout.flexDirection.startsWith("row");
-      const target = article.querySelector("header") || (row && article.lastElementChild) || article;
-      target.prepend(element);
       controls.set(article, control);
+    }
+
+    const { element } = control;
+    const layout = getComputedStyle(article);
+    const row = ["flex", "inline-flex"].includes(layout.display) && layout.flexDirection.startsWith("row");
+    const target = host || article.querySelector("header") || (row && article.lastElementChild) || article;
+    if (element.parentElement !== target || control.onMedia !== Boolean(host)) {
+      control.positionedHost?.classList.remove("photopocket-media-anchor");
+      control.positionedHost = null;
+      control.onMedia = Boolean(host);
+      element.className = host ? "photopocket-post-actions photopocket-post-actions--media" : "photopocket-post-actions";
+      if (host) {
+        if (getComputedStyle(host).position === "static") {
+          host.classList.add("photopocket-media-anchor");
+          control.positionedHost = host;
+        }
+        target.append(element);
+      } else {
+        element.style.left = element.style.top = element.style.maxWidth = "";
+        target.prepend(element);
+      }
+    }
+    if (host) {
+      const box = host.getBoundingClientRect();
+      const inset = 12;
+      element.style.left = `${Math.max(0, slide.bounds.left - box.left - host.clientLeft + host.scrollLeft) + inset}px`;
+      element.style.top = `${Math.max(0, slide.bounds.top - box.top - host.clientTop + host.scrollTop) + inset}px`;
+      element.style.maxWidth = `${Math.max(0, slide.bounds.width - inset * 2)}px`;
     }
     updateButtons(control);
   }
@@ -274,7 +323,8 @@
     return undefined;
   }
 
-  function scanArticle(article, code, reference, frame = readArticleFrame(article, code, reference?.kind === "reel")) {
+  function scanArticle(article, code, reference, detailed = false) {
+    const frame = readArticleFrame(article, code, reference?.kind === "reel");
     const info = metadata(article, location.href, code);
     const onPermalink = postCode(location.href) === code;
     const payload = onPermalink && frame.signature && embeddedPost(
@@ -310,7 +360,8 @@
       }
     }
     const slideIndex = onPermalink ? Number(new URL(location.href).searchParams.get("img_index")) : 0;
-    const active = (slideIndex > 0 && frame.slides.find(({ index }) => index === slideIndex) || frame.slides[0])?.asset;
+    const currentSlide = (slideIndex > 0 && frame.slides.find(({ index }) => index === slideIndex)) || frame.slides[0];
+    const active = currentSlide?.asset;
     const currentPhoto = active?.kind === "photo" ? (
       ordered(groups.get(code)).find((item) => item.key === photoKey(code, active))
         || { ...active, ...details, code, index: active.index || slideIndex || 1 }
@@ -322,9 +373,10 @@
       unavailableVideo: embedded?.complete !== true && (frame.unavailableVideo || embedded?.unavailableVideo === true) };
     states.set(code, state);
     if (groups.get(code)?.size || state.unavailableVideo || state.carousel) {
-      mountButtons(article, code);
+      mountButtons(article, code, detailed, currentSlide);
     } else {
-      controls.get(article)?.element.remove();
+      const control = controls.get(article);
+      if (control) removeButtons(control);
       controls.delete(article);
     }
     return state;
@@ -363,7 +415,7 @@
 
     const story = globalThis.PhotoPocketStories?.scan();
     if (story || /^\/stories(?:\/|$)/i.test(location.pathname)) {
-      for (const control of controls.values()) control.element.remove();
+      for (const control of controls.values()) removeButtons(control);
       controls.clear();
       return story || { photos: [], unavailableVideo: false };
     }
@@ -384,7 +436,7 @@
       const activeReference = reference || articleReference(modal);
       const article = detailedArticle(root, articles, activeReference.code);
       if (article) {
-        scanArticle(article, activeReference.code, activeReference);
+        scanArticle(article, activeReference.code, activeReference, true);
         activeNodes.add(article);
       }
     } else {
@@ -399,7 +451,7 @@
 
     for (const [node, control] of controls) {
       if (activeNodes.has(node)) continue;
-      control.element.remove();
+      removeButtons(control);
       controls.delete(node);
     }
 
