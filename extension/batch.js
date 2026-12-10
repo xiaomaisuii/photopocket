@@ -1,6 +1,6 @@
 (() => {
   const { parse } = PhotoPocketLinkImport;
-  const { readPostData } = PhotoPocketMediaSources;
+  const { readBatchPostData } = PhotoPocketMediaSources;
   const { postReport } = PhotoPocketProfileJob;
   const { isActive, mount } = PhotoPocketBatchControls;
   const { createController, MAX_ENTRIES } = PhotoPocketBatch;
@@ -33,7 +33,9 @@
   const controller = createController({
     key: "links", onState: updateState,
     readEntry: async (entry, signal) =>
-      postReport(await readPostData(entry, "https://www.instagram.com", { credentials: "include", signal, allowEmbed: true }))
+      postReport(await readBatchPostData(entry, "https://www.instagram.com", {
+        credentials: "include", signal, allowEmbed: true, photosOnly: state.options?.media === "photo"
+      }))
   });
 
   function updateState(next) {

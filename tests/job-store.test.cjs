@@ -14,7 +14,11 @@ function fixture() {
     tabs: { get: async (id) => ({ id }) },
     downloads: { search: async ({ id }) => downloads.has(id) ? [{ id, state: downloads.get(id) }] : [] }
   };
-  const context = vm.createContext({ URL, chrome });
+  let now = Date.now();
+  class FixtureDate extends Date {
+    static now() { return now; }
+  }
+  const context = vm.createContext({ URL, chrome, Date: FixtureDate });
   for (const file of ["media.js", "profile-job.js", "job-state.js", "job-store.js"]) {
     vm.runInContext(readFileSync(`extension/${file}`, "utf8"), context);
   }
@@ -28,12 +32,12 @@ function fixture() {
     ids.forEach((id) => downloads.set(id, "in_progress"));
     return { ids };
   };
-  const handle = (action, params = {}, actor = owner) =>
-    context.PhotoPocketJobStore.handle({ action, ...params }, actor, source, async (items, options) => {
+  const handle = (action, params = {}, actor = owner, task = source) =>
+    context.PhotoPocketJobStore.handle({ action, ...params }, actor, task, async (items, options) => {
       saveCalls.push({ items: items.map((item) => ({ ...item })), options: { ...options } });
       return save(items, options);
     });
-  return { saveCalls, downloads, handle, owner, other, setSave: (handler) => { save = handler; } };
+  return { saveCalls, downloads, handle, owner, other, advance: (ms) => { now += ms; }, now: () => now, setSave: (handler) => { save = handler; } };
 }
 
 const post = (code) => ({ code, kind: "post" });
@@ -86,4 +90,61 @@ test("ZIP combines assets from more than one post into a single saving operation
   assert.equal(saveCalls.length, 1);
   assert.equal(saveCalls[0].options.format, "zip");
   assert.deepEqual(Array.from(saveCalls[0].items, (item) => item.code), ["A", "B"]);
+});
+
+test("resume keeps the verified permalink and carousel hint from profile discovery", async () => {
+  const { handle, owner } = fixture();
+  await handle("start", { entries: [
+    { ...post("A"), permalink: "/artist/p/A/?img_index=2", carousel: true },
+    { ...post("B"), permalink: "https://other.test/p/B/" }
+  ] });
+  const reloaded = { ...owner, documentId: "reloaded", nonce: "new" };
+  await handle("status", {}, reloaded);
+  await handle("claim", {}, reloaded);
+  const { entry } = await handle("next", {}, reloaded);
+  assert.deepEqual({ ...entry }, { ...post("A"), permalink: "/artist/p/A/", carousel: true });
+  await handle("record", { report: { ...entry, photos: [] } }, reloaded);
+  assert.deepEqual({ ...(await handle("next", {}, reloaded)).entry }, post("B"));
+});
+
+
+test("website cooldown grows across consecutive 429s and blocks new jobs until the deadline", async () => {
+  const { handle, other, advance, now } = fixture();
+  await handle("start", { entries: [post("A")] });
+  const initial = (await handle("rate-limit")).view;
+  assert.equal(initial.cooldownUntil, now() + 60000);
+  assert.equal((await handle("next")).entry, undefined);
+  const profile = { key: "profile:other", kind: "profile", owner: "other" };
+  await handle("start", { entries: [post("B")] }, other, profile);
+  assert.equal((await handle("next", {}, other, profile)).entry, undefined);
+  advance(60000);
+  assert.equal((await handle("next")).entry.code, "A");
+  assert.equal((await handle("rate-limit")).view.cooldownUntil, now() + 120000);
+  advance(120000);
+  assert.equal((await handle("next")).entry.code, "A");
+  const final = (await handle("rate-limit")).view;
+  assert.equal(final.status, "paused");
+  assert.equal(final.cooldownUntil, now() + 240000);
+  assert.equal((await handle("claim")).accepted, false);
+  advance(240000);
+  assert.equal((await handle("claim")).accepted, true);
+  assert.equal((await handle("next")).entry.code, "A");
+});
+
+test("cooldown survives reload and is scoped to website post reads", async () => {
+  const { handle, owner, other, advance, now } = fixture();
+  const source = { key: "profile:artist", kind: "profile", owner: "artist" };
+  await handle("start", { entries: [post("A")] }, owner, source);
+  const until = now() + 30000;
+  assert.equal((await handle("rate-limit", { retryAt: until }, owner, source)).view.cooldownUntil, until);
+  const reloaded = { ...owner, documentId: "reloaded", nonce: "new" };
+  const restored = (await handle("status", {}, reloaded, source)).view;
+  assert.equal(restored.status, "paused");
+  assert.equal(restored.cooldownUntil, until);
+  assert.equal((await handle("claim", {}, reloaded, source)).accepted, false);
+  await handle("start", { entries: [{ ...post("Meta"), provider: "meta" }] }, other);
+  assert.equal((await handle("next", {}, other)).entry.code, "Meta");
+  advance(30000);
+  assert.equal((await handle("claim", {}, reloaded, source)).accepted, true);
+  assert.equal((await handle("next", {}, reloaded, source)).entry.code, "A");
 });

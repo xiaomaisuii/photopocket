@@ -1,6 +1,20 @@
 globalThis.PhotoPocketBatch = (() => {
   const send = (type, payload = {}) => chrome.runtime.sendMessage({ type: `photo-pocket:${type}`, ...payload });
-  const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+  function wait(ms, signal) {
+    return new Promise((resolve) => {
+      function finish() {
+        clearTimeout(timer);
+        signal?.removeEventListener("abort", finish);
+        resolve();
+      }
+      if (signal?.aborted) {
+        resolve();
+        return;
+      }
+      const timer = setTimeout(finish, ms);
+      signal?.addEventListener("abort", finish, { once: true });
+    });
+  }
 
   function createController({ key, onState, readEntry }) {
     const nonce = crypto.randomUUID();
@@ -34,22 +48,45 @@ globalThis.PhotoPocketBatch = (() => {
       return (await command("status")).view;
     }
 
-    async function process() {
-      let consecutiveUnavailable = 0;
-      while (wanted) {
-        const { entry } = await command("next");
-        if (!wanted || !entry) break;
-        reading = new AbortController();
-        const frame = await readEntry(entry, reading.signal);
+    async function waitForCooldown(until) {
+      reading = new AbortController();
+      try {
+        while (wanted && until > Date.now()) {
+          await wait(Math.min(until - Date.now(), 15000), reading.signal);
+          if (wanted && until > Date.now() && !(await command("renew")).accepted) return false;
+        }
+        return wanted;
+      } finally {
         reading = undefined;
+      }
+    }
+
+    async function process() {
+      while (wanted) {
+        const { entry, view } = await command("next");
+        if (!wanted || view.status !== "running") break;
+        if (view.cooldownUntil) {
+          if (!await waitForCooldown(view.cooldownUntil)) break;
+          continue;
+        }
+        if (!entry) break;
+        reading = new AbortController();
+        let frame;
+        try {
+          frame = await readEntry(entry, reading.signal);
+        } catch (error) {
+          if (!wanted) break;
+          if (error?.name !== "InstagramRateLimit") throw error;
+          const result = await command("rate-limit", { retryAt: error.retryAt });
+          if (!result.accepted || result.view.status !== "running") break;
+          continue;
+        } finally {
+          reading = undefined;
+        }
         if (!wanted) break;
         const result = await command("record", { report: { ...frame, ...entry } });
         if (!result.accepted || result.view.status !== "running") break;
 
-        consecutiveUnavailable = frame.incomplete && !frame.photos.length ? consecutiveUnavailable + 1 : 0;
-        if (consecutiveUnavailable >= 3) {
-          throw new Error("连续 3 条帖子无法读取，已暂停。请确认 Instagram 页面可以正常访问。");
-        }
         await wait(650);
       }
     }
@@ -69,9 +106,9 @@ globalThis.PhotoPocketBatch = (() => {
     }
 
     async function begin(action, payload) {
-      if (work && wanted) return current;
+      if (work && wanted && current?.status === "running") return current;
       if (work) await work;
-      if (disposed) return current;
+      if (disposed || (work && wanted)) return current;
       pollCount = 0;
       const result = await command(action, payload);
       if (result.error) throw new Error(result.error);

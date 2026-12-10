@@ -4,6 +4,8 @@ globalThis.PhotoPocketJobStore = (() => {
   const statePrefix = "photopocket-job:";
   const locks = new Map();
   const leaseDuration = 45000;
+  const websiteCooldownKey = "photopocket-instagram-cooldown";
+  const automaticCooldowns = 2;
 
   async function locked(key, action) {
     const previous = locks.get(key) || Promise.resolve();
@@ -13,6 +15,30 @@ globalThis.PhotoPocketJobStore = (() => {
       return await next;
     } finally {
       if (locks.get(key) === next) locks.delete(key);
+    }
+  }
+
+  async function websiteCooldown(storage, entry) {
+    if (!entry || entry.provider === "meta") return 0;
+    const { [websiteCooldownKey]: until } = await storage.get([websiteCooldownKey]);
+    return Number.isFinite(until) ? until : 0;
+  }
+
+  async function registerRateLimit(storage, job, retryAt) {
+    job.rateLimits = Math.min((job.rateLimits || 0) + 1, automaticCooldowns + 1);
+    const now = Date.now();
+    const fallback = 60000 * 2 ** (job.rateLimits - 1);
+    const until = Number.isFinite(retryAt) && retryAt >= now && retryAt <= 8640000000000000
+      ? Math.max(retryAt, now + 1000) : now + fallback;
+    await locked(websiteCooldownKey, async () => {
+      const { [websiteCooldownKey]: current } = await storage.get([websiteCooldownKey]);
+      job.cooldownUntil = Math.max(until, Number.isFinite(current) ? current : 0);
+      await storage.set({ [websiteCooldownKey]: job.cooldownUntil });
+    });
+    if (job.rateLimits > automaticCooldowns) {
+      job.status = "paused";
+      job.lease = null;
+      job.detail = "Instagram 多次限流（429）。冷却已结束，可以点「继续」。";
     }
   }
 
@@ -138,13 +164,17 @@ globalThis.PhotoPocketJobStore = (() => {
     const entry = queue[job.cursor];
     if (!entry || report.code !== entry.code || report.kind !== entry.kind) return false;
     const record = getRecord(job, entry);
-    const date = dateMatch(publicationDate(report), job.options);
+    const photoOnly = job.options.media === "photo";
+    const photosComplete = photoOnly && report.photosComplete === true;
+    const noPhotos = photosComplete && Array.isArray(report.photos)
+      && !report.photos.some((item) => mediaUrl(item?.url)?.kind === "photo");
+    const date = noPhotos ? "skip" : dateMatch(publicationDate(report), job.options);
     record.failed = 0;
-    record.incomplete = (date === "match" && (report.incomplete === true
-      || (job.options.media !== "photo" && report.unavailableVideo === true))) || date === "unknown";
+    const missingMedia = (report.incomplete === true && !photosComplete) || (!photoOnly && report.unavailableVideo === true);
+    record.incomplete = (date === "match" && missingMedia) || date === "unknown";
     if (date === "unknown") job.detail = `帖子 ${entry.code} 的发布日期未能读取，可重试。`;
-    else if (report.unreadable) job.detail = `未能读取帖子 ${entry.code} 的可下载媒体，可重试。`;
-    else if (report.preview === true) job.detail = `帖子 ${entry.code} 只读到了主页预览图。`;
+    else if (date === "match" && report.unreadable) job.detail = `未能读取帖子 ${entry.code} 的可下载媒体，可重试。`;
+    else if (date === "match" && report.preview === true) job.detail = `帖子 ${entry.code} 只读到了主页预览图。`;
     else if (record.incomplete) {
       job.detail = report.unavailableVideo ? `帖子 ${entry.code} 有视频未提供可直接保存的文件地址。`
         : `帖子 ${entry.code} 的轮播未能完整读取，可重试。`;
@@ -215,6 +245,11 @@ globalThis.PhotoPocketJobStore = (() => {
       let entry;
       if (["status", "retry", "next"].includes(action)) changed = await updateDownloads(job);
       if (action === "claim" && job.status === "paused") {
+        const cooldownUntil = await websiteCooldown(storage, queue[job.cursor]);
+        if (cooldownUntil > Date.now()) {
+          const view = batchSnapshot({ ...job, cooldownUntil });
+          return { view, accepted: false, error: view.detail };
+        }
         job.status = "running";
         job.detail = "";
         setLease(job, owner);
@@ -247,13 +282,24 @@ globalThis.PhotoPocketJobStore = (() => {
         }
       } else if (job.status === "running" && sameOwner(job, owner)) {
         if (action === "next") {
-          entry = queue[job.cursor];
-          if (!entry) {
-            job.status = "complete";
-            job.lease = null;
-          } else {
+          const candidate = queue[job.cursor];
+          const cooldownUntil = await websiteCooldown(storage, candidate);
+          if (cooldownUntil > Date.now()) {
+            job.cooldownUntil = cooldownUntil;
             setLease(job, owner);
+          } else {
+            delete job.cooldownUntil;
+            entry = candidate;
+            if (entry) setLease(job, owner);
+            else {
+              job.status = "complete";
+              job.lease = null;
+            }
           }
+          changed = accepted = true;
+        } else if (action === "rate-limit" && queue[job.cursor] && queue[job.cursor].provider !== "meta") {
+          await registerRateLimit(storage, job, message.retryAt);
+          if (job.status === "running") setLease(job, owner);
           changed = accepted = true;
         } else if (action === "renew") {
           setLease(job, owner);
@@ -261,6 +307,7 @@ globalThis.PhotoPocketJobStore = (() => {
         } else if (action === "record" && message.report) {
           const profile = job.options.label || source.owner || "";
           if (await finishEntry(job, message.report, queue, save, profile)) {
+            delete job.rateLimits;
             if (job.status === "running") setLease(job, owner);
             changed = accepted = true;
           }

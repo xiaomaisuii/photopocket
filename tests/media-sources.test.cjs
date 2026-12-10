@@ -379,3 +379,16 @@ test("a missing carousel source does not discard the exact post's other direct m
   assert.deepEqual(Array.from(result.photos, ({ index, url }) => [index, url]), [[1, photo], [3, video]]);
   assert.equal(result.unavailableVideo, true);
 });
+
+test("batch website reads accept an HTTP date in Retry-After", async () => {
+  const until = Math.ceil((Date.now() + 90000) / 1000) * 1000;
+  context.AbortSignal = AbortSignal;
+  context.fetch = async (url) => ({
+    url, ok: false, status: 429, headers: new Headers({ "Retry-After": new Date(until).toUTCString() })
+  });
+  await assert.rejects(sources.readBatchPostData({ code: "XYZ" }, origin), (error) => {
+    assert.equal(error.name, "InstagramRateLimit");
+    assert.equal(error.retryAt, until);
+    return true;
+  });
+});

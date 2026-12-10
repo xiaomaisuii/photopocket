@@ -3,7 +3,7 @@
   const { batchSource, normalizeOptions, entriesFrom, dateMatch, publicationDate } = PhotoPocketJob;
   const maxPosts = 20000;
   const { MAX_ITEMS, postReference } = PhotoPocketMedia;
-  const { embeddedPost, readPhoto, readPostData, EMBEDDED_SCRIPTS,
+  const { embeddedPost, pageCarousel, readPhoto, readPostData, readBatchPostData, EMBEDDED_SCRIPTS,
     downloadStatus, downloadNeedsRefresh, RELOAD_DOWNLOAD_LABEL } = PhotoPocketMediaSources;
   const { start: startProgress, renderBatch } = PhotoPocketDownloadProgress;
   const send = (type, payload = {}) => chrome.runtime.sendMessage({ ...payload, type: `photo-pocket:${type}` });
@@ -147,15 +147,15 @@
       return;
     }
     task.panel.hidden = false;
-    const labels = { running: "正在处理", paused: "已暂停", complete: "已处理", cancelled: "已取消" };
+    const labels = { running: state.cooldownUntil ? "冷却中" : "正在处理", paused: "已暂停", complete: "已处理", cancelled: "已取消" };
     const { saved = 0, queued = 0, failed = 0, skipped = 0 } = state.totals;
-    const incomplete = state.failures ? ` · ${state.failures} 条需重试` : "";
+    const incomplete = state.failures ? ` · ${state.failures} 条帖子需重试` : "";
     task.status.textContent = [
       `${labels[state.status] || ""} ${state.cursor} / ${state.total} 条帖子。`,
       task.discoveryNote, state.detail
     ].filter(Boolean).join(" ");
     renderBatch(task.mediaProgress, task.mediaPosition, state.totals);
-    task.counts.textContent = `已保存 ${saved} · 下载中 ${queued} · 失败 ${failed} · 跳过 ${skipped}${incomplete}`;
+    task.counts.textContent = `已保存 ${saved} · 下载中 ${queued} · 文件失败 ${failed} · 跳过 ${skipped}${incomplete}`;
   }
 
   async function runAction(task, action) {
@@ -197,13 +197,18 @@
     return links;
   }
 
-  async function readGridPost(entry, { signal, onEmbed } = {}) {
-    const present = embeddedPost(document.querySelectorAll(EMBEDDED_SCRIPTS), entry.code);
-    const expected = Math.max(present?.expected || 0, entry.carousel ? 2 : 1);
-    if (present?.complete && present.expected >= expected) return present;
-    const fetched = await readPostData(entry, location.href, { signal, expected, allowEmbed: expected > 1, onEmbed });
-    if (fetched?.complete || !present || fetched?.items.length > present.items.length) return fetched;
-    return { ...present, expected: Math.max(expected, fetched?.expected || 0), complete: false };
+  async function readGridPost(entry, { signal, onEmbed, batch = false, photosOnly = false } = {}) {
+    const embedded = embeddedPost(document.querySelectorAll(EMBEDDED_SCRIPTS), entry.code);
+    const captured = batch && pageCarousel(entry.code);
+    const expected = Math.max(embedded?.expected || 0, captured?.expected || 0, entry.carousel ? 2 : 1);
+    const complete = (data) => data && (data.complete || (photosOnly && data.photosComplete)) && data.expected >= expected;
+    if (complete(captured)) return captured;
+    if (complete(embedded)) return embedded;
+    const read = batch ? readBatchPostData : readPostData;
+    const fetched = await read(entry, location.href, { signal, expected, allowEmbed: batch || expected > 1, onEmbed, photosOnly });
+    if (complete(fetched)) return fetched;
+    const best = [fetched, captured, embedded].filter(Boolean).sort((a, b) => b.items.length - a.items.length)[0];
+    return best ? { ...best, expected: Math.max(expected, fetched?.expected || 0), complete: false, photosComplete: false } : null;
   }
 
   async function readBatchEntry(task, entry, signal) {
@@ -218,7 +223,9 @@
       return postReport(task.metaPosts.get(entry.code)?.data);
     }
     const visible = task.seen.get(entry.code);
-    const result = await readGridPost({ ...entry, permalink: visible?.permalink, carousel: visible?.carousel }, { signal });
+    const result = await readGridPost({
+      ...entry, permalink: visible?.permalink || entry.permalink, carousel: visible?.carousel || entry.carousel
+    }, { signal, batch: true, photosOnly: task.view?.options?.media === "photo" });
     return postReport(result, task.view?.options?.media === "video" ? null : visible?.preview);
   }
 
@@ -483,7 +490,9 @@
     task.queueing = true;
     render(task, task.view);
     try {
-      await task.controller.start(entries, options);
+      const queue = entries.map((entry) => task.seen.get(entry.code)?.carousel
+        ? { ...entry, carousel: true } : entry);
+      await task.controller.start(queue, options);
     } catch (reason) {
       task.queueing = false;
       error(task, reason.message);

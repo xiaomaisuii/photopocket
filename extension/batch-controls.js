@@ -30,7 +30,9 @@ globalThis.PhotoPocketBatchControls = (() => {
 
     return (state, busy = false) => {
       const activity = state.status;
-      status.textContent = activity === "complete" && state.totals.queued ? "帖子已处理，媒体下载中" : labels[activity];
+      status.textContent = labels[activity];
+      if (activity === "running" && state.cooldownUntil) status.textContent = "冷却中";
+      if (activity === "complete" && state.totals.queued) status.textContent = "帖子已处理，媒体下载中";
       summary.hidden = activity === "idle";
       progress.max = state.total || 1;
       progress.value = state.cursor;

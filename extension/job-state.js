@@ -1,5 +1,5 @@
 globalThis.PhotoPocketJob = (() => {
-  const { instagramPage } = PhotoPocketMedia;
+  const { instagramPage, postReference } = PhotoPocketMedia;
   const { profileName } = PhotoPocketProfileJob;
   const codePattern = /^[A-Za-z0-9_-]{1,64}$/;
 
@@ -51,7 +51,16 @@ globalThis.PhotoPocketJob = (() => {
     for (const entry of raw.slice(0, cap * 2)) {
       if (typeof entry?.code !== "string" || !codePattern.test(entry.code) || !["post", "reel"].includes(entry.kind)) continue;
       if (!unique.has(entry.code)) {
-        unique.set(entry.code, { code: entry.code, kind: entry.kind, ...(entry.provider === "meta" ? { provider: "meta" } : {}) });
+        const queued = { code: entry.code, kind: entry.kind };
+        if (entry.provider === "meta") {
+          queued.provider = "meta";
+        } else {
+          const url = instagramPage(entry.permalink, "https://www.instagram.com/");
+          const reference = postReference(url?.href);
+          if (reference?.code === entry.code && reference.kind === entry.kind) queued.permalink = url.pathname;
+          if (entry.carousel === true && entry.kind === "post") queued.carousel = true;
+        }
+        unique.set(entry.code, queued);
       }
       if (unique.size >= cap) break;
     }
@@ -74,20 +83,32 @@ globalThis.PhotoPocketJob = (() => {
     return ((options.from && date < options.from) || (options.to && date > options.to)) ? "skip" : "match";
   }
 
+  function cooldownMessage(until, status) {
+    const time = new Date(until).toLocaleString("zh-CN", {
+      month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false
+    });
+    return status === "running" ? `Instagram 限流（429），预计在 ${time} 自动继续。`
+      : `Instagram 限流（429），请在 ${time} 后点「继续」。`;
+  }
+
   function batchSnapshot(job) {
     const records = Object.values(job?.records || {});
     const pending = records.reduce((sum, record) => sum + (record.pending?.length || 0), 0);
     const failed = records.reduce((sum, record) => sum + (record.failed || 0), 0);
     const staged = (job?.archive || []).reduce((sum, row) => sum + row.files.length, 0);
     const failures = records.filter((record) => record.failed || record.incomplete).length;
+    const status = job?.status || "idle";
+    const cooldownUntil = job?.cooldownUntil;
+    const cooling = (status === "running" || status === "paused") && cooldownUntil > Date.now();
     return {
-      status: job?.status || "idle",
+      status,
       cursor: job?.cursor || 0,
       total: job?.total || 0,
       options: job?.options,
       totals: { saved: job?.saved || 0, queued: pending, failed, skipped: job?.skipped || 0, ...(staged ? { staged } : {}) },
       failures,
-      detail: job?.detail || ""
+      detail: cooling ? cooldownMessage(cooldownUntil, status) : job?.detail || "",
+      ...(cooldownUntil && (cooling || status === "running") ? { cooldownUntil } : {})
     };
   }
 

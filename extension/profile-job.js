@@ -56,7 +56,8 @@ globalThis.PhotoPocketProfileJob = (() => {
     const usedPreview = !photos.length && preview && !data?.unavailableVideo;
     if (usedPreview) photos.push(preview);
     return { photos, date: data?.date, time: data?.time, author: data?.author || preview?.author,
-      incomplete: !data?.complete, unavailableVideo: data?.unavailableVideo === true,
+      incomplete: !data?.complete, photosComplete: data?.complete === true || data?.photosComplete === true,
+      unavailableVideo: data?.unavailableVideo === true,
       preview: Boolean(usedPreview), unreadable: !data && !usedPreview };
   }
 

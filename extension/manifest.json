@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "minimum_chrome_version": "116",
   "name": "拾图 · Instagram 照片下载",
-  "version": "2.0.9",
+  "version": "2.0.11",
   "description": "保存 Instagram 照片和可用视频，按主页、收藏夹或链接批量下载并支持暂停续跑。",
   "permissions": ["activeTab", "downloads", "storage", "offscreen"],
   "host_permissions": ["https://www.instagram.com/*"],

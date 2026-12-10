@@ -199,7 +199,7 @@ globalThis.PhotoPocketMediaSources = (() => {
     return best && (best.expected < expected ? { ...best, expected, complete: false, photosComplete: false } : best);
   }
 
-  function embeddedCarousel(scripts, code) {
+  function embeddedPostFromEmbed(scripts, code) {
     for (const script of scripts) {
       const body = script.textContent;
       if (!body || body.length > 5000000 || !body.includes(code)) continue;
@@ -207,10 +207,10 @@ globalThis.PhotoPocketMediaSources = (() => {
         try {
           const context = JSON.parse(JSON.parse(encoded));
           const media = context?.gql_data?.shortcode_media;
-          if (context?.context?.shortcode !== code || context.context.type !== "GraphSidecar"
+          if (context?.context?.shortcode !== code || !["GraphSidecar", "GraphImage", "GraphVideo"].includes(context.context.type)
               || context.context.copyright_blocked || media?.shortcode !== code) continue;
-          const result = readEmbeddedPost(media, code);
-          if (result?.expected > 1) return result;
+          const result = readEmbeddedPost({ ...media, __typename: context.context.type }, code);
+          if (result) return result;
         } catch {
           // The embed boot script is data only. Ignore unknown or malformed payloads.
         }
@@ -278,7 +278,7 @@ globalThis.PhotoPocketMediaSources = (() => {
   }
 
   async function readPostData({ code, kind, permalink }, base,
-    { credentials = "same-origin", signal, allowEmbed = false, photosOnly = false, expected = 0, onEmbed } = {}) {
+    { credentials = "same-origin", signal, allowEmbed = false, photosOnly = false, expected = 0, onEmbed, onIssue } = {}) {
     const page = instagramPage(base);
     if (!page || typeof code !== "string" || !/^[\w-]{1,64}$/.test(code)) return null;
     const canonical = new URL(`/${kind === "reel" ? "reel" : "p"}/${code}/`, page.origin);
@@ -296,31 +296,78 @@ globalThis.PhotoPocketMediaSources = (() => {
     let minimum = expected;
     for (const path of paths) {
       if (signal?.aborted) break;
+      let requestSignal;
       try {
         const isEmbed = path === embedPath;
         const timeout = isEmbed ? AbortSignal.timeout(4500) : (pageSignal ||= AbortSignal.timeout(6000));
-        const requestSignal = signal ? AbortSignal.any([signal, timeout]) : timeout;
+        requestSignal = signal ? AbortSignal.any([signal, timeout]) : timeout;
         if (requestSignal.aborted) continue;
         if (isEmbed) onEmbed?.();
         const url = new URL(path, page.origin);
         const result = await fetch(url.href, { credentials, redirect: "error", signal: requestSignal });
+        if (onIssue && (result.status === 429 || (!isEmbed && result.status === 401))) {
+          if (result.status === 429) onIssue("rate-limit", retryAfterDate(result.headers?.get("Retry-After")));
+          else onIssue("sign-in");
+          break;
+        }
+        if (result.status >= 500) onIssue?.("temporary");
         const response = instagramPage(result.url);
         if (!result.ok || response?.origin !== page.origin
             || (isEmbed ? response.pathname !== embedPath : postCode(response.href) !== code)) continue;
         const post = document.createElement("template");
         post.innerHTML = await result.text();
-        const data = isEmbed ? embeddedCarousel(post.content.querySelectorAll("script"), code)
+        const data = isEmbed ? embeddedPostFromEmbed(post.content.querySelectorAll("script"), code)
           : embeddedPost(post.content.querySelectorAll(EMBEDDED_SCRIPTS), code);
         if (!data) continue;
         minimum = Math.max(minimum, data.expected);
         if ((data.complete || (photosOnly && data.photosComplete)) && data.expected >= minimum) return data;
         if (!best || data.items.length > best.items.length
             || (data.items.length === best.items.length && data.expected > best.expected)) best = data;
-      } catch {
+      } catch (error) {
+        if (!signal?.aborted && (requestSignal?.aborted || ["TypeError", "TimeoutError"].includes(error?.name))) {
+          onIssue?.("temporary");
+        }
         // A failed URL may still have an equivalent permalink on the same host.
       }
     }
     return best && { ...best, expected: minimum, complete: false, photosComplete: false };
+  }
+
+  function retryAfterDate(value, now = Date.now()) {
+    if (typeof value !== "string") return null;
+    const text = value.trim();
+    const until = /^\d+$/.test(text) ? now + Number(text) * 1000
+      : /^[A-Za-z]{3,9}[, ]/.test(text) ? Date.parse(text) : NaN;
+    return Number.isFinite(until) && until <= 8640000000000000 ? Math.max(until, now + 1000) : null;
+  }
+
+  async function readBatchPostData(entry, base, options = {}) {
+    let issue;
+    let retryAt;
+    async function read(expected) {
+      const data = await readPostData(entry, base, {
+        ...options, expected, onIssue(kind, until) {
+          issue = kind;
+          retryAt = until;
+        }
+      });
+      if (issue === "rate-limit") {
+        const error = new Error("Instagram 暂时限制了请求（429）。");
+        error.name = "InstagramRateLimit";
+        error.retryAt = retryAt;
+        throw error;
+      }
+      if (issue === "sign-in") throw new Error("Instagram 要求重新登录（401）。请恢复登录后点「继续」。");
+      return data;
+    }
+
+    const first = await read(options.expected);
+    if (issue !== "temporary" || first?.complete || (options.photosOnly && first?.photosComplete) || options.signal?.aborted) return first;
+    await new Promise((resolve) => setTimeout(resolve, 1200));
+    if (options.signal?.aborted) return first;
+    issue = undefined;
+    const second = await read(Math.max(options.expected || 0, first?.expected || 0));
+    return (second?.items.length ?? -1) >= (first?.items.length ?? -1) ? second : first;
   }
 
   const RELOAD_DOWNLOAD_LABEL = "点击刷新页面后重试";
@@ -342,7 +389,7 @@ globalThis.PhotoPocketMediaSources = (() => {
     return `${parts.filter(Boolean).join("，")}。${result.error || ""}`;
   }
 
-  return { readPhoto, readVideo, readFrame, embeddedPost, readPostData, EMBEDDED_SCRIPTS, metadata, ownerFromLink,
+  return { readPhoto, readVideo, readFrame, embeddedPost, readPostData, readBatchPostData, EMBEDDED_SCRIPTS, metadata, ownerFromLink,
     completeCarousels, pageCarousel, CAROUSEL_QUERY, CAROUSEL_RESULT, MAX_RESPONSE_SIZE,
     downloadStatus, downloadNeedsRefresh, RELOAD_DOWNLOAD_LABEL };
 })();
