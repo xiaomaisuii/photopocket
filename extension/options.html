@@ -46,7 +46,7 @@
     </section>
     <form id="preferences">
       <fieldset id="fields" disabled>
-        <div class="field">
+        <div class="field" id="save-location">
           <label for="destination">保存位置</label>
           <select id="destination">
             <option value="downloads">Chrome 下载位置</option>
@@ -56,6 +56,7 @@
             <p id="local-status" role="status">尚未选择文件夹。</p>
             <div class="inline-actions">
               <button class="select-all" id="choose-directory" type="button">选择文件夹…</button>
+              <button class="select-all" id="browse-directory" type="button" hidden>浏览自选文件夹…</button>
               <button class="select-all" id="grant-directory" type="button" hidden>重新授权文件夹</button>
             </div>
           </div>

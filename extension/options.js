@@ -12,6 +12,7 @@ const example = document.getElementById("example");
 const feedback = document.getElementById("feedback");
 const localStatus = document.getElementById("local-status");
 const grantDirectory = document.getElementById("grant-directory");
+const browseDirectory = document.getElementById("browse-directory");
 const mediaPending = document.getElementById("media-pending");
 const grantMedia = document.getElementById("grant-media");
 const grantCdn = document.getElementById("grant-cdn");
@@ -70,6 +71,7 @@ async function updateFolderStatus() {
   if (handle !== selectedFolder) return;
   localStatus.textContent = !handle ? "尚未选择文件夹。" : permission === "granted" ? `已授权写入 ${handle.name}。` : `${handle.name} 需要重新授权。`;
   grantDirectory.hidden = !handle || permission === "granted";
+  browseDirectory.hidden = !handle || typeof window.showOpenFilePicker !== "function";
   updateExample();
 }
 
@@ -143,6 +145,18 @@ document.getElementById("choose-directory").addEventListener("click", async () =
     await updateFolderStatus();
   } catch (error) {
     if (error.name !== "AbortError") localStatus.textContent = "文件夹访问失败，请重新选择一个可写文件夹。";
+  }
+});
+
+browseDirectory.addEventListener("click", async () => {
+  if (!selectedFolder) return;
+  browseDirectory.disabled = true;
+  try {
+    await window.showOpenFilePicker({ startIn: selectedFolder });
+  } catch (error) {
+    if (error.name !== "AbortError") localStatus.textContent = "无法浏览自选文件夹，请检查该文件夹是否仍然可访问。";
+  } finally {
+    browseDirectory.disabled = false;
   }
 });
 

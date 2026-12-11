@@ -131,6 +131,33 @@ $("settings").addEventListener("click", () => {
 });
 $("batch-links").addEventListener("click", () => chrome.tabs.create({ url: chrome.runtime.getURL("batch.html") }));
 elements.openInstagram.addEventListener("click", () => chrome.tabs.create({ url: "https://www.instagram.com/" }));
+const downloadFolderButton = $("open-download-folder");
+downloadFolderButton.addEventListener("click", async () => {
+  const status = $("download-folder-status");
+  status.textContent = "";
+  downloadFolderButton.disabled = true;
+  try {
+    const { downloadSettings } = await chrome.storage.local.get("downloadSettings");
+    if (downloadSettings?.destination === "directory") {
+      await chrome.tabs.create({ url: chrome.runtime.getURL("options.html#save-location") });
+      return;
+    }
+    const mediaUrl = "^https://[^/]+\\.(?:cdninstagram\\.com|fbcdn\\.net)/";
+    const archiveUrl = `^blob:${chrome.runtime.getURL("")}`;
+    const completed = await chrome.downloads.search({
+      state: "complete", exists: true, orderBy: ["-endTime"], limit: 100,
+      urlRegex: `${mediaUrl}|${archiveUrl}`
+    }).catch(() => []);
+    const recent = completed.find(({ id, byExtensionId }) => Number.isSafeInteger(id) && byExtensionId === chrome.runtime.id);
+    if (recent) await chrome.downloads.show(recent.id);
+    else await chrome.downloads.showDefaultFolder();
+  } catch {
+    status.textContent = "无法打开下载文件夹，请重试。";
+  } finally {
+    downloadFolderButton.disabled = false;
+  }
+});
+
 async function downloadSelected(format) {
   if (busy || !selected.size) return;
   const items = photos.filter((photo) => selected.has(photo.key));
