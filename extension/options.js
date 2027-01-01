@@ -13,6 +13,8 @@ const feedback = document.getElementById("feedback");
 const localStatus = document.getElementById("local-status");
 const grantDirectory = document.getElementById("grant-directory");
 const browseDirectory = document.getElementById("browse-directory");
+const localPathInput = document.getElementById("local-path");
+const showSavedPathInput = document.getElementById("show-saved-path");
 const mediaPending = document.getElementById("media-pending");
 const grantMedia = document.getElementById("grant-media");
 const grantCdn = document.getElementById("grant-cdn");
@@ -38,6 +40,8 @@ const groups = Array.from({ length: 3 }, (_, index) => {
 function readForm() {
   return {
     destination: destination.value,
+    localPath: localPathInput.value.trim(),
+    showSavedPath: showSavedPathInput.checked,
     folder: downloadFolder(folderInput.value),
     naming: namingInput.value,
     template: templateInput.value.trim(),
@@ -61,7 +65,11 @@ function updateExample() {
   }
   if (settings.folder === null) example.textContent = "请输入有效的相对路径";
   else if (custom && !validTemplate(settings.template)) example.textContent = "请输入有效的命名模板";
-  else example.textContent = `${local && selectedFolder ? `${selectedFolder.name}/` : ""}${pathFor(sample, samplePhoto, settings, "photographer", 2)}`;
+  else {
+    const cleanLocal = settings.localPath ? settings.localPath.replace(/[\\/]+$/, "") : "";
+    const prefix = local ? (cleanLocal ? `${cleanLocal}/` : selectedFolder ? `${selectedFolder.name}/` : "") : "";
+    example.textContent = `${prefix}${pathFor(sample, samplePhoto, settings, "photographer", 2)}`;
+  }
   return settings;
 }
 
@@ -121,6 +129,7 @@ form.addEventListener("submit", async (event) => {
   fields.disabled = true;
   try {
     await chrome.storage.local.set({ downloadSettings: normalize(settings) });
+    localPathInput.value = normalize(settings).localPath;
     folderInput.value = settings.folder;
     feedback.textContent = "设置已保存。";
   } catch {
@@ -259,6 +268,8 @@ async function initialize() {
   ]);
   const settings = normalize(stored.downloadSettings);
   destination.value = settings.destination;
+  localPathInput.value = settings.localPath || "";
+  showSavedPathInput.checked = settings.showSavedPath !== false;
   folderInput.value = settings.folder;
   layoutInput.value = settings.groups ? "custom" : settings.profileFolders ? "profile" : settings.postFolders ? "post" : "flat";
   groups.forEach((group, index) => { group.value = settings.groups?.[index] ?? ""; });

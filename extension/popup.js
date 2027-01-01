@@ -137,20 +137,11 @@ downloadFolderButton.addEventListener("click", async () => {
   status.textContent = "";
   downloadFolderButton.disabled = true;
   try {
-    const { downloadSettings } = await chrome.storage.local.get("downloadSettings");
-    if (downloadSettings?.destination === "directory") {
+    // Called directly from the click so Chrome sees the user's gesture.
+    const result = await PhotoPocketReveal.reveal();
+    if (result.action === "directory") {
       await chrome.tabs.create({ url: chrome.runtime.getURL("options.html#save-location") });
-      return;
     }
-    const mediaUrl = "^https://[^/]+\\.(?:cdninstagram\\.com|fbcdn\\.net)/";
-    const archiveUrl = `^blob:${chrome.runtime.getURL("")}`;
-    const completed = await chrome.downloads.search({
-      state: "complete", exists: true, orderBy: ["-endTime"], limit: 100,
-      urlRegex: `${mediaUrl}|${archiveUrl}`
-    }).catch(() => []);
-    const recent = completed.find(({ id, byExtensionId }) => Number.isSafeInteger(id) && byExtensionId === chrome.runtime.id);
-    if (recent) await chrome.downloads.show(recent.id);
-    else await chrome.downloads.showDefaultFolder();
   } catch {
     status.textContent = "无法打开下载文件夹，请重试。";
   } finally {

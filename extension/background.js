@@ -1,4 +1,4 @@
-importScripts("media.js", "profile-job.js", "job-state.js", "meta-profile.js", "job-store.js", "archive.js", "output.js");
+importScripts("media.js", "profile-job.js", "job-state.js", "meta-profile.js", "job-store.js", "archive.js", "output.js", "reveal.js");
 
 const { MAX_ITEMS, instagramPage } = PhotoPocketMedia;
 const { batchSource } = PhotoPocketJob;
@@ -15,7 +15,12 @@ async function transferStates(ids) {
     await Promise.all(unique.slice(offset, offset + 25).map(async (id) => {
       const [item] = await chrome.downloads.search({ id });
       states[id] = item?.byExtensionId === chrome.runtime.id
-        ? { state: item.state, bytesReceived: item.bytesReceived, totalBytes: item.totalBytes }
+        ? {
+            state: item.state,
+            bytesReceived: item.bytesReceived,
+            totalBytes: item.totalBytes,
+            ...(item.state === "complete" && item.filename ? { filename: item.filename } : {})
+          }
         : { state: "interrupted" };
     }));
   }
@@ -61,6 +66,20 @@ chrome.runtime.onMessage.addListener((message, sender, respond) => {
   if (message.type === "photo-pocket:download-progress" && (extensionPopup || page)) {
     if (!Array.isArray(message.ids) || message.ids.length > MAX_ITEMS) return;
     transferStates(message.ids).then(respond, () => respond(null));
+    return true;
+  }
+  if (message.type === "photo-pocket:show-downloads" && (extensionPopup || page || dashboard)) {
+    const ids = Array.isArray(message.ids) ? message.ids : [];
+    PhotoPocketReveal.reveal(ids).then(respond, () => respond({ ok: false }));
+    return true;
+  }
+  if (message.type === "photo-pocket:download-history" && (extensionPopup || page || dashboard)) {
+    PhotoPocketReveal.history().then(respond, () => respond({ ok: false }));
+    return true;
+  }
+  if (message.type === "photo-pocket:save-settings" && (extensionPopup || page || dashboard)) {
+    chrome.tabs.create({ url: chrome.runtime.getURL("options.html#save-location") })
+      .then(() => respond({ ok: true }), () => respond({ ok: false }));
     return true;
   }
   if (message.type === "photo-pocket:meta-profile" && page && source?.kind === "profile" && message.key === source.key) {

@@ -191,7 +191,7 @@ button.photopocket-card-action:disabled { cursor: wait; opacity: .75; }
   z-index: 2147483647;
   display: grid;
   gap: 8px;
-  width: min(300px, calc(100vw - 32px));
+  width: min(350px, calc(100vw - 32px));
   pointer-events: none;
 }
 .photopocket-transfer-panel .photopocket-download-progress {
@@ -208,3 +208,27 @@ button.photopocket-card-action:disabled { cursor: wait; opacity: .75; }
 .photopocket-download-progress p { margin: 0; }
 .photopocket-download-progress progress { width: 100%; accent-color: #17664f; }
 .photopocket-download-progress progress[hidden] { display: none; }
+.photopocket-transfer-panel .photopocket-download-progress.is-done { pointer-events: auto; }
+.photopocket-progress-row-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+.photopocket-progress-row-actions button {
+  padding: 4px 10px;
+  border: 1px solid #a6c7b8;
+  border-radius: 6px;
+  color: #18392e;
+  background: #fff;
+  font: 600 12px/1.4 system-ui, sans-serif;
+  cursor: pointer;
+}
+.photopocket-progress-row-actions button.photopocket-progress-folder { color: #fff; background: #17664f; border-color: #17664f; }
+.photopocket-progress-row-actions button:disabled { opacity: .6; cursor: default; }
+.photopocket-download-progress p.photopocket-progress-path {
+  font: 12px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: #18392e;
+  background: #e3f0e8;
+  padding: 6px 8px;
+  border-radius: 6px;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+.photopocket-download-progress p.photopocket-progress-note { color: #355a4b; font-size: 12px; overflow-wrap: anywhere; word-break: normal; }
+.photopocket-download-progress p.photopocket-progress-note[hidden] { display: none; }

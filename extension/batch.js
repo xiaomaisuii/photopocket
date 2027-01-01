@@ -29,7 +29,7 @@
   let ready = false;
   let busy = false;
   let importing = false;
-  const renderTask = mount(get("batch-task"), run);
+  const renderTask = mount(get("batch-task"), (action) => action === "folder" ? showFolder() : run(action));
   const controller = createController({
     key: "links", onState: updateState,
     readEntry: async (entry, signal) =>
@@ -63,6 +63,18 @@
   function showError(message) {
     error.textContent = message;
     error.hidden = !message;
+  }
+
+  async function showFolder() {
+    showError("");
+    try {
+      const shown = await PhotoPocketReveal.reveal();
+      if (shown.action === "directory") {
+        await chrome.tabs.create({ url: chrome.runtime.getURL("options.html#save-location") });
+      }
+    } catch {
+      showError("无法打开下载文件夹，可在 Chrome 下载记录查看。");
+    }
   }
 
   async function run(action, ...args) {

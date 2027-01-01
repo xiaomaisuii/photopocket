@@ -24,6 +24,8 @@ globalThis.PhotoPocketBatchControls = (() => {
     const detail = get("detail");
     const totals = counters.map(get);
     const buttons = actions.map(get);
+    const folder = get("folder");
+    if (onAction && folder?.addEventListener) folder.addEventListener("click", () => onAction("folder"));
     if (onAction) buttons.forEach((button, index) => {
       button.addEventListener("click", () => onAction(actions[index]));
     });
@@ -37,7 +39,8 @@ globalThis.PhotoPocketBatchControls = (() => {
       progress.max = state.total || 1;
       progress.value = state.cursor;
       position.textContent = `已处理 ${state.cursor} / ${state.total} 条链接`;
-      PhotoPocketDownloadProgress.renderBatch(media, mediaPosition, state.totals);
+      const saved = PhotoPocketDownloadProgress.renderBatch(media, mediaPosition, state.totals);
+      if (folder) folder.hidden = !saved;
       detail.textContent = state.detail || "";
       detail.hidden = !state.detail;
       totals.forEach((element, index) => {

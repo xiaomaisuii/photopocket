@@ -100,8 +100,84 @@ test('native folder writes skip existing files, including empty files', async ()
       };
     }
   };
-  await output.writeFile(directory, 'movie.mp4', new Blob(['new']).stream());
+  const written = await output.writeFile(directory, 'movie.mp4', new Blob(['new']).stream());
+  assert.equal(written, 'movie (2).mp4');
   assert.deepEqual([...files], [['movie.mp4', 'original'], ['movie (1).mp4', ''], ['movie (2).mp4', 'new']]);
+});
+
+test('normalizes localPath, joins paths across platforms, and reports lastPath on local saves', async () => {
+  const { output } = load({}, { navigator: { locks: { request: async (_, operation) => operation() } } });
+  assert.equal(output.normalize({}).showSavedPath, true);
+  assert.equal(output.normalize({ showSavedPath: false }).showSavedPath, false);
+  assert.equal(output.normalize({ destination: 'directory', localPath: '  /Users/me/Photos/  ' }).localPath, '/Users/me/Photos');
+  assert.equal(output.normalize({ destination: 'directory', localPath: 'bad\npath' }).localPath, '');
+  assert.equal(output.normalize({ destination: 'directory', localPath: '/' }).localPath, '/');
+  assert.equal(output.joinLocalPath('/Users/me/Photos/', 'Photos', 'Instagram/a.jpg'), '/Users/me/Photos/Instagram/a.jpg');
+  assert.equal(output.joinLocalPath('C:\\Users\\me\\Photos\\', 'Photos', 'Instagram/a.jpg'), 'C:\\Users\\me\\Photos\\Instagram\\a.jpg');
+  assert.equal(output.joinLocalPath('', '审美照片', 'Instagram/a.jpg'), '审美照片/Instagram/a.jpg');
+
+  const files = new Map();
+  const rootHandle = {
+    name: '审美照片',
+    queryPermission: async () => 'granted',
+    async getDirectoryHandle() { return this; },
+    async getFileHandle(name, { create } = {}) {
+      if (!create && !files.has(name)) throw new DOMException('Missing', 'NotFoundError');
+      if (!files.has(name)) files.set(name, '');
+      return {
+        getFile: async () => new File([files.get(name)], name),
+        createWritable: async () => new WritableStream({ write: (bytes) => files.set(name, Buffer.from(bytes).toString()) })
+      };
+    }
+  };
+  const sessionStore = {};
+  const indexedDB = {
+    open() {
+      const request = {
+        result: {
+          close() {},
+          transaction() {
+            const tx = {
+              objectStore: () => ({
+                get() {
+                  const getReq = { result: rootHandle };
+                  queueMicrotask(() => tx.oncomplete?.());
+                  return getReq;
+                }
+              })
+            };
+            return tx;
+          }
+        }
+      };
+      queueMicrotask(() => request.onsuccess?.());
+      return request;
+    }
+  };
+  const withLocal = load({
+    permissions: { contains: async () => true },
+    storage: { session: { get: async () => ({}), set: async (data) => Object.assign(sessionStore, data) } }
+  }, {
+    AbortSignal,
+    indexedDB,
+    queueMicrotask,
+    fetch: async () => new Response('img', { headers: { 'content-type': 'video/mp4' } }),
+    navigator: { locks: { request: async (_, operation) => operation() } }
+  });
+
+  const savedRelative = await withLocal.output.save([item], { settings: { destination: 'directory', folder: '', postFolders: false } });
+  assert.deepEqual([...savedRelative.saved], [true]);
+  assert.equal(savedRelative.showSavedPath, true);
+  assert.equal(savedRelative.lastPath, '审美照片/movie.mp4');
+  assert.equal(sessionStore[withLocal.output.LAST_LOCAL_KEY], '审美照片/movie.mp4');
+
+  const savedAbsolute = await withLocal.output.save([item], {
+    settings: { destination: 'directory', localPath: '/Users/me/Pictures/审美照片/', folder: '', postFolders: false, showSavedPath: false }
+  });
+  assert.deepEqual([...savedAbsolute.saved], [true]);
+  assert.equal(savedAbsolute.showSavedPath, false);
+  assert.equal(savedAbsolute.lastPath, '/Users/me/Pictures/审美照片/movie (1).mp4');
+  assert.equal(sessionStore[withLocal.output.LAST_LOCAL_KEY], '/Users/me/Pictures/审美照片/movie (1).mp4');
 });
 
 test('offscreen ZIP creates renamed entries for flat media with the same filename', async () => {

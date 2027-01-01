@@ -77,7 +77,19 @@
       } else runAction(task, () => task.controller.cancel());
     });
     task.close = button("关闭", "photopocket-progress-action", () => { task.panel.hidden = true; });
-    actions.append(task.pause, task.resume, task.retry, task.cancel, task.close);
+    task.folder = button("打开下载文件夹", "photopocket-progress-action", async () => {
+      task.folder.disabled = true;
+      try {
+        const shown = await send("show-downloads");
+        task.status.textContent = PhotoPocketReveal.describe(shown);
+      } catch {
+        error(task, "无法打开下载文件夹，可在 Chrome 下载记录查看。");
+      } finally {
+        task.folder.disabled = false;
+      }
+    });
+    task.folder.hidden = true;
+    actions.append(task.folder, task.pause, task.resume, task.retry, task.cancel, task.close);
     task.panel.append(heading, task.status, task.progress, task.mediaPosition, task.mediaProgress, task.counts, actions);
     task.panel.hidden = true;
     document.body.append(task.panel);
@@ -129,7 +141,7 @@
       task.progress.setAttribute("aria-label", "正在加载主页帖子");
       task.mediaPosition.hidden = task.mediaProgress.hidden = true;
       task.counts.textContent = "";
-      task.pause.hidden = task.resume.hidden = task.retry.hidden = task.close.hidden = true;
+      task.pause.hidden = task.resume.hidden = task.retry.hidden = task.close.hidden = task.folder.hidden = true;
       task.cancel.hidden = false;
       return;
     }
@@ -154,7 +166,7 @@
       `${labels[state.status] || ""} ${state.cursor} / ${state.total} 条帖子。`,
       task.discoveryNote, state.detail
     ].filter(Boolean).join(" ");
-    renderBatch(task.mediaProgress, task.mediaPosition, state.totals);
+    task.folder.hidden = !renderBatch(task.mediaProgress, task.mediaPosition, state.totals);
     task.counts.textContent = `已保存 ${saved} · 下载中 ${queued} · 文件失败 ${failed} · 跳过 ${skipped}${incomplete}`;
   }
 

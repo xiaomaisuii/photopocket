@@ -4,6 +4,7 @@ globalThis.PhotoPocketOutput = (() => {
   const TOKENS = ["author", "date", "time", "downloadTime", "type", "mediaId", "code", "index", "name"];
   const DEFAULT_TEMPLATE = "{author}_{date}_{code}_{index}";
   const PENDING_KEY = "photoPocketPendingOrigins";
+  const LAST_LOCAL_KEY = "photoPocketLastLocalPath";
   const MEDIA_CDN = "https://*.cdninstagram.com/*";
   const MEDIA_ACCESS_ERROR = "请在拾图下载设置中授权本次所需的媒体站点，然后重试。";
   const DIRECTORY_ACCESS_ERROR = "自选文件夹需要重新授权。请在拾图下载设置中授权文件夹，然后重试。";
@@ -20,10 +21,33 @@ globalThis.PhotoPocketOutput = (() => {
     return !/[{}<>:"/\\|?*\u0000-\u001f\u007f]/.test(literals);
   }
 
+  function normalizeLocalPath(value) {
+    if (typeof value !== "string") return "";
+    const trimmed = value.trim();
+    if (!trimmed || trimmed.length > 500 || /[\u0000-\u001f\u007f]/.test(trimmed)) return "";
+    if (trimmed === "/" || /^[a-zA-Z]:[\\/]$/.test(trimmed)) return trimmed;
+    return trimmed.replace(/[\\/]+$/, "");
+  }
+
+  function joinLocalPath(base, folderName, relativePath) {
+    const rel = String(relativePath || "").replace(/^[\\/]+/, "");
+    const cleanBase = normalizeLocalPath(base);
+    if (cleanBase) {
+      const sep = cleanBase.includes("\\") && !cleanBase.includes("/") ? "\\" : "/";
+      const normalizedRel = rel.replace(/[\\/]/g, sep);
+      return normalizedRel ? `${cleanBase}${cleanBase.endsWith(sep) ? "" : sep}${normalizedRel}` : cleanBase;
+    }
+    const cleanFolder = typeof folderName === "string" ? folderName.trim().replace(/[\\/]+$/, "") : "";
+    if (cleanFolder) return rel ? `${cleanFolder}/${rel}` : cleanFolder;
+    return rel;
+  }
+
   function normalize(settings) {
     return {
       ...downloadSettings(settings),
       destination: settings?.destination === "directory" ? "directory" : "downloads",
+      localPath: normalizeLocalPath(settings?.localPath),
+      showSavedPath: settings?.showSavedPath !== false,
       groups: Array.isArray(settings?.groups)
         ? [...new Set(settings.groups.filter((part) => GROUPS.includes(part)))].slice(0, 3) : null,
       ...(settings?.naming === "template" ? { naming: "template" } : {}),
@@ -145,7 +169,7 @@ globalThis.PhotoPocketOutput = (() => {
         if (error.name === "TypeMismatchError") continue; // A directory already uses this name.
         if (error.name !== "NotFoundError") throw error;
         const file = await directory.getFileHandle(name, { create: true });
-        if ((await file.getFile()).size === 0) return file;
+        if ((await file.getFile()).size === 0) return { handle: file, name };
       }
     }
     throw new Error("同名文件过多，请调整文件命名后重试。");
@@ -158,9 +182,10 @@ globalThis.PhotoPocketOutput = (() => {
       const filename = parts.pop();
       let directory = root;
       for (const part of parts) directory = await directory.getDirectoryHandle(part, { create: true });
-      const file = await reserve(directory, filename);
-      const writable = await file.createWritable({ mode: "exclusive" });
+      const { handle, name } = await reserve(directory, filename);
+      const writable = await handle.createWritable({ mode: "exclusive" });
       await stream.pipeTo(writable);
+      return [...parts, name].join("/");
     });
   }
 
@@ -253,6 +278,7 @@ globalThis.PhotoPocketOutput = (() => {
     if (!answer || answer.error) throw new Error(answer?.error || "ZIP 打包中断，请重试。");
     if (local && answer.saved === true) {
       result.saved.fill(true);
+      result.lastPath = joinLocalPath(config.localPath, answer.folder, answer.path || path);
       return;
     }
     if (local || !answer.url?.startsWith(`blob:${chrome.runtime.getURL("")}`)) {
@@ -281,7 +307,12 @@ globalThis.PhotoPocketOutput = (() => {
   async function save(items, { format, profile, settings, archiveName } = {}) {
     const config = normalize(settings);
     const downloadedAt = new Date();
-    const result = { queued: items.map(() => false), ids: items.map(() => null), saved: items.map(() => false) };
+    const result = {
+      queued: items.map(() => false),
+      ids: items.map(() => null),
+      saved: items.map(() => false),
+      showSavedPath: config.showSavedPath
+    };
     const counts = new Map();
     const entries = [];
     for (const [position, item] of items.entries()) {
@@ -304,15 +335,17 @@ globalThis.PhotoPocketOutput = (() => {
         await queueArchive(entries, config, profile, archiveName, result);
       } else {
         const root = local ? await writableFolder() : null;
+        let lastPath = "";
         for (const { position, asset, path } of entries) {
           try {
             if (local) {
               const response = await fetchMedia(asset.href, AbortSignal.timeout(24000));
-              await writeFile(root, path, response.body).catch(async (error) => {
+              const written = await writeFile(root, path, response.body).catch(async (error) => {
                 await response.body.cancel().catch(() => {});
                 throw error;
               });
               result.saved[position] = true;
+              lastPath = joinLocalPath(config.localPath, root?.name, written || path);
             } else {
               result.ids[position] = await download(asset.href, path);
               result.queued[position] = true;
@@ -323,6 +356,10 @@ globalThis.PhotoPocketOutput = (() => {
                 : "部分文件未能加入 Chrome 下载，请重试。";
           }
         }
+        if (lastPath) result.lastPath = lastPath;
+      }
+      if (result.lastPath) {
+        void chrome.storage?.session?.set?.({ [LAST_LOCAL_KEY]: result.lastPath })?.catch?.(() => {});
       }
     } catch (error) {
       result.error = error.name === "Error" ? error.message : "保存失败，请检查设置后重试。";
@@ -333,6 +370,6 @@ globalThis.PhotoPocketOutput = (() => {
     return result;
   }
 
-  return { normalize, pathFor, save, validTemplate, PENDING_KEY, MEDIA_CDN, pendingOrigin,
-    folderHandle, writableFolder, writeFile, fetchMedia, uniqueName };
+  return { normalize, pathFor, save, validTemplate, PENDING_KEY, LAST_LOCAL_KEY, MEDIA_CDN, pendingOrigin,
+    folderHandle, writableFolder, writeFile, fetchMedia, uniqueName, joinLocalPath };
 })();

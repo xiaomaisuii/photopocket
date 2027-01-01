@@ -60,8 +60,8 @@ async function build({ entries, token, local, path }) {
     if (deadline.aborted) throw new Error("打包超时，请减少文件数量后重试。");
     const archive = await create(files);
     if (directory) {
-      await writeFile(directory, path, archive.stream());
-      return { saved: true };
+      const written = await writeFile(directory, path, archive.stream());
+      return { saved: true, path: written, folder: directory.name || "" };
     }
     const url = URL.createObjectURL(archive);
     active = { token, url, timer: setTimeout(() => release(token), 900000) };

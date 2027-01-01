@@ -50,3 +50,11 @@ test("running jobs can pause and completed jobs can retry incomplete posts", () 
   render(complete);
   assert.equal(get("[data-batch-retry]").hidden, true);
 });
+
+test("download folder shortcut appears once any media has been saved", () => {
+  const { render, get } = taskView();
+  render({ status: "running", cursor: 1, total: 3, totals: { queued: 2 }, failures: 0 });
+  assert.equal(get("[data-batch-folder]").hidden, true);
+  render({ status: "running", cursor: 2, total: 3, totals: { saved: 1, queued: 1 }, failures: 0 });
+  assert.equal(get("[data-batch-folder]").hidden, false);
+});

@@ -7,7 +7,9 @@ body { width: auto; }
 #fields { margin: 0; border: 0; padding: 0; display: grid; gap: 18px; min-width: 0; }
 .field { display: grid; gap: 7px; }
 .field label, .sample label { font-weight: 700; font-size: 13px; }
+.field .checkbox-label { display: flex; align-items: center; gap: 8px; cursor: pointer; }
 .field input, .field select { width: 100%; min-height: 39px; border: 1px solid #bed1c5; border-radius: 8px; padding: 7px 10px; background: #fbfdfa; color: #1b312b; font: inherit; }
+.field input[type="checkbox"] { width: 16px; height: 16px; min-height: 0; padding: 0; accent-color: #17664f; flex-shrink: 0; }
 .field input:focus-visible, .field select:focus-visible { outline: 2px solid #17684f; outline-offset: 2px; }
 .field button { justify-self: start; }
 .field p { color: #4f625a; font-size: 12px; line-height: 1.5; }
