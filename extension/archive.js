@@ -1,4 +1,5 @@
 globalThis.PhotoPocketArchive = (() => {
+  const t = (key, fallback, subs) => globalThis.PhotoPocketI18n ? PhotoPocketI18n.t(key, fallback, subs) : (subs === undefined ? fallback : String(fallback).replace(/\$(\d+)/g, (_, i) => (Array.isArray(subs) ? subs : [subs])[Number(i) - 1] ?? ""));
   const MAX_BYTES = 128 * 1024 * 1024;
   const MAX_ENTRIES = 200;
   const utf8 = new TextEncoder();
@@ -35,7 +36,7 @@ globalThis.PhotoPocketArchive = (() => {
   }
 
   async function create(entries) {
-    if (!entries.length || entries.length > MAX_ENTRIES) throw new Error("单个 ZIP 最多支持 200 个文件。");
+    if (!entries.length || entries.length > MAX_ENTRIES) throw new Error(t("zipMaxEntriesError", "单个 ZIP 最多支持 200 个文件。"));
     const names = new Set();
     let total = 0;
     const files = [];
@@ -44,11 +45,11 @@ globalThis.PhotoPocketArchive = (() => {
     let indexLength = 0;
     for (const { path, data, date } of entries) {
       if (!safePath(path) || names.has(path.toLowerCase()) || !(data instanceof Blob)) {
-        throw new Error("ZIP 包含无效或重复的文件路径。");
+        throw new Error(t("zipInvalidPathError", "ZIP 包含无效或重复的文件路径。"));
       }
       names.add(path.toLowerCase());
       total += data.size;
-      if (total > MAX_BYTES) throw new Error("单个 ZIP 的媒体总大小最多为 128 MiB，请分批打包。");
+      if (total > MAX_BYTES) throw new Error(t("zipMaxBytesError", "单个 ZIP 的媒体总大小最多为 128 MiB，请分批打包。"));
       const name = utf8.encode(path);
       const crc = await checksum(data);
       const local = new DataView(new ArrayBuffer(30));

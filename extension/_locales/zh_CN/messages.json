@@ -1,0 +1,1139 @@
+{
+  "actionCancelTask": {
+    "message": "取消任务"
+  },
+  "actionClose": {
+    "message": "关闭"
+  },
+  "actionCopied": {
+    "message": "已复制"
+  },
+  "actionCopyDir": {
+    "message": "复制目录"
+  },
+  "actionCopyPath": {
+    "message": "复制路径"
+  },
+  "actionDownloadHistory": {
+    "message": "下载记录"
+  },
+  "actionPause": {
+    "message": "暂停"
+  },
+  "actionResume": {
+    "message": "继续"
+  },
+  "actionRetryAfterGrant": {
+    "message": "授权后点击重试"
+  },
+  "actionSetAbsolutePath": {
+    "message": "设置绝对路径"
+  },
+  "actionShowInFolder": {
+    "message": "在文件夹中显示"
+  },
+  "archivePageTitle": {
+    "message": "拾图 ZIP 打包"
+  },
+  "batchDuplicateLinksCount": {
+    "message": "$1 条重复"
+  },
+  "batchErrCancel": {
+    "message": "无法取消任务，请重试。"
+  },
+  "batchErrPause": {
+    "message": "无法暂停任务，请重试。"
+  },
+  "batchErrRestore": {
+    "message": "无法读取上次任务，请重新打开此页。"
+  },
+  "batchErrResume": {
+    "message": "无法继续任务，请重试。"
+  },
+  "batchErrRetry": {
+    "message": "无法重试失败项，请重试。"
+  },
+  "batchErrStart": {
+    "message": "无法启动任务，请重试。"
+  },
+  "batchFormatLabel": {
+    "message": "下载方式"
+  },
+  "batchHeading": {
+    "message": "链接批量下载"
+  },
+  "batchImportAdded": {
+    "message": "已导入 $1 条链接"
+  },
+  "batchImportIgnoredDup": {
+    "message": "忽略 $1 条重复链接"
+  },
+  "batchImportLabel": {
+    "message": "导入 TXT 或 CSV"
+  },
+  "batchImportReadError": {
+    "message": "无法读取文件，请选择 UTF-8 编码的 TXT 或 CSV 文件。"
+  },
+  "batchImportReading": {
+    "message": "正在读取文件…"
+  },
+  "batchImportWrongType": {
+    "message": "请选择 TXT 或 CSV 文件。"
+  },
+  "batchInvalidLinksCount": {
+    "message": "$1 条无法识别"
+  },
+  "batchLinksHelp": {
+    "message": "每行一个链接。CSV 文件的链接可位于任意列。"
+  },
+  "batchLinksLabel": {
+    "message": "Instagram 链接"
+  },
+  "batchLinksProgress": {
+    "message": "已处理 $1 / $2 条链接"
+  },
+  "batchLoadingPrevious": {
+    "message": "正在读取上次任务…"
+  },
+  "batchMaxLinksError": {
+    "message": "每个任务最多 $1 条"
+  },
+  "batchMediaLabel": {
+    "message": "媒体类型"
+  },
+  "batchMediaProgress": {
+    "message": "媒体已保存 $1 / $2 项已发现"
+  },
+  "batchMediaStaged": {
+    "message": "$1 项待打包"
+  },
+  "batchPageTitle": {
+    "message": "链接批量下载 · 拾图"
+  },
+  "batchReadError": {
+    "message": "无法读取批量任务，请刷新页面后重试。"
+  },
+  "batchReadFailed": {
+    "message": "读取失败"
+  },
+  "batchRetryFailed": {
+    "message": "重试失败项"
+  },
+  "batchStart": {
+    "message": "开始下载"
+  },
+  "batchStatusCancelled": {
+    "message": "已取消"
+  },
+  "batchStatusComplete": {
+    "message": "已处理完毕"
+  },
+  "batchStatusCooling": {
+    "message": "冷却中"
+  },
+  "batchStatusIdle": {
+    "message": "尚未开始"
+  },
+  "batchStatusPaused": {
+    "message": "已暂停"
+  },
+  "batchStatusPostsDoneDownloading": {
+    "message": "帖子已处理，媒体下载中"
+  },
+  "batchStatusRunning": {
+    "message": "正在处理"
+  },
+  "batchSubmittedLinksCount": {
+    "message": "本次任务已提交 $1 条链接"
+  },
+  "batchSubtitle": {
+    "message": "保存公开或获授权的 Instagram 帖子和 Reels。"
+  },
+  "batchTaskHeading": {
+    "message": "任务进度"
+  },
+  "batchValidLinksCount": {
+    "message": "$1 条有效链接"
+  },
+  "bgDownloadError": {
+    "message": "下载后台未能处理请求，请重试。"
+  },
+  "bgMetaConnectError": {
+    "message": "无法连接 Meta 接口，请稍后重试或在批量选项中选择自动下滑。"
+  },
+  "bgProfileSwitchedError": {
+    "message": "当前主页已切换，请在该主页重新打开批量任务。"
+  },
+  "contentCollectingPhotos": {
+    "message": "正在收集照片…"
+  },
+  "contentDownloadAll": {
+    "message": "↓ 下载此帖全部照片"
+  },
+  "contentDownloadAllTitle": {
+    "message": "收集并保存这条帖子里的照片"
+  },
+  "contentDownloadSingle": {
+    "message": "↓ 下载单张"
+  },
+  "contentDownloadSingleTitle": {
+    "message": "保存当前显示的照片"
+  },
+  "contentDownloadVideo": {
+    "message": "↓ 下载视频"
+  },
+  "contentDownloadVideoCount": {
+    "message": "↓ 下载视频（$1 项）"
+  },
+  "contentIncompleteCount": {
+    "message": "当前读到 $1 张照片。"
+  },
+  "contentIncompleteCountExpected": {
+    "message": "当前读到 $1 张照片，轮播共 $2 项。"
+  },
+  "contentIncompleteProgress": {
+    "message": "整组未读取完整。 $1 下载尚未开始。"
+  },
+  "contentIncompleteRetry": {
+    "message": "整组未读取完整，点击重试"
+  },
+  "contentLeftPost": {
+    "message": "已离开帖子。"
+  },
+  "contentNoPhotoTitle": {
+    "message": "当前没有可保存的照片"
+  },
+  "contentNoPhotosFound": {
+    "message": "此帖未发现可下载的照片"
+  },
+  "contentOpenMediaSettings": {
+    "message": "打开媒体授权设置"
+  },
+  "contentOpenSettingsFailedTitle": {
+    "message": "打开失败。可在拾图弹窗中点击下载设置。"
+  },
+  "contentOpenSettingsHintTitle": {
+    "message": "可在拾图弹窗中点击下载设置。"
+  },
+  "contentPhotoUnrecognized": {
+    "message": "当前照片尚未识别，请重试"
+  },
+  "contentPostActionsAriaLabel": {
+    "message": "帖子下载"
+  },
+  "contentPreparingDownload": {
+    "message": "正在准备下载…"
+  },
+  "contentReadFailedRetry": {
+    "message": "读取失败，请重试"
+  },
+  "contentReloadedTitle": {
+    "message": "拾图已重载。刷新此页面后可重新提交下载。"
+  },
+  "copiedAbsolutePath": {
+    "message": "已复制绝对路径，可在访达按 ⌘⇧G 粘贴打开。"
+  },
+  "copiedDirPath": {
+    "message": "已复制目录路径，可在访达按 ⌘⇧G 粘贴打开。"
+  },
+  "copiedFilePath": {
+    "message": "已复制文件路径。"
+  },
+  "copiedRelativePath": {
+    "message": "已复制相对路径。点「设置绝对路径」填写一次后可显示完整路径。"
+  },
+  "copyFailed": {
+    "message": "无法自动复制，请长按或手动选中上方路径复制。"
+  },
+  "downloadNoResponse": {
+    "message": "下载后台未响应，请重试。"
+  },
+  "extDescription": {
+    "message": "保存 Instagram 照片和可用视频，按主页、收藏夹或链接批量下载并支持暂停续跑。"
+  },
+  "extName": {
+    "message": "拾图 · 适用于 Instagram 的媒体下载"
+  },
+  "formatFiles": {
+    "message": "单独文件"
+  },
+  "formatZip": {
+    "message": "ZIP 压缩包"
+  },
+  "igRateLimitError": {
+    "message": "Instagram 暂时限制了请求（429）。"
+  },
+  "igSignInRequiredError": {
+    "message": "Instagram 要求重新登录（401）。请恢复登录后点「继续」。"
+  },
+  "jobCancelledDetail": {
+    "message": "已取消剩余任务。已提交的下载仍由 Chrome 处理。"
+  },
+  "jobCooldownPaused": {
+    "message": "Instagram 限流（429），请在 $1 后点「继续」。"
+  },
+  "jobCooldownRunning": {
+    "message": "Instagram 限流（429），预计在 $1 自动继续。"
+  },
+  "jobEmptyRangeError": {
+    "message": "所选范围内没有可处理的帖子。"
+  },
+  "jobMaxPostsError": {
+    "message": "每个任务最多处理 $1 条帖子，请缩小范围。"
+  },
+  "jobPostDateUnknown": {
+    "message": "帖子 $1 的发布日期未能读取，可重试。"
+  },
+  "jobPostIncompleteCarousel": {
+    "message": "帖子 $1 的轮播未能完整读取，可重试。"
+  },
+  "jobPostPreviewOnly": {
+    "message": "帖子 $1 只读到了主页预览图。"
+  },
+  "jobPostUnavailableVideo": {
+    "message": "帖子 $1 有视频未提供可直接保存的文件地址。"
+  },
+  "jobPostUnreadable": {
+    "message": "未能读取帖子 $1 的可下载媒体，可重试。"
+  },
+  "jobRecovered": {
+    "message": "任务已恢复，可以从上次的进度继续。"
+  },
+  "jobRepeatedRateLimit": {
+    "message": "Instagram 多次限流（429）。冷却已结束，可以点「继续」。"
+  },
+  "jobSaveRequestFailed": {
+    "message": "保存请求失败，可以重试。"
+  },
+  "listSeparator": {
+    "message": "，"
+  },
+  "mediaAll": {
+    "message": "照片和视频"
+  },
+  "mediaPhotoOnly": {
+    "message": "仅照片"
+  },
+  "mediaTypeVideo": {
+    "message": "视频"
+  },
+  "mediaVideoOnly": {
+    "message": "仅视频"
+  },
+  "metaContinueError": {
+    "message": "无法继续读取 Meta 帖子列表，请重试。"
+  },
+  "metaIncompleteList": {
+    "message": "Meta 未返回完整的帖子列表，本次处理已找到的帖子。"
+  },
+  "metaInvalidParams": {
+    "message": "Meta 请求参数无效。"
+  },
+  "metaPermissionDenied": {
+    "message": "Meta 授权不足，请检查应用和访问令牌的权限，或在批量选项中选择自动下滑。"
+  },
+  "metaQueryFailed": {
+    "message": "Meta 查询未成功，请稍后重试或在批量选项中选择自动下滑。"
+  },
+  "metaRateLimited": {
+    "message": "Meta 请求已受限，请稍后重试。"
+  },
+  "metaTokenExpired": {
+    "message": "Meta 访问令牌已过期或无效，请在拾图下载设置中更新后重试。"
+  },
+  "metaUnreadableList": {
+    "message": "Meta 未返回可读取的帖子列表，请重试。"
+  },
+  "metricDownloading": {
+    "message": "下载中"
+  },
+  "metricFailed": {
+    "message": "失败"
+  },
+  "metricSaved": {
+    "message": "已保存"
+  },
+  "metricSkipped": {
+    "message": "跳过"
+  },
+  "openDownloadFolder": {
+    "message": "打开下载文件夹"
+  },
+  "openHistoryFailed": {
+    "message": "无法打开下载记录，请在地址栏输入 chrome://downloads。"
+  },
+  "openSettingsFailed": {
+    "message": "无法打开设置页，请点浏览器工具栏拾图图标 → 下载设置。"
+  },
+  "optionsBrowseDir": {
+    "message": "浏览自选文件夹…"
+  },
+  "optionsChooseDir": {
+    "message": "选择文件夹…"
+  },
+  "optionsChooseDirFirst": {
+    "message": "请先选择文件夹。"
+  },
+  "optionsDestDirectory": {
+    "message": "自选文件夹"
+  },
+  "optionsDestDownloads": {
+    "message": "Chrome 下载位置"
+  },
+  "optionsDestinationLabel": {
+    "message": "保存位置"
+  },
+  "optionsDirAccessFailed": {
+    "message": "文件夹访问失败，请重新选择一个可写文件夹。"
+  },
+  "optionsDirBrowseFailed": {
+    "message": "无法浏览自选文件夹，请检查该文件夹是否仍然可访问。"
+  },
+  "optionsDirGrantFailed": {
+    "message": "文件夹授权失败，请重新选择文件夹。"
+  },
+  "optionsDirPickerUnsupported": {
+    "message": "当前浏览器不支持选择文件夹，请使用 Chrome 下载位置。"
+  },
+  "optionsFolderValidity": {
+    "message": "请输入相对于保存位置的目录名，不能使用绝对路径或 ..。"
+  },
+  "optionsGrantCdn": {
+    "message": "授权 cdninstagram.com 媒体站点"
+  },
+  "optionsGrantMedia": {
+    "message": "授权本次所需的站点"
+  },
+  "optionsGroupAuthor": {
+    "message": "作者"
+  },
+  "optionsGroupDate": {
+    "message": "发布日期"
+  },
+  "optionsGroupHelp": {
+    "message": "按所选顺序建立最多三层文件夹。缺少作者或日期时使用对应的 unknown 文件夹。"
+  },
+  "optionsGroupLayer": {
+    "message": "第 $1 层"
+  },
+  "optionsGroupNone": {
+    "message": "不分组"
+  },
+  "optionsGroupPost": {
+    "message": "帖子"
+  },
+  "optionsGroupType": {
+    "message": "媒体类型"
+  },
+  "optionsHeading": {
+    "message": "拾图下载设置"
+  },
+  "optionsInvalidRelativePath": {
+    "message": "请输入有效的相对路径"
+  },
+  "optionsInvalidTemplate": {
+    "message": "请输入有效的命名模板"
+  },
+  "optionsLayoutCustom": {
+    "message": "自定义分组"
+  },
+  "optionsLayoutFlat": {
+    "message": "所有媒体放在同一目录"
+  },
+  "optionsLayoutLabel": {
+    "message": "文件夹整理方式"
+  },
+  "optionsLayoutPost": {
+    "message": "只按帖子分组"
+  },
+  "optionsLayoutProfile": {
+    "message": "博主主页按账号和帖子分组"
+  },
+  "optionsLoadFailed": {
+    "message": "设置读取失败，请重新打开此页。"
+  },
+  "optionsLocalGranted": {
+    "message": "已授权写入 $1。"
+  },
+  "optionsLocalNeedsGrant": {
+    "message": "$1 需要重新授权。"
+  },
+  "optionsLocalNone": {
+    "message": "尚未选择文件夹。"
+  },
+  "optionsLocalPathHelp": {
+    "message": "浏览器无法自动读取自选文件夹的磁盘绝对路径。填写一次后，下载完成卡片会直接显示最后一条文件的绝对地址并可一键复制。"
+  },
+  "optionsLocalPathLabel": {
+    "message": "文件夹本地绝对路径（可选）"
+  },
+  "optionsLocalPathPlaceholder": {
+    "message": "/Users/用户名/Pictures/Photos"
+  },
+  "optionsMediaAccessDesc": {
+    "message": "打包 ZIP 或写入自选文件夹时，需要读取媒体文件。已授权的站点可重复使用。若照片来自其他域名，请授权本次所需的站点。"
+  },
+  "optionsMediaAccessTitle": {
+    "message": "授权媒体站点"
+  },
+  "optionsMediaAllGranted": {
+    "message": "本次所需的媒体站点均已授权。"
+  },
+  "optionsMediaCdnGranted": {
+    "message": "cdninstagram.com 媒体站点已授权。"
+  },
+  "optionsMediaContinueGrant": {
+    "message": "已授权所选站点。请继续授权上方列出的站点。"
+  },
+  "optionsMediaGrantFailed": {
+    "message": "站点授权失败，请重试。"
+  },
+  "optionsMediaNotAllGranted": {
+    "message": "未授予全部站点访问权限。"
+  },
+  "optionsMediaPendingCount": {
+    "message": "本次仍有 $1 个媒体站点待授权。"
+  },
+  "optionsMediaReturnRetry": {
+    "message": "可以返回 Instagram 重试。"
+  },
+  "optionsMetaAccountLabel": {
+    "message": "发起查询的专业账号 ID"
+  },
+  "optionsMetaCheckCreds": {
+    "message": "请检查专业账号 ID 和访问令牌。"
+  },
+  "optionsMetaClear": {
+    "message": "清除凭据"
+  },
+  "optionsMetaClearFailed": {
+    "message": "Meta 设置未能清除，请重试。"
+  },
+  "optionsMetaConnect": {
+    "message": "授权并保存"
+  },
+  "optionsMetaDesc": {
+    "message": "连接后，批量下载会优先通过 Meta Business Discovery 读取商业或创作者主页。凭据仅保存在这次 Chrome 会话中。"
+  },
+  "optionsMetaDocLink": {
+    "message": "Meta 接口和授权说明 ↗"
+  },
+  "optionsMetaNotGranted": {
+    "message": "Meta 站点未获授权。"
+  },
+  "optionsMetaReadFailed": {
+    "message": "Meta 设置未能读取，请重试。"
+  },
+  "optionsMetaRegrant": {
+    "message": "已保存凭据，请重新授权 Meta 站点。"
+  },
+  "optionsMetaSaveFailed": {
+    "message": "Meta 设置未能保存，请重试。"
+  },
+  "optionsMetaSaved": {
+    "message": "凭据已保存。首次查询时会验证权限和令牌。"
+  },
+  "optionsMetaTitle": {
+    "message": "Meta 专业账号接口"
+  },
+  "optionsMetaTokenLabel": {
+    "message": "Facebook 用户访问令牌"
+  },
+  "optionsMetaUnconfigured": {
+    "message": "未配置 Meta。全量下载会在当前 Instagram 网页自动加载。"
+  },
+  "optionsNamingLabel": {
+    "message": "文件命名方式"
+  },
+  "optionsNamingOriginal": {
+    "message": "保留原文件名"
+  },
+  "optionsNamingPrefixed": {
+    "message": "帖子编号 + 原文件名"
+  },
+  "optionsNamingSequence": {
+    "message": "帖子编号 + 三位序号"
+  },
+  "optionsNamingTemplate": {
+    "message": "自定义命名模板"
+  },
+  "optionsOpenChromeDownloads": {
+    "message": "打开 Chrome 下载位置设置 ↗"
+  },
+  "optionsPageTitle": {
+    "message": "下载设置 · 拾图"
+  },
+  "optionsPreviewLabel": {
+    "message": "主页批量下载示例"
+  },
+  "optionsRegrantDir": {
+    "message": "重新授权文件夹"
+  },
+  "optionsSaveBtn": {
+    "message": "保存设置"
+  },
+  "optionsSaveFailed": {
+    "message": "设置保存失败，请重试。"
+  },
+  "optionsSaved": {
+    "message": "设置已保存。"
+  },
+  "optionsShowSavedPathHelp": {
+    "message": "开启后，下载完成的提示卡片会显示最后一条文件的保存路径并提供复制按钮；关闭后隐藏路径显示。"
+  },
+  "optionsShowSavedPathLabel": {
+    "message": "下载完成卡片显示保存地址"
+  },
+  "optionsSubfolderHelp": {
+    "message": "可用 / 建立多层目录。留空时直接保存到所选位置。"
+  },
+  "optionsSubfolderLabel": {
+    "message": "下载子目录"
+  },
+  "optionsTemplateHelp": {
+    "message": "{author} 作者、{date} 发布日期、{time} 发布时间、{downloadTime} 下载时间（UTC）、{type} 媒体类型、{mediaId} 媒体 ID、{code} 帖子编号、{index} 序号、{name} 原文件名。扩展名会自动添加。缺少媒体 ID 时使用帖子编号。"
+  },
+  "optionsTemplateLabel": {
+    "message": "命名模板"
+  },
+  "optionsTemplateValidity": {
+    "message": "请检查模板中的占位符，文件名不能包含斜线等路径字符。"
+  },
+  "outputChromeQueueFailed": {
+    "message": "部分文件未能加入 Chrome 下载，请重试。"
+  },
+  "outputDirAccessError": {
+    "message": "自选文件夹需要重新授权。请在拾图下载设置中授权文件夹，然后重试。"
+  },
+  "outputExpiredMediaLink": {
+    "message": "有媒体链接已失效。请刷新 Instagram 后重新选择并打包。"
+  },
+  "outputFetchMediaFailed": {
+    "message": "读取媒体失败。请检查网络和站点权限，刷新 Instagram 后重试。"
+  },
+  "outputInvalidFilePath": {
+    "message": "文件路径无效。"
+  },
+  "outputInvalidMediaLink": {
+    "message": "媒体链接无效。请返回 Instagram 刷新后重试。"
+  },
+  "outputLocalWriteFailed": {
+    "message": "保存到文件夹失败。请检查写入权限、可用空间和文件大小，再重试。"
+  },
+  "outputMediaAccessError": {
+    "message": "请在拾图下载设置中授权本次所需的媒体站点，然后重试。"
+  },
+  "outputMediaLinkUnavailable": {
+    "message": "Instagram 媒体链接不可用。请刷新帖子后重试。"
+  },
+  "outputNoSavableMedia": {
+    "message": "没有可保存的 Instagram 媒体。"
+  },
+  "outputPartialInvalidLinks": {
+    "message": "部分媒体链接无效，请刷新 Instagram 后重试。"
+  },
+  "outputSaveFailed": {
+    "message": "保存失败，请检查设置后重试。"
+  },
+  "outputTooManyDuplicates": {
+    "message": "同名文件过多，请调整文件命名后重试。"
+  },
+  "outputZipCreateFailed": {
+    "message": "ZIP 文件创建失败，请重试。"
+  },
+  "outputZipInterrupted": {
+    "message": "ZIP 打包中断，请重试。"
+  },
+  "outputZipLimitError": {
+    "message": "单个 ZIP 最多支持 200 个文件，请分批打包。"
+  },
+  "popupBatchLinks": {
+    "message": "链接批量"
+  },
+  "popupCarouselHint": {
+    "message": "相册翻页后会继续收集媒体。"
+  },
+  "popupChromePathHint": {
+    "message": "保存的位置由 Chrome 下载设置决定。"
+  },
+  "popupCurrentMedia": {
+    "message": "当前页媒体"
+  },
+  "popupCurrentMediaCount": {
+    "message": "当前页媒体 · $1 项"
+  },
+  "popupDeselectAll": {
+    "message": "取消全选"
+  },
+  "popupDownloadSelected": {
+    "message": "下载所选"
+  },
+  "popupDownloadSelectedCount": {
+    "message": "下载所选（$1 项）"
+  },
+  "popupDownloadZip": {
+    "message": "打包 ZIP"
+  },
+  "popupGalleryLabel": {
+    "message": "可下载媒体"
+  },
+  "popupGridPreviewHint": {
+    "message": "网格中保存的是预览图。打开帖子可获取较大版本。"
+  },
+  "popupInitialStatus": {
+    "message": "相册翻页后会继续收集照片。"
+  },
+  "popupLimit": {
+    "message": "当前显示最近收集的 200 张。"
+  },
+  "popupMediaAccessBtn": {
+    "message": "媒体授权"
+  },
+  "popupNoMediaCopy": {
+    "message": "打开一条帖子或滚动页面，然后重新扫描。"
+  },
+  "popupNoMediaTitle": {
+    "message": "还没有找到媒体"
+  },
+  "popupOpenFolderError": {
+    "message": "无法打开下载文件夹，请重试。"
+  },
+  "popupOpenIgCopy": {
+    "message": "浏览帖子或主页，再点击拾图。"
+  },
+  "popupOpenIgTitle": {
+    "message": "打开 Instagram 开始"
+  },
+  "popupOpenInstagram": {
+    "message": "打开 Instagram ↗"
+  },
+  "popupPackingZip": {
+    "message": "正在打包 $1 项媒体…"
+  },
+  "popupPreviewAlt": {
+    "message": "预览 $1"
+  },
+  "popupProcessedWithFailures": {
+    "message": "已处理 $1 项，$2 项失败，可重试。"
+  },
+  "popupProcessingMedia": {
+    "message": "正在处理 $1 项媒体…"
+  },
+  "popupRefresh": {
+    "message": "重新扫描"
+  },
+  "popupReloadTabHint": {
+    "message": "扩展启用前已打开的标签页需要刷新一次。"
+  },
+  "popupSavedCount": {
+    "message": "已保存 $1 项。"
+  },
+  "popupScanErrorCopy": {
+    "message": "如果已打开 Instagram，请刷新网页后再试。"
+  },
+  "popupScanErrorTitle": {
+    "message": "暂时无法扫描"
+  },
+  "popupScanResults": {
+    "message": "扫描结果"
+  },
+  "popupScanning": {
+    "message": "正在扫描…"
+  },
+  "popupScanningCopy": {
+    "message": "正在查找当前页已加载的照片。"
+  },
+  "popupScanningStatus": {
+    "message": "正在扫描当前页…"
+  },
+  "popupSelectAll": {
+    "message": "全选"
+  },
+  "popupSelectPhotoIndex": {
+    "message": "选择照片 $1"
+  },
+  "popupSelectVideoIndex": {
+    "message": "选择视频 $1"
+  },
+  "popupSettings": {
+    "message": "下载设置"
+  },
+  "popupStoryHint": {
+    "message": "翻阅当前系列，拾图会收集已经显示的媒体。"
+  },
+  "popupStreamVideoHint": {
+    "message": "部分视频仅提供流式播放，当前无法直接保存。"
+  },
+  "popupSubmitFailed": {
+    "message": "下载未提交。请重新扫描后再试。"
+  },
+  "popupSubmittedCount": {
+    "message": "已提交 $1 项，请查看 Chrome 下载记录。"
+  },
+  "popupSubtitle": {
+    "message": "Instagram 照片下载"
+  },
+  "popupThumbnailSuffix": {
+    "message": "（网格预览图）"
+  },
+  "popupTitle": {
+    "message": "拾图"
+  },
+  "profileAutoLoadDownload": {
+    "message": "自动加载后下载"
+  },
+  "profileAutoLoadFailed": {
+    "message": "自动加载失败，请重试。"
+  },
+  "profileAutoTitleOther": {
+    "message": "自动下滑收集帖子，加载结束后回到原位置"
+  },
+  "profileAutoTitleProfile": {
+    "message": "优先用 Meta 接口读取专业账号，其他情况在当前页自动加载"
+  },
+  "profileBatchError": {
+    "message": "批量任务遇到错误。"
+  },
+  "profileBatchOptions": {
+    "message": "批量选项"
+  },
+  "profileCardDownload": {
+    "message": "↓ 下载此帖"
+  },
+  "profileCardDownloadAria": {
+    "message": "下载此帖照片"
+  },
+  "profileDownloadAllPhotos": {
+    "message": "↓ 下载全部照片"
+  },
+  "profileDownloadFailedRetry": {
+    "message": "下载失败，重试"
+  },
+  "profileDownloadLoadedPhotos": {
+    "message": "↓ 下载已加载照片"
+  },
+  "profileDownloadLoadedReels": {
+    "message": "↓ 下载已加载 Reels"
+  },
+  "profileDownloadSaved": {
+    "message": "↓ 下载收藏夹"
+  },
+  "profileDownloadSelectedPosts": {
+    "message": "下载所选帖子"
+  },
+  "profileFoundPostsCount": {
+    "message": "已找到 $1 条帖子"
+  },
+  "profileItemIndex": {
+    "message": "第 $1 条"
+  },
+  "profileLeftProfile": {
+    "message": "已离开主页。"
+  },
+  "profileLimitReachedNote": {
+    "message": "本次已达到 $1 条帖子的任务上限。"
+  },
+  "profileLoadStopped": {
+    "message": "已停止加载，下载尚未开始。"
+  },
+  "profileLoadStoppedCount": {
+    "message": "已停止加载 · 找到 $1 条帖子，下载尚未开始。"
+  },
+  "profileLoadingAriaLabel": {
+    "message": "正在加载主页帖子"
+  },
+  "profileLoadingMeta": {
+    "message": "正在通过 Meta 接口加载"
+  },
+  "profileLoadingScroll": {
+    "message": "正在自动下滑加载"
+  },
+  "profileMediaAccessHint": {
+    "message": "可在拾图下载设置中授权。"
+  },
+  "profileMediaCounters": {
+    "message": "已保存 $1 · 下载中 $2 · 文件失败 $3 · 跳过 $4"
+  },
+  "profileMediaProgressAriaLabel": {
+    "message": "已发现媒体的保存进度"
+  },
+  "profileMetaNoData": {
+    "message": "Meta 未提供该主页的数据，本次使用网页加载。"
+  },
+  "profileMetaNotConnected": {
+    "message": "尚未连接 Meta，本次使用网页加载。"
+  },
+  "profileMetaSourceNote": {
+    "message": "帖子列表来自 Meta 接口。"
+  },
+  "profileMetaUnconfigured": {
+    "message": "请在拾图下载设置中重新连接 Meta，再继续此任务。"
+  },
+  "profileMetaUnsupported": {
+    "message": "Meta 当前无法读取这个主页，任务已暂停。"
+  },
+  "profileNoGridError": {
+    "message": "当前页面没有可加载的帖子网格。"
+  },
+  "profileNoPhotosInPost": {
+    "message": "此帖未读取到可下载的照片。"
+  },
+  "profileNoPhotosShort": {
+    "message": "暂无照片"
+  },
+  "profileNoPostsInDateRange": {
+    "message": "所选日期内没有可处理的帖子。"
+  },
+  "profileNoPostsYet": {
+    "message": "当前主页还没有可处理的帖子。"
+  },
+  "profileOpeningMediaSettings": {
+    "message": "正在打开媒体授权设置"
+  },
+  "profileOptFiles": {
+    "message": "分别保存文件"
+  },
+  "profileOptFormat": {
+    "message": "保存方式"
+  },
+  "profileOptFromDate": {
+    "message": "最早发布日期"
+  },
+  "profileOptFromIndex": {
+    "message": "从第几条开始"
+  },
+  "profileOptLoadMode": {
+    "message": "加载方式"
+  },
+  "profileOptManual": {
+    "message": "加载后手动选择帖子"
+  },
+  "profileOptMedia": {
+    "message": "媒体"
+  },
+  "profileOptModeAuto": {
+    "message": "自动判断（优先使用 Meta 接口）"
+  },
+  "profileOptModeLoaded": {
+    "message": "只处理已加载帖子"
+  },
+  "profileOptModeScroll": {
+    "message": "在当前页自动下滑"
+  },
+  "profileOptPhotosOnly": {
+    "message": "只下载照片"
+  },
+  "profileOptStart": {
+    "message": "开始处理"
+  },
+  "profileOptToDate": {
+    "message": "最晚发布日期"
+  },
+  "profileOptToIndex": {
+    "message": "到第几条结束"
+  },
+  "profileOptVideosOnly": {
+    "message": "只下载视频"
+  },
+  "profileOptZip": {
+    "message": "分批打包 ZIP"
+  },
+  "profileOptionsTitle": {
+    "message": "主页批量选项"
+  },
+  "profileOwnerHeading": {
+    "message": "拾图 · @$1"
+  },
+  "profilePanelAriaLabel": {
+    "message": "拾图批量下载"
+  },
+  "profilePartialLabel": {
+    "message": "$1 · 部分照片"
+  },
+  "profilePartialSavedTag": {
+    "message": "仅保存已读取的照片"
+  },
+  "profilePartialTitle": {
+    "message": "$1此帖可能还有照片未能读取。"
+  },
+  "profilePostsNeedRetry": {
+    "message": "$1 条帖子需重试"
+  },
+  "profilePostsProgressSentence": {
+    "message": "$1 $2 / $3 条帖子。"
+  },
+  "profilePreviewHint": {
+    "message": "只读取到主页预览。打开帖子可下载其中的其他照片。"
+  },
+  "profilePreviewSaved": {
+    "message": "已保存预览图"
+  },
+  "profilePreviewSubmitted": {
+    "message": "已提交预览图"
+  },
+  "profilePreviewTag": {
+    "message": "主页预览图"
+  },
+  "profileProgressAriaLabel": {
+    "message": "已处理的帖子"
+  },
+  "profileReading": {
+    "message": "正在读取…"
+  },
+  "profileReadingPostTitle": {
+    "message": "正在读取此帖的照片"
+  },
+  "profileRefreshPage": {
+    "message": "刷新页面"
+  },
+  "profileRetryAfterGrant": {
+    "message": "授权后重试"
+  },
+  "profileRetryFailed": {
+    "message": "重试失败"
+  },
+  "profileSavedHeading": {
+    "message": "拾图 · 收藏夹"
+  },
+  "profileScrollStalledNote": {
+    "message": "等待后续帖子超时，本次处理已找到的帖子。"
+  },
+  "profileSelectAtLeastOne": {
+    "message": "请至少选择一条帖子。"
+  },
+  "profileSelectTitle": {
+    "message": "选择要保存的帖子"
+  },
+  "profileStatusComplete": {
+    "message": "已处理"
+  },
+  "profileStopLoading": {
+    "message": "停止加载"
+  },
+  "profileStoppingLoad": {
+    "message": "正在停止加载…"
+  },
+  "profileSubmitPostError": {
+    "message": "无法提交此帖的照片。"
+  },
+  "progressActiveCount": {
+    "message": "$1 项下载中"
+  },
+  "progressAriaLabel": {
+    "message": "拾图下载进度"
+  },
+  "progressLastSaved": {
+    "message": "最后保存：$1"
+  },
+  "progressReadInterrupted": {
+    "message": "进度读取中断，可在 Chrome 下载记录查看。"
+  },
+  "progressSavedSummary": {
+    "message": "已保存 $1/$2 项"
+  },
+  "progressSubmittedViewHistory": {
+    "message": "已提交下载，可在 Chrome 下载记录查看。"
+  },
+  "rangeOrderError": {
+    "message": "范围结束值须大于或等于起始值。"
+  },
+  "reloadPageRetry": {
+    "message": "点击刷新页面后重试"
+  },
+  "revealDirGeneric": {
+    "message": "文件已写入授权的本地文件夹，Chrome 无法直接打开它，请在访达或资源管理器中打开。"
+  },
+  "revealDirLastPath": {
+    "message": "最后保存：$1（自选文件夹无法由浏览器直接唤起访达，可复制路径在访达按 ⌘⇧G 打开）"
+  },
+  "revealDirNamed": {
+    "message": "文件已写入自选文件夹「$1」，Chrome 无法直接打开它，请在访达或资源管理器中打开。"
+  },
+  "revealFailed": {
+    "message": "无法打开下载文件夹，可点「下载记录」查看。"
+  },
+  "revealOpenedDefault": {
+    "message": "已打开 Chrome 默认下载文件夹。"
+  },
+  "revealOpenedFolder": {
+    "message": "已打开文件夹：$1"
+  },
+  "revealRequestedOpen": {
+    "message": "已请求系统打开下载文件夹。"
+  },
+  "sentenceEnd": {
+    "message": "。"
+  },
+  "statusFailedCount": {
+    "message": "$1 项失败"
+  },
+  "statusLoadingCarousel": {
+    "message": "正在后台加载完整轮播…"
+  },
+  "statusOpening": {
+    "message": "正在打开…"
+  },
+  "statusQueuedCount": {
+    "message": "已提交 $1 项"
+  },
+  "statusReadingPostPhotos": {
+    "message": "正在读取此帖照片…"
+  },
+  "statusSavedCount": {
+    "message": "已保存 $1 项"
+  },
+  "statusSubmitting": {
+    "message": "正在提交…"
+  },
+  "storyControlsAriaLabel": {
+    "message": "拾图快拍下载"
+  },
+  "storyDownloadCurrent": {
+    "message": "↓ 下载当前快拍"
+  },
+  "storyDownloadCurrentHighlight": {
+    "message": "↓ 下载当前精选快拍"
+  },
+  "storyDownloadGroup": {
+    "message": "↓ 下载同组已浏览快拍（$1 项）"
+  },
+  "storyDownloadGroupHighlight": {
+    "message": "↓ 下载同组已浏览精选快拍（$1 项）"
+  },
+  "storyPreparing": {
+    "message": "正在准备下载快拍…"
+  },
+  "storySubmitFailed": {
+    "message": "下载未提交，请重试。"
+  },
+  "transferPanelAriaLabel": {
+    "message": "拾图下载"
+  },
+  "videoNoDirectUrl": {
+    "message": "当前视频没有可下载的文件地址"
+  },
+  "zipBusyError": {
+    "message": "已有 ZIP 正在生成或下载，请稍后重试。"
+  },
+  "zipInvalidListError": {
+    "message": "ZIP 文件列表无效，请重新选择媒体。"
+  },
+  "zipInvalidPathError": {
+    "message": "ZIP 包含无效或重复的文件路径。"
+  },
+  "zipMaxBytesError": {
+    "message": "单个 ZIP 的媒体总大小最多为 128 MiB，请分批打包。"
+  },
+  "zipMaxEntriesError": {
+    "message": "单个 ZIP 最多支持 200 个文件。"
+  },
+  "zipReadTimeoutError": {
+    "message": "读取媒体超时，请减少文件数量后重试。"
+  },
+  "zipSaveFailedError": {
+    "message": "ZIP 保存失败，请检查下载设置后重试。"
+  },
+  "zipTimeoutError": {
+    "message": "打包超时，请减少文件数量后重试。"
+  }
+}

@@ -1,0 +1,1139 @@
+{
+  "actionCancelTask": {
+    "message": "キャンセル"
+  },
+  "actionClose": {
+    "message": "閉じる"
+  },
+  "actionCopied": {
+    "message": "コピー済み"
+  },
+  "actionCopyDir": {
+    "message": "フォルダをコピー"
+  },
+  "actionCopyPath": {
+    "message": "パスをコピー"
+  },
+  "actionDownloadHistory": {
+    "message": "ダウンロード履歴"
+  },
+  "actionPause": {
+    "message": "一時停止"
+  },
+  "actionResume": {
+    "message": "再開"
+  },
+  "actionRetryAfterGrant": {
+    "message": "許可後に再試行"
+  },
+  "actionSetAbsolutePath": {
+    "message": "絶対パスを設定"
+  },
+  "actionShowInFolder": {
+    "message": "フォルダで表示"
+  },
+  "archivePageTitle": {
+    "message": "PhotoPocket ZIP 作成"
+  },
+  "batchDuplicateLinksCount": {
+    "message": "重複 $1 件"
+  },
+  "batchErrCancel": {
+    "message": "キャンセルできませんでした。"
+  },
+  "batchErrPause": {
+    "message": "一時停止できませんでした。再試行してください。"
+  },
+  "batchErrRestore": {
+    "message": "前回のタスクを読み込めませんでした。ページを開き直してください。"
+  },
+  "batchErrResume": {
+    "message": "再開できませんでした。再試行してください。"
+  },
+  "batchErrRetry": {
+    "message": "失敗項目を再試行できませんでした。"
+  },
+  "batchErrStart": {
+    "message": "タスクを開始できませんでした。再試行してください。"
+  },
+  "batchFormatLabel": {
+    "message": "保存形式"
+  },
+  "batchHeading": {
+    "message": "リンク一括保存"
+  },
+  "batchImportAdded": {
+    "message": "$1 件のリンクを読み込みました"
+  },
+  "batchImportIgnoredDup": {
+    "message": "重複 $1 件をスキップ"
+  },
+  "batchImportLabel": {
+    "message": "TXT / CSV を読み込み"
+  },
+  "batchImportReadError": {
+    "message": "ファイルを読み込めませんでした。UTF-8 の TXT / CSV を選択してください。"
+  },
+  "batchImportReading": {
+    "message": "ファイルを読み込み中…"
+  },
+  "batchImportWrongType": {
+    "message": "TXT または CSV ファイルを選択してください。"
+  },
+  "batchInvalidLinksCount": {
+    "message": "無効 $1 件"
+  },
+  "batchLinksHelp": {
+    "message": "1 行に 1 リンク。CSV の場合はどの列にあっても構いません。"
+  },
+  "batchLinksLabel": {
+    "message": "Instagram リンク"
+  },
+  "batchLinksProgress": {
+    "message": "$1 / $2 件のリンクを処理済み"
+  },
+  "batchLoadingPrevious": {
+    "message": "前回のタスクを読み込み中…"
+  },
+  "batchMaxLinksError": {
+    "message": "1 タスク最大 $1 件"
+  },
+  "batchMediaLabel": {
+    "message": "メディア種類"
+  },
+  "batchMediaProgress": {
+    "message": "検出メディア $1 / $2 件保存済み"
+  },
+  "batchMediaStaged": {
+    "message": "$1 件 ZIP 待ち"
+  },
+  "batchPageTitle": {
+    "message": "リンク一括保存 · PhotoPocket"
+  },
+  "batchReadError": {
+    "message": "タスクを読み込めませんでした。ページを更新して再試行してください。"
+  },
+  "batchReadFailed": {
+    "message": "読み込み失敗"
+  },
+  "batchRetryFailed": {
+    "message": "失敗を再試行"
+  },
+  "batchStart": {
+    "message": "ダウンロード開始"
+  },
+  "batchStatusCancelled": {
+    "message": "キャンセル済み"
+  },
+  "batchStatusComplete": {
+    "message": "完了"
+  },
+  "batchStatusCooling": {
+    "message": "待機中"
+  },
+  "batchStatusIdle": {
+    "message": "未開始"
+  },
+  "batchStatusPaused": {
+    "message": "一時停止中"
+  },
+  "batchStatusPostsDoneDownloading": {
+    "message": "投稿処理完了・保存中"
+  },
+  "batchStatusRunning": {
+    "message": "処理中"
+  },
+  "batchSubmittedLinksCount": {
+    "message": "送信済みリンク $1 件"
+  },
+  "batchSubtitle": {
+    "message": "公開または許可された Instagram の投稿とリールを保存します。"
+  },
+  "batchTaskHeading": {
+    "message": "タスク進捗"
+  },
+  "batchValidLinksCount": {
+    "message": "有効リンク $1 件"
+  },
+  "bgDownloadError": {
+    "message": "リクエストを処理できませんでした。再試行してください。"
+  },
+  "bgMetaConnectError": {
+    "message": "Meta API に接続できません。後で再試行するか自動スクロールを選択してください。"
+  },
+  "bgProfileSwitchedError": {
+    "message": "プロフィールが切り替わりました。そのプロフィールで開き直してください。"
+  },
+  "contentCollectingPhotos": {
+    "message": "写真を収集中…"
+  },
+  "contentDownloadAll": {
+    "message": "↓ 全写真を保存"
+  },
+  "contentDownloadAllTitle": {
+    "message": "この投稿の写真をまとめて保存"
+  },
+  "contentDownloadSingle": {
+    "message": "↓ 写真を保存"
+  },
+  "contentDownloadSingleTitle": {
+    "message": "表示中の写真を保存"
+  },
+  "contentDownloadVideo": {
+    "message": "↓ 動画を保存"
+  },
+  "contentDownloadVideoCount": {
+    "message": "↓ 動画を保存（$1 件）"
+  },
+  "contentIncompleteCount": {
+    "message": "$1 枚を取得済み。"
+  },
+  "contentIncompleteCountExpected": {
+    "message": "$2 件中 $1 枚を取得済み。"
+  },
+  "contentIncompleteProgress": {
+    "message": "カルーセルが未完了です。$1 ダウンロードは開始していません。"
+  },
+  "contentIncompleteRetry": {
+    "message": "取得未完了・再試行"
+  },
+  "contentLeftPost": {
+    "message": "投稿から離れました。"
+  },
+  "contentNoPhotoTitle": {
+    "message": "保存できる写真がありません"
+  },
+  "contentNoPhotosFound": {
+    "message": "この投稿に保存可能な写真が見つかりません"
+  },
+  "contentOpenMediaSettings": {
+    "message": "メディア権限設定を開く"
+  },
+  "contentOpenSettingsFailedTitle": {
+    "message": "設定を開けませんでした。ポップアップから開いてください。"
+  },
+  "contentOpenSettingsHintTitle": {
+    "message": "ポップアップからダウンロード設定を開いてください。"
+  },
+  "contentPhotoUnrecognized": {
+    "message": "現在の写真を認識できません。再試行してください"
+  },
+  "contentPostActionsAriaLabel": {
+    "message": "投稿の保存"
+  },
+  "contentPreparingDownload": {
+    "message": "ダウンロードを準備中…"
+  },
+  "contentReadFailedRetry": {
+    "message": "取得失敗・再試行"
+  },
+  "contentReloadedTitle": {
+    "message": "PhotoPocket が再読み込みされました。ページを更新してください。"
+  },
+  "copiedAbsolutePath": {
+    "message": "絶対パスをコピーしました。Finder で Cmd+Shift+G を押して貼り付けてください。"
+  },
+  "copiedDirPath": {
+    "message": "フォルダパスをコピーしました。Finder で Cmd+Shift+G を押して貼り付けてください。"
+  },
+  "copiedFilePath": {
+    "message": "ファイルパスをコピーしました。"
+  },
+  "copiedRelativePath": {
+    "message": "相対パスをコピーしました。「絶対パスを設定」から一度入力するとフルパスを表示できます。"
+  },
+  "copyFailed": {
+    "message": "自動コピーできませんでした。上のパスを選択してコピーしてください。"
+  },
+  "downloadNoResponse": {
+    "message": "ダウンロードバックグラウンドが応答しません。再試行してください。"
+  },
+  "extDescription": {
+    "message": "Instagram の写真や動画を保存。プロフィール、保存済み、リンク一覧の一括保存と一時停止・再開に対応。"
+  },
+  "extName": {
+    "message": "PhotoPocket · Instagram 用メディア保存"
+  },
+  "formatFiles": {
+    "message": "個別ファイル"
+  },
+  "formatZip": {
+    "message": "ZIP ファイル"
+  },
+  "igRateLimitError": {
+    "message": "Instagram がリクエストを一時制限しました (429)。"
+  },
+  "igSignInRequiredError": {
+    "message": "Instagram への再ログインが必要です (401)。ログイン後に「再開」を押してください。"
+  },
+  "jobCancelledDetail": {
+    "message": "残りのタスクをキャンセルしました。送信済みの保存は Chrome が完了します。"
+  },
+  "jobCooldownPaused": {
+    "message": "Instagram レート制限 (429)。$1 以降に「再開」を押してください。"
+  },
+  "jobCooldownRunning": {
+    "message": "Instagram レート制限 (429)。$1 ごろ自動で再開します。"
+  },
+  "jobEmptyRangeError": {
+    "message": "指定範囲に処理できる投稿がありません。"
+  },
+  "jobMaxPostsError": {
+    "message": "1 タスク最大 $1 件までです。範囲を絞ってください。"
+  },
+  "jobPostDateUnknown": {
+    "message": "投稿 $1 の日付を読み取れませんでした。再試行できます。"
+  },
+  "jobPostIncompleteCarousel": {
+    "message": "投稿 $1 のカルーセルを完全に読み取れませんでした。"
+  },
+  "jobPostPreviewOnly": {
+    "message": "投稿 $1 はグリッドのプレビューのみ取得しました。"
+  },
+  "jobPostUnavailableVideo": {
+    "message": "投稿 $1 には直接保存できない動画が含まれています。"
+  },
+  "jobPostUnreadable": {
+    "message": "投稿 $1 のメディアを読み取れませんでした。再試行できます。"
+  },
+  "jobRecovered": {
+    "message": "タスクを復元しました。前回の続きから再開できます。"
+  },
+  "jobRepeatedRateLimit": {
+    "message": "レート制限 (429) が続いたため停止しました。待機後に「再開」を押してください。"
+  },
+  "jobSaveRequestFailed": {
+    "message": "保存リクエストに失敗しました。再試行できます。"
+  },
+  "listSeparator": {
+    "message": "、"
+  },
+  "mediaAll": {
+    "message": "写真と動画"
+  },
+  "mediaPhotoOnly": {
+    "message": "写真のみ"
+  },
+  "mediaTypeVideo": {
+    "message": "動画"
+  },
+  "mediaVideoOnly": {
+    "message": "動画のみ"
+  },
+  "metaContinueError": {
+    "message": "Meta から投稿一覧の続きを取得できませんでした。"
+  },
+  "metaIncompleteList": {
+    "message": "Meta から完全な一覧を取得できませんでした。取得分を処理します。"
+  },
+  "metaInvalidParams": {
+    "message": "Meta リクエストのパラメータが無効です。"
+  },
+  "metaPermissionDenied": {
+    "message": "Meta の権限が不足しています。権限を確認するか自動スクロールを選んでください。"
+  },
+  "metaQueryFailed": {
+    "message": "Meta の取得に失敗しました。後で再試行するか自動スクロールを選んでください。"
+  },
+  "metaRateLimited": {
+    "message": "Meta API の制限に達しました。後で再試行してください。"
+  },
+  "metaTokenExpired": {
+    "message": "Meta アクセストークンが無効または期限切れです。設定を更新してください。"
+  },
+  "metaUnreadableList": {
+    "message": "Meta から読み取れる投稿一覧が返りませんでした。"
+  },
+  "metricDownloading": {
+    "message": "ダウンロード中"
+  },
+  "metricFailed": {
+    "message": "失敗"
+  },
+  "metricSaved": {
+    "message": "保存済み"
+  },
+  "metricSkipped": {
+    "message": "スキップ"
+  },
+  "openDownloadFolder": {
+    "message": "保存先フォルダを開く"
+  },
+  "openHistoryFailed": {
+    "message": "履歴を開けませんでした。アドレスバーに chrome://downloads を入力してください。"
+  },
+  "openSettingsFailed": {
+    "message": "設定を開けませんでした。ツールバーの PhotoPocket → 設定を開いてください。"
+  },
+  "optionsBrowseDir": {
+    "message": "フォルダを表示…"
+  },
+  "optionsChooseDir": {
+    "message": "フォルダを選択…"
+  },
+  "optionsChooseDirFirst": {
+    "message": "先にフォルダを選択してください。"
+  },
+  "optionsDestDirectory": {
+    "message": "カスタムフォルダ"
+  },
+  "optionsDestDownloads": {
+    "message": "Chrome ダウンロードフォルダ"
+  },
+  "optionsDestinationLabel": {
+    "message": "保存先"
+  },
+  "optionsDirAccessFailed": {
+    "message": "フォルダにアクセスできませんでした。"
+  },
+  "optionsDirBrowseFailed": {
+    "message": "カスタムフォルダを開けませんでした。"
+  },
+  "optionsDirGrantFailed": {
+    "message": "フォルダの許可に失敗しました。"
+  },
+  "optionsDirPickerUnsupported": {
+    "message": "このブラウザはフォルダ選択に対応していません。"
+  },
+  "optionsFolderValidity": {
+    "message": "先頭スラッシュや .. を含まない相対パスを入力してください。"
+  },
+  "optionsGrantCdn": {
+    "message": "cdninstagram.com を許可"
+  },
+  "optionsGrantMedia": {
+    "message": "必要なホストを許可"
+  },
+  "optionsGroupAuthor": {
+    "message": "投稿者"
+  },
+  "optionsGroupDate": {
+    "message": "投稿日"
+  },
+  "optionsGroupHelp": {
+    "message": "指定順に最大 3 階層作成します。不明な値は unknown フォルダになります。"
+  },
+  "optionsGroupLayer": {
+    "message": "第 $1 階層"
+  },
+  "optionsGroupNone": {
+    "message": "なし"
+  },
+  "optionsGroupPost": {
+    "message": "投稿"
+  },
+  "optionsGroupType": {
+    "message": "種類"
+  },
+  "optionsHeading": {
+    "message": "PhotoPocket ダウンロード設定"
+  },
+  "optionsInvalidRelativePath": {
+    "message": "有効な相対パスを入力してください"
+  },
+  "optionsInvalidTemplate": {
+    "message": "有効なテンプレートを入力してください"
+  },
+  "optionsLayoutCustom": {
+    "message": "カスタム分類"
+  },
+  "optionsLayoutFlat": {
+    "message": "すべて同じフォルダに保存"
+  },
+  "optionsLayoutLabel": {
+    "message": "フォルダ整理"
+  },
+  "optionsLayoutPost": {
+    "message": "投稿ごとに分類"
+  },
+  "optionsLayoutProfile": {
+    "message": "アカウント・投稿ごとに分類"
+  },
+  "optionsLoadFailed": {
+    "message": "設定を読み込めませんでした。ページを開き直してください。"
+  },
+  "optionsLocalGranted": {
+    "message": "$1 への書き込みを許可済み。"
+  },
+  "optionsLocalNeedsGrant": {
+    "message": "$1 の再許可が必要です。"
+  },
+  "optionsLocalNone": {
+    "message": "フォルダが選択されていません。"
+  },
+  "optionsLocalPathHelp": {
+    "message": "ブラウザはカスタムフォルダの絶対パスを自動取得できません。一度入力すると完了カードにフルパスが表示されます。"
+  },
+  "optionsLocalPathLabel": {
+    "message": "ローカル絶対パス（任意）"
+  },
+  "optionsLocalPathPlaceholder": {
+    "message": "/Users/name/Pictures/Photos"
+  },
+  "optionsMediaAccessDesc": {
+    "message": "ZIP 作成やカスタムフォルダ書き込み時に必要です。一度許可したホストは再利用されます。"
+  },
+  "optionsMediaAccessTitle": {
+    "message": "メディアホストの許可"
+  },
+  "optionsMediaAllGranted": {
+    "message": "必要なメディアホストはすべて許可済みです。"
+  },
+  "optionsMediaCdnGranted": {
+    "message": "cdninstagram.com は許可済みです。"
+  },
+  "optionsMediaContinueGrant": {
+    "message": "選択したホストを許可しました。残りのホストも許可してください。"
+  },
+  "optionsMediaGrantFailed": {
+    "message": "ホストの許可に失敗しました。"
+  },
+  "optionsMediaNotAllGranted": {
+    "message": "すべてのホストが許可されませんでした。"
+  },
+  "optionsMediaPendingCount": {
+    "message": "あと $1 件のメディアホストが未許可です。"
+  },
+  "optionsMediaReturnRetry": {
+    "message": "Instagram に戻って再試行できます。"
+  },
+  "optionsMetaAccountLabel": {
+    "message": "プロアカウント ID"
+  },
+  "optionsMetaCheckCreds": {
+    "message": "プロアカウント ID とトークンを確認してください。"
+  },
+  "optionsMetaClear": {
+    "message": "認証情報を消去"
+  },
+  "optionsMetaClearFailed": {
+    "message": "Meta 設定を消去できませんでした。"
+  },
+  "optionsMetaConnect": {
+    "message": "許可して保存"
+  },
+  "optionsMetaDesc": {
+    "message": "接続するとビジネス/クリエイタープロフィールの取得に Meta Business Discovery を優先します。認証情報はこのセッション内のみ保持されます。"
+  },
+  "optionsMetaDocLink": {
+    "message": "Meta API と権限の説明 ↗"
+  },
+  "optionsMetaNotGranted": {
+    "message": "Meta ホストが許可されませんでした。"
+  },
+  "optionsMetaReadFailed": {
+    "message": "Meta 設定を読み込めませんでした。"
+  },
+  "optionsMetaRegrant": {
+    "message": "認証情報を保存済み。Meta ホストを再許可してください。"
+  },
+  "optionsMetaSaveFailed": {
+    "message": "Meta 設定を保存できませんでした。"
+  },
+  "optionsMetaSaved": {
+    "message": "認証情報を保存しました。初回取得時に検証します。"
+  },
+  "optionsMetaTitle": {
+    "message": "Meta プロアカウント API"
+  },
+  "optionsMetaTokenLabel": {
+    "message": "Facebook ユーザーアクセストークン"
+  },
+  "optionsMetaUnconfigured": {
+    "message": "Meta 未設定。Web ページの自動スクロールを使用します。"
+  },
+  "optionsNamingLabel": {
+    "message": "ファイル名"
+  },
+  "optionsNamingOriginal": {
+    "message": "元のファイル名"
+  },
+  "optionsNamingPrefixed": {
+    "message": "投稿コード + 元ファイル名"
+  },
+  "optionsNamingSequence": {
+    "message": "投稿コード + 3 桁連番"
+  },
+  "optionsNamingTemplate": {
+    "message": "カスタムテンプレート"
+  },
+  "optionsOpenChromeDownloads": {
+    "message": "Chrome ダウンロード設定を開く ↗"
+  },
+  "optionsPageTitle": {
+    "message": "設定 · PhotoPocket"
+  },
+  "optionsPreviewLabel": {
+    "message": "一括保存パスのプレビュー"
+  },
+  "optionsRegrantDir": {
+    "message": "フォルダを再許可"
+  },
+  "optionsSaveBtn": {
+    "message": "設定を保存"
+  },
+  "optionsSaveFailed": {
+    "message": "設定を保存できませんでした。"
+  },
+  "optionsSaved": {
+    "message": "設定を保存しました。"
+  },
+  "optionsShowSavedPathHelp": {
+    "message": "オンにすると最後に保存したファイルのパスとコピーボタンを表示します。"
+  },
+  "optionsShowSavedPathLabel": {
+    "message": "完了カードに保存パスを表示"
+  },
+  "optionsSubfolderHelp": {
+    "message": "/ で階層化できます。空欄なら選択先に直接保存します。"
+  },
+  "optionsSubfolderLabel": {
+    "message": "サブフォルダ"
+  },
+  "optionsTemplateHelp": {
+    "message": "使用可能: {author}, {date}, {time}, {downloadTime} (UTC), {type}, {mediaId}, {code}, {index}, {name}。拡張子は自動付与。"
+  },
+  "optionsTemplateLabel": {
+    "message": "テンプレート"
+  },
+  "optionsTemplateValidity": {
+    "message": "テンプレートを確認してください。スラッシュ等の禁止文字は使えません。"
+  },
+  "outputChromeQueueFailed": {
+    "message": "一部ファイルを Chrome のダウンロードに追加できませんでした。"
+  },
+  "outputDirAccessError": {
+    "message": "カスタムフォルダの権限を再許可してから再試行してください。"
+  },
+  "outputExpiredMediaLink": {
+    "message": "メディアリンクの期限が切れました。更新して再選択してください。"
+  },
+  "outputFetchMediaFailed": {
+    "message": "メディア取得に失敗しました。通信環境と権限を確認してください。"
+  },
+  "outputInvalidFilePath": {
+    "message": "ファイルパスが無効です。"
+  },
+  "outputInvalidMediaLink": {
+    "message": "メディア URL が無効です。Instagram を更新して再試行してください。"
+  },
+  "outputLocalWriteFailed": {
+    "message": "フォルダへの保存に失敗しました。権限と空き容量を確認してください。"
+  },
+  "outputMediaAccessError": {
+    "message": "設定画面で必要なメディアホストの権限を許可してから再試行してください。"
+  },
+  "outputMediaLinkUnavailable": {
+    "message": "メディア URL が利用できません。投稿を更新して再試行してください。"
+  },
+  "outputNoSavableMedia": {
+    "message": "保存できる Instagram メディアがありません。"
+  },
+  "outputPartialInvalidLinks": {
+    "message": "一部のメディア URL が無効です。更新して再試行してください。"
+  },
+  "outputSaveFailed": {
+    "message": "保存に失敗しました。設定を確認してください。"
+  },
+  "outputTooManyDuplicates": {
+    "message": "同名ファイルが多すぎます。ファイル名設定を変更してください。"
+  },
+  "outputZipCreateFailed": {
+    "message": "ZIP ファイルの作成に失敗しました。"
+  },
+  "outputZipInterrupted": {
+    "message": "ZIP 作成が中断されました。再試行してください。"
+  },
+  "outputZipLimitError": {
+    "message": "1 つの ZIP は最大 200 ファイルまでです。"
+  },
+  "popupBatchLinks": {
+    "message": "一括保存"
+  },
+  "popupCarouselHint": {
+    "message": "カルーセルをめくると続けて収集します。"
+  },
+  "popupChromePathHint": {
+    "message": "保存先は Chrome のダウンロード設定に従います。"
+  },
+  "popupCurrentMedia": {
+    "message": "このページのメディア"
+  },
+  "popupCurrentMediaCount": {
+    "message": "このページのメディア · $1 件"
+  },
+  "popupDeselectAll": {
+    "message": "すべて解除"
+  },
+  "popupDownloadSelected": {
+    "message": "選択を保存"
+  },
+  "popupDownloadSelectedCount": {
+    "message": "選択を保存（$1 件）"
+  },
+  "popupDownloadZip": {
+    "message": "ZIP で保存"
+  },
+  "popupGalleryLabel": {
+    "message": "保存可能なメディア"
+  },
+  "popupGridPreviewHint": {
+    "message": "グリッドではプレビュー画像になります。大きい画像は投稿を開いてください。"
+  },
+  "popupInitialStatus": {
+    "message": "カルーセルをめくると写真を続けて収集します。"
+  },
+  "popupLimit": {
+    "message": "最近収集した 200 件を表示しています。"
+  },
+  "popupMediaAccessBtn": {
+    "message": "メディア権限"
+  },
+  "popupNoMediaCopy": {
+    "message": "投稿を開くかスクロールして再スキャンしてください。"
+  },
+  "popupNoMediaTitle": {
+    "message": "メディアが見つかりません"
+  },
+  "popupOpenFolderError": {
+    "message": "保存先フォルダを開けませんでした。"
+  },
+  "popupOpenIgCopy": {
+    "message": "投稿やプロフィールを開いて PhotoPocket をクリックしてください。"
+  },
+  "popupOpenIgTitle": {
+    "message": "Instagram を開いて開始"
+  },
+  "popupOpenInstagram": {
+    "message": "Instagram を開く ↗"
+  },
+  "popupPackingZip": {
+    "message": "$1 件を ZIP 圧縮中…"
+  },
+  "popupPreviewAlt": {
+    "message": "プレビュー $1"
+  },
+  "popupProcessedWithFailures": {
+    "message": "$1 件処理済み、$2 件失敗しました。"
+  },
+  "popupProcessingMedia": {
+    "message": "$1 件を処理中…"
+  },
+  "popupRefresh": {
+    "message": "再スキャン"
+  },
+  "popupReloadTabHint": {
+    "message": "拡張機能の有効化前に開いたタブは一度更新が必要です。"
+  },
+  "popupSavedCount": {
+    "message": "$1 件保存しました。"
+  },
+  "popupScanErrorCopy": {
+    "message": "Instagram を開いている場合はページを更新してください。"
+  },
+  "popupScanErrorTitle": {
+    "message": "スキャンできません"
+  },
+  "popupScanResults": {
+    "message": "スキャン結果"
+  },
+  "popupScanning": {
+    "message": "スキャン中…"
+  },
+  "popupScanningCopy": {
+    "message": "読み込まれた写真を探しています。"
+  },
+  "popupScanningStatus": {
+    "message": "ページをスキャン中…"
+  },
+  "popupSelectAll": {
+    "message": "すべて選択"
+  },
+  "popupSelectPhotoIndex": {
+    "message": "写真 $1 を選択"
+  },
+  "popupSelectVideoIndex": {
+    "message": "動画 $1 を選択"
+  },
+  "popupSettings": {
+    "message": "設定"
+  },
+  "popupStoryHint": {
+    "message": "ストーリーを送ると表示済みのメディアを収集します。"
+  },
+  "popupStreamVideoHint": {
+    "message": "一部の動画はストリーミング再生のみのため保存できません。"
+  },
+  "popupSubmitFailed": {
+    "message": "ダウンロードを送信できませんでした。再スキャンしてください。"
+  },
+  "popupSubmittedCount": {
+    "message": "$1 件送信しました。Chrome の履歴を確認してください。"
+  },
+  "popupSubtitle": {
+    "message": "Instagram メディア保存"
+  },
+  "popupThumbnailSuffix": {
+    "message": "（グリッドプレビュー）"
+  },
+  "popupTitle": {
+    "message": "PhotoPocket"
+  },
+  "profileAutoLoadDownload": {
+    "message": "自動読込して保存"
+  },
+  "profileAutoLoadFailed": {
+    "message": "自動読み込みに失敗しました。"
+  },
+  "profileAutoTitleOther": {
+    "message": "自動スクロールで収集し、完了後に元の位置へ戻ります"
+  },
+  "profileAutoTitleProfile": {
+    "message": "プロアカウントは Meta API を優先、その他は自動スクロール"
+  },
+  "profileBatchError": {
+    "message": "一括タスクでエラーが発生しました。"
+  },
+  "profileBatchOptions": {
+    "message": "一括設定"
+  },
+  "profileCardDownload": {
+    "message": "↓ この投稿を保存"
+  },
+  "profileCardDownloadAria": {
+    "message": "この投稿の写真を保存"
+  },
+  "profileDownloadAllPhotos": {
+    "message": "↓ 全写真を保存"
+  },
+  "profileDownloadFailedRetry": {
+    "message": "失敗・再試行"
+  },
+  "profileDownloadLoadedPhotos": {
+    "message": "↓ 読込済み写真を保存"
+  },
+  "profileDownloadLoadedReels": {
+    "message": "↓ 読込済みリールを保存"
+  },
+  "profileDownloadSaved": {
+    "message": "↓ 保存済みをダウンロード"
+  },
+  "profileDownloadSelectedPosts": {
+    "message": "選択した投稿を保存"
+  },
+  "profileFoundPostsCount": {
+    "message": "$1 件検出"
+  },
+  "profileItemIndex": {
+    "message": "$1 件目"
+  },
+  "profileLeftProfile": {
+    "message": "プロフィールから離れました。"
+  },
+  "profileLimitReachedNote": {
+    "message": "上限 $1 件に達しました。"
+  },
+  "profileLoadStopped": {
+    "message": "停止しました。ダウンロードは未開始です。"
+  },
+  "profileLoadStoppedCount": {
+    "message": "停止しました · $1 件検出。ダウンロードは未開始です。"
+  },
+  "profileLoadingAriaLabel": {
+    "message": "投稿を読み込み中"
+  },
+  "profileLoadingMeta": {
+    "message": "Meta API で取得中"
+  },
+  "profileLoadingScroll": {
+    "message": "自動スクロール中"
+  },
+  "profileMediaAccessHint": {
+    "message": "設定で許可できます。"
+  },
+  "profileMediaCounters": {
+    "message": "保存 $1 · 保存中 $2 · 失敗 $3 · スキップ $4"
+  },
+  "profileMediaProgressAriaLabel": {
+    "message": "検出メディア進捗"
+  },
+  "profileMetaNoData": {
+    "message": "Meta データなしのためページから読み込みます。"
+  },
+  "profileMetaNotConnected": {
+    "message": "Meta 未接続のためページから読み込みます。"
+  },
+  "profileMetaSourceNote": {
+    "message": "Meta API から取得しました。"
+  },
+  "profileMetaUnconfigured": {
+    "message": "設定で Meta に再接続してから続行してください。"
+  },
+  "profileMetaUnsupported": {
+    "message": "Meta はこのプロフィールを取得できません。一時停止しました。"
+  },
+  "profileNoGridError": {
+    "message": "読み込める投稿グリッドがありません。"
+  },
+  "profileNoPhotosInPost": {
+    "message": "この投稿に保存可能な写真はありません。"
+  },
+  "profileNoPhotosShort": {
+    "message": "写真なし"
+  },
+  "profileNoPostsInDateRange": {
+    "message": "選択した期間に投稿がありません。"
+  },
+  "profileNoPostsYet": {
+    "message": "このプロフィールに処理できる投稿がありません。"
+  },
+  "profileOpeningMediaSettings": {
+    "message": "メディア権限設定を開いています"
+  },
+  "profileOptFiles": {
+    "message": "個別ファイルで保存"
+  },
+  "profileOptFormat": {
+    "message": "形式"
+  },
+  "profileOptFromDate": {
+    "message": "開始日"
+  },
+  "profileOptFromIndex": {
+    "message": "開始位置"
+  },
+  "profileOptLoadMode": {
+    "message": "読込方式"
+  },
+  "profileOptManual": {
+    "message": "読込後に手動選択"
+  },
+  "profileOptMedia": {
+    "message": "メディア"
+  },
+  "profileOptModeAuto": {
+    "message": "自動（Meta API 優先）"
+  },
+  "profileOptModeLoaded": {
+    "message": "読み込み済みのみ"
+  },
+  "profileOptModeScroll": {
+    "message": "現在のページを自動スクロール"
+  },
+  "profileOptPhotosOnly": {
+    "message": "写真のみ"
+  },
+  "profileOptStart": {
+    "message": "開始"
+  },
+  "profileOptToDate": {
+    "message": "終了日"
+  },
+  "profileOptToIndex": {
+    "message": "終了位置"
+  },
+  "profileOptVideosOnly": {
+    "message": "動画のみ"
+  },
+  "profileOptZip": {
+    "message": "バッチ ZIP で保存"
+  },
+  "profileOptionsTitle": {
+    "message": "一括オプション"
+  },
+  "profileOwnerHeading": {
+    "message": "PhotoPocket · @$1"
+  },
+  "profilePanelAriaLabel": {
+    "message": "PhotoPocket 一括保存"
+  },
+  "profilePartialLabel": {
+    "message": "$1 · 一部"
+  },
+  "profilePartialSavedTag": {
+    "message": "取得分のみ保存"
+  },
+  "profilePartialTitle": {
+    "message": "$1 未取得の写真がある可能性があります。"
+  },
+  "profilePostsNeedRetry": {
+    "message": "$1 件再試行が必要"
+  },
+  "profilePostsProgressSentence": {
+    "message": "$1 $2 / $3 件。"
+  },
+  "profilePreviewHint": {
+    "message": "グリッドのプレビューのみ取得しました。他写真は投稿を開いて保存してください。"
+  },
+  "profilePreviewSaved": {
+    "message": "プレビュー保存済み"
+  },
+  "profilePreviewSubmitted": {
+    "message": "プレビュー送信済み"
+  },
+  "profilePreviewTag": {
+    "message": "プレビュー"
+  },
+  "profileProgressAriaLabel": {
+    "message": "処理済み投稿"
+  },
+  "profileReading": {
+    "message": "読み込み中…"
+  },
+  "profileReadingPostTitle": {
+    "message": "投稿の写真を読み込み中"
+  },
+  "profileRefreshPage": {
+    "message": "ページ更新"
+  },
+  "profileRetryAfterGrant": {
+    "message": "許可後に再試行"
+  },
+  "profileRetryFailed": {
+    "message": "失敗を再試行"
+  },
+  "profileSavedHeading": {
+    "message": "PhotoPocket · 保存済み"
+  },
+  "profileScrollStalledNote": {
+    "message": "追加投稿の待機がタイムアウトしました。取得分を処理します。"
+  },
+  "profileSelectAtLeastOne": {
+    "message": "1 件以上選択してください。"
+  },
+  "profileSelectTitle": {
+    "message": "保存する投稿を選択"
+  },
+  "profileStatusComplete": {
+    "message": "処理済み"
+  },
+  "profileStopLoading": {
+    "message": "読込停止"
+  },
+  "profileStoppingLoad": {
+    "message": "停止中…"
+  },
+  "profileSubmitPostError": {
+    "message": "この投稿の写真を送信できませんでした。"
+  },
+  "progressActiveCount": {
+    "message": "$1 件ダウンロード中"
+  },
+  "progressAriaLabel": {
+    "message": "PhotoPocket 進捗"
+  },
+  "progressLastSaved": {
+    "message": "最終保存: $1"
+  },
+  "progressReadInterrupted": {
+    "message": "進捗の取得が中断されました。Chrome の履歴で確認してください。"
+  },
+  "progressSavedSummary": {
+    "message": "$1/$2 件保存済み"
+  },
+  "progressSubmittedViewHistory": {
+    "message": "送信済み。Chrome のダウンロード履歴で確認できます。"
+  },
+  "rangeOrderError": {
+    "message": "終了位置は開始位置以上にしてください。"
+  },
+  "reloadPageRetry": {
+    "message": "更新して再試行"
+  },
+  "revealDirGeneric": {
+    "message": "許可済みローカルフォルダに保存されました。Chrome から直接開けないため、Finder またはエクスプローラーで開いてください。"
+  },
+  "revealDirLastPath": {
+    "message": "最終保存: $1（カスタムフォルダはブラウザから直接開けません。パスをコピーし Finder で Cmd+Shift+G を押してください）"
+  },
+  "revealDirNamed": {
+    "message": "カスタムフォルダ「$1」に保存されました。Chrome から直接開けないため、Finder またはエクスプローラーで開いてください。"
+  },
+  "revealFailed": {
+    "message": "保存先フォルダを開けませんでした。Chrome のダウンロード履歴を確認してください。"
+  },
+  "revealOpenedDefault": {
+    "message": "Chrome の既定ダウンロードフォルダを開きました。"
+  },
+  "revealOpenedFolder": {
+    "message": "フォルダを開きました: $1"
+  },
+  "revealRequestedOpen": {
+    "message": "ダウンロードフォルダを開くようリクエストしました。"
+  },
+  "sentenceEnd": {
+    "message": "。"
+  },
+  "statusFailedCount": {
+    "message": "$1 件失敗"
+  },
+  "statusLoadingCarousel": {
+    "message": "バックグラウンドでカルーセルを読み込み中…"
+  },
+  "statusOpening": {
+    "message": "開いています…"
+  },
+  "statusQueuedCount": {
+    "message": "$1 件送信済み"
+  },
+  "statusReadingPostPhotos": {
+    "message": "投稿の写真を読み込み中…"
+  },
+  "statusSavedCount": {
+    "message": "$1 件保存済み"
+  },
+  "statusSubmitting": {
+    "message": "送信中…"
+  },
+  "storyControlsAriaLabel": {
+    "message": "PhotoPocket ストーリー保存"
+  },
+  "storyDownloadCurrent": {
+    "message": "↓ 現在のストーリーを保存"
+  },
+  "storyDownloadCurrentHighlight": {
+    "message": "↓ 現在のハイライトを保存"
+  },
+  "storyDownloadGroup": {
+    "message": "↓ 表示済みストーリーを保存（$1 件）"
+  },
+  "storyDownloadGroupHighlight": {
+    "message": "↓ 表示済みハイライトを保存（$1 件）"
+  },
+  "storyPreparing": {
+    "message": "ストーリー保存を準備中…"
+  },
+  "storySubmitFailed": {
+    "message": "送信できませんでした。再試行してください。"
+  },
+  "transferPanelAriaLabel": {
+    "message": "PhotoPocket ダウンロード"
+  },
+  "videoNoDirectUrl": {
+    "message": "この動画には直接保存できる URL がありません"
+  },
+  "zipBusyError": {
+    "message": "別の ZIP を作成またはダウンロード中です。しばらくしてから再試行してください。"
+  },
+  "zipInvalidListError": {
+    "message": "ZIP ファイルリストが無効です。メディアを選び直してください。"
+  },
+  "zipInvalidPathError": {
+    "message": "ZIP に無効または重複したファイルパスが含まれています。"
+  },
+  "zipMaxBytesError": {
+    "message": "1 つの ZIP は合計 128 MiB までです。分けて保存してください。"
+  },
+  "zipMaxEntriesError": {
+    "message": "1 つの ZIP には最大 200 ファイルまで含められます。"
+  },
+  "zipReadTimeoutError": {
+    "message": "メディアの読み込みがタイムアウトしました。ファイル数を減らして再試行してください。"
+  },
+  "zipSaveFailedError": {
+    "message": "ZIP の保存に失敗しました。ダウンロード設定を確認してください。"
+  },
+  "zipTimeoutError": {
+    "message": "圧縮がタイムアウトしました。ファイル数を減らして再試行してください。"
+  }
+}

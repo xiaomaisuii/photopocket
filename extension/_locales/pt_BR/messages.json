@@ -1,0 +1,1139 @@
+{
+  "actionCancelTask": {
+    "message": "Cancelar tarefa"
+  },
+  "actionClose": {
+    "message": "Fechar"
+  },
+  "actionCopied": {
+    "message": "Copiado"
+  },
+  "actionCopyDir": {
+    "message": "Copiar pasta"
+  },
+  "actionCopyPath": {
+    "message": "Copiar caminho"
+  },
+  "actionDownloadHistory": {
+    "message": "Downloads"
+  },
+  "actionPause": {
+    "message": "Pausar"
+  },
+  "actionResume": {
+    "message": "Retomar"
+  },
+  "actionRetryAfterGrant": {
+    "message": "Tentar após autorizar"
+  },
+  "actionSetAbsolutePath": {
+    "message": "Definir caminho"
+  },
+  "actionShowInFolder": {
+    "message": "Mostrar na pasta"
+  },
+  "archivePageTitle": {
+    "message": "Criador ZIP PhotoPocket"
+  },
+  "batchDuplicateLinksCount": {
+    "message": "$1 duplicados"
+  },
+  "batchErrCancel": {
+    "message": "Não foi possível cancelar a tarefa."
+  },
+  "batchErrPause": {
+    "message": "Não foi possível pausar a tarefa."
+  },
+  "batchErrRestore": {
+    "message": "Não foi possível carregar a tarefa anterior."
+  },
+  "batchErrResume": {
+    "message": "Não foi possível retomar a tarefa."
+  },
+  "batchErrRetry": {
+    "message": "Não foi possível tentar novamente."
+  },
+  "batchErrStart": {
+    "message": "Não foi possível iniciar a tarefa."
+  },
+  "batchFormatLabel": {
+    "message": "Formato"
+  },
+  "batchHeading": {
+    "message": "Download por links"
+  },
+  "batchImportAdded": {
+    "message": "$1 links importados"
+  },
+  "batchImportIgnoredDup": {
+    "message": "$1 duplicados ignorados"
+  },
+  "batchImportLabel": {
+    "message": "Importar TXT ou CSV"
+  },
+  "batchImportReadError": {
+    "message": "Não foi possível ler o arquivo. Use UTF-8."
+  },
+  "batchImportReading": {
+    "message": "Lendo arquivo…"
+  },
+  "batchImportWrongType": {
+    "message": "Escolha um arquivo TXT ou CSV."
+  },
+  "batchInvalidLinksCount": {
+    "message": "$1 inválidos"
+  },
+  "batchLinksHelp": {
+    "message": "Um link por linha. Em CSV os links podem estar em qualquer coluna."
+  },
+  "batchLinksLabel": {
+    "message": "Links do Instagram"
+  },
+  "batchLinksProgress": {
+    "message": "$1 / $2 links processados"
+  },
+  "batchLoadingPrevious": {
+    "message": "Carregando tarefa anterior…"
+  },
+  "batchMaxLinksError": {
+    "message": "Máximo de $1 por tarefa"
+  },
+  "batchMediaLabel": {
+    "message": "Tipo de mídia"
+  },
+  "batchMediaProgress": {
+    "message": "$1 / $2 mídias salvas"
+  },
+  "batchMediaStaged": {
+    "message": "$1 aguardando ZIP"
+  },
+  "batchPageTitle": {
+    "message": "Download em lote · PhotoPocket"
+  },
+  "batchReadError": {
+    "message": "Não foi possível ler a tarefa. Atualize a página."
+  },
+  "batchReadFailed": {
+    "message": "Falha ao carregar"
+  },
+  "batchRetryFailed": {
+    "message": "Tentar falhas"
+  },
+  "batchStart": {
+    "message": "Iniciar download"
+  },
+  "batchStatusCancelled": {
+    "message": "Cancelada"
+  },
+  "batchStatusComplete": {
+    "message": "Concluída"
+  },
+  "batchStatusCooling": {
+    "message": "Aguardando"
+  },
+  "batchStatusIdle": {
+    "message": "Não iniciada"
+  },
+  "batchStatusPaused": {
+    "message": "Pausada"
+  },
+  "batchStatusPostsDoneDownloading": {
+    "message": "Posts processados, baixando mídia"
+  },
+  "batchStatusRunning": {
+    "message": "Processando"
+  },
+  "batchSubmittedLinksCount": {
+    "message": "$1 links enviados"
+  },
+  "batchSubtitle": {
+    "message": "Salve posts e Reels públicos ou autorizados do Instagram."
+  },
+  "batchTaskHeading": {
+    "message": "Progresso da tarefa"
+  },
+  "batchValidLinksCount": {
+    "message": "$1 links válidos"
+  },
+  "bgDownloadError": {
+    "message": "Não foi possível processar o pedido de download."
+  },
+  "bgMetaConnectError": {
+    "message": "Não foi possível conectar à API da Meta. Use rolagem automática."
+  },
+  "bgProfileSwitchedError": {
+    "message": "O perfil mudou. Reabra a tarefa nesse perfil."
+  },
+  "contentCollectingPhotos": {
+    "message": "Coletando fotos…"
+  },
+  "contentDownloadAll": {
+    "message": "↓ Salvar todas"
+  },
+  "contentDownloadAllTitle": {
+    "message": "Salvar todas as fotos do post"
+  },
+  "contentDownloadSingle": {
+    "message": "↓ Salvar foto"
+  },
+  "contentDownloadSingleTitle": {
+    "message": "Salvar a foto visível"
+  },
+  "contentDownloadVideo": {
+    "message": "↓ Salvar vídeo"
+  },
+  "contentDownloadVideoCount": {
+    "message": "↓ Salvar vídeos ($1)"
+  },
+  "contentIncompleteCount": {
+    "message": "$1 fotos lidas."
+  },
+  "contentIncompleteCountExpected": {
+    "message": "$1 de $2 fotos lidas."
+  },
+  "contentIncompleteProgress": {
+    "message": "Carrossel incompleto. $1 Download não iniciado."
+  },
+  "contentIncompleteRetry": {
+    "message": "Incompleto, tentar novamente"
+  },
+  "contentLeftPost": {
+    "message": "Você saiu do post."
+  },
+  "contentNoPhotoTitle": {
+    "message": "Sem foto disponível"
+  },
+  "contentNoPhotosFound": {
+    "message": "Nenhuma foto disponível neste post"
+  },
+  "contentOpenMediaSettings": {
+    "message": "Abrir permissões de mídia"
+  },
+  "contentOpenSettingsFailedTitle": {
+    "message": "Abra Ajustes pelo popup do PhotoPocket."
+  },
+  "contentOpenSettingsHintTitle": {
+    "message": "Abra Ajustes pelo popup do PhotoPocket."
+  },
+  "contentPhotoUnrecognized": {
+    "message": "Foto não reconhecida. Tente novamente."
+  },
+  "contentPostActionsAriaLabel": {
+    "message": "Downloads do post"
+  },
+  "contentPreparingDownload": {
+    "message": "Preparando download…"
+  },
+  "contentReadFailedRetry": {
+    "message": "Falha ao ler, tentar novamente"
+  },
+  "contentReloadedTitle": {
+    "message": "PhotoPocket foi recarregado. Atualize a página."
+  },
+  "copiedAbsolutePath": {
+    "message": "Caminho completo copiado. Cole no Finder (Cmd+Shift+G)."
+  },
+  "copiedDirPath": {
+    "message": "Pasta copiada. Cole no Finder (Cmd+Shift+G)."
+  },
+  "copiedFilePath": {
+    "message": "Caminho do arquivo copiado."
+  },
+  "copiedRelativePath": {
+    "message": "Caminho relativo copiado. Defina o caminho completo nas configurações."
+  },
+  "copyFailed": {
+    "message": "Não foi possível copiar automaticamente. Copie o caminho acima."
+  },
+  "downloadNoResponse": {
+    "message": "O serviço de download não respondeu."
+  },
+  "extDescription": {
+    "message": "Salve fotos e vídeos disponíveis do Instagram em posts, perfis, salvos ou listas de links com pausa e retomada."
+  },
+  "extName": {
+    "message": "PhotoPocket · Baixador para Instagram"
+  },
+  "formatFiles": {
+    "message": "Arquivos individuais"
+  },
+  "formatZip": {
+    "message": "Arquivo ZIP"
+  },
+  "igRateLimitError": {
+    "message": "O Instagram limitou temporariamente as requisições (429)."
+  },
+  "igSignInRequiredError": {
+    "message": "O Instagram exige novo login (401). Entre e clique em Retomar."
+  },
+  "jobCancelledDetail": {
+    "message": "Tarefas restantes canceladas. Downloads enviados continuarão no Chrome."
+  },
+  "jobCooldownPaused": {
+    "message": "Limite do Instagram (429). Clique em Retomar após $1."
+  },
+  "jobCooldownRunning": {
+    "message": "Limite do Instagram (429). Retomando por volta de $1."
+  },
+  "jobEmptyRangeError": {
+    "message": "Nenhum post no intervalo selecionado."
+  },
+  "jobMaxPostsError": {
+    "message": "Máximo de $1 posts por tarefa."
+  },
+  "jobPostDateUnknown": {
+    "message": "Não foi possível ler a data de $1."
+  },
+  "jobPostIncompleteCarousel": {
+    "message": "Carrossel de $1 não foi lido por completo."
+  },
+  "jobPostPreviewOnly": {
+    "message": "Apenas a prévia de $1 foi lida."
+  },
+  "jobPostUnavailableVideo": {
+    "message": "$1 tem vídeo sem URL direta."
+  },
+  "jobPostUnreadable": {
+    "message": "Não foi possível ler a mídia de $1."
+  },
+  "jobRecovered": {
+    "message": "Tarefa recuperada. Continue de onde parou."
+  },
+  "jobRepeatedRateLimit": {
+    "message": "Limites repetidos (429). Espera concluída; clique em Retomar."
+  },
+  "jobSaveRequestFailed": {
+    "message": "Falha ao salvar. Tente novamente."
+  },
+  "listSeparator": {
+    "message": ", "
+  },
+  "mediaAll": {
+    "message": "Fotos e vídeos"
+  },
+  "mediaPhotoOnly": {
+    "message": "Somente fotos"
+  },
+  "mediaTypeVideo": {
+    "message": "Vídeo"
+  },
+  "mediaVideoOnly": {
+    "message": "Somente vídeos"
+  },
+  "metaContinueError": {
+    "message": "Não foi possível continuar lendo a Meta."
+  },
+  "metaIncompleteList": {
+    "message": "A Meta retornou lista incompleta. Processando o que foi encontrado."
+  },
+  "metaInvalidParams": {
+    "message": "Parâmetros Meta inválidos."
+  },
+  "metaPermissionDenied": {
+    "message": "Permissões Meta insuficientes. Use rolagem automática."
+  },
+  "metaQueryFailed": {
+    "message": "Consulta Meta falhou. Tente mais tarde."
+  },
+  "metaRateLimited": {
+    "message": "Limite da API Meta atingido."
+  },
+  "metaTokenExpired": {
+    "message": "Token Meta expirado ou inválido."
+  },
+  "metaUnreadableList": {
+    "message": "A Meta não retornou lista legível."
+  },
+  "metricDownloading": {
+    "message": "Baixando"
+  },
+  "metricFailed": {
+    "message": "Falhas"
+  },
+  "metricSaved": {
+    "message": "Salvos"
+  },
+  "metricSkipped": {
+    "message": "Ignorados"
+  },
+  "openDownloadFolder": {
+    "message": "Abrir pasta de downloads"
+  },
+  "openHistoryFailed": {
+    "message": "Não foi possível abrir o histórico. Acesse chrome://downloads."
+  },
+  "openSettingsFailed": {
+    "message": "Abra Configurações pelo ícone do PhotoPocket."
+  },
+  "optionsBrowseDir": {
+    "message": "Abrir pasta…"
+  },
+  "optionsChooseDir": {
+    "message": "Escolher pasta…"
+  },
+  "optionsChooseDirFirst": {
+    "message": "Escolha uma pasta primeiro."
+  },
+  "optionsDestDirectory": {
+    "message": "Pasta personalizada"
+  },
+  "optionsDestDownloads": {
+    "message": "Downloads do Chrome"
+  },
+  "optionsDestinationLabel": {
+    "message": "Local de salvamento"
+  },
+  "optionsDirAccessFailed": {
+    "message": "Falha ao acessar pasta."
+  },
+  "optionsDirBrowseFailed": {
+    "message": "Não foi possível abrir a pasta."
+  },
+  "optionsDirGrantFailed": {
+    "message": "Falha ao autorizar pasta."
+  },
+  "optionsDirPickerUnsupported": {
+    "message": "Seletor de pasta não suportado."
+  },
+  "optionsFolderValidity": {
+    "message": "Use apenas caminho relativo sem barras iniciais ou .."
+  },
+  "optionsGrantCdn": {
+    "message": "Permitir cdninstagram.com"
+  },
+  "optionsGrantMedia": {
+    "message": "Permitir hosts necessários"
+  },
+  "optionsGroupAuthor": {
+    "message": "Autor"
+  },
+  "optionsGroupDate": {
+    "message": "Data"
+  },
+  "optionsGroupHelp": {
+    "message": "Até 3 níveis na ordem escolhida."
+  },
+  "optionsGroupLayer": {
+    "message": "Nível $1"
+  },
+  "optionsGroupNone": {
+    "message": "Nenhum"
+  },
+  "optionsGroupPost": {
+    "message": "Post"
+  },
+  "optionsGroupType": {
+    "message": "Tipo"
+  },
+  "optionsHeading": {
+    "message": "Configurações de Download"
+  },
+  "optionsInvalidRelativePath": {
+    "message": "Digite um caminho relativo válido"
+  },
+  "optionsInvalidTemplate": {
+    "message": "Digite um modelo válido"
+  },
+  "optionsLayoutCustom": {
+    "message": "Personalizado"
+  },
+  "optionsLayoutFlat": {
+    "message": "Tudo em uma pasta"
+  },
+  "optionsLayoutLabel": {
+    "message": "Organização"
+  },
+  "optionsLayoutPost": {
+    "message": "Somente por post"
+  },
+  "optionsLayoutProfile": {
+    "message": "Por conta e post"
+  },
+  "optionsLoadFailed": {
+    "message": "Falha ao carregar ajustes."
+  },
+  "optionsLocalGranted": {
+    "message": "Permissão concedida para $1."
+  },
+  "optionsLocalNeedsGrant": {
+    "message": "$1 precisa de nova permissão."
+  },
+  "optionsLocalNone": {
+    "message": "Nenhuma pasta selecionada."
+  },
+  "optionsLocalPathHelp": {
+    "message": "Preencha uma vez para exibir e copiar o caminho completo."
+  },
+  "optionsLocalPathLabel": {
+    "message": "Caminho absoluto local (opcional)"
+  },
+  "optionsLocalPathPlaceholder": {
+    "message": "/Users/name/Pictures/Photos"
+  },
+  "optionsMediaAccessDesc": {
+    "message": "Necessário para ZIP ou pasta personalizada."
+  },
+  "optionsMediaAccessTitle": {
+    "message": "Permissões de mídia"
+  },
+  "optionsMediaAllGranted": {
+    "message": "Todos os hosts necessários estão autorizados."
+  },
+  "optionsMediaCdnGranted": {
+    "message": "cdninstagram.com está autorizado."
+  },
+  "optionsMediaContinueGrant": {
+    "message": "Continue autorizando os hosts acima."
+  },
+  "optionsMediaGrantFailed": {
+    "message": "Falha ao autorizar hosts."
+  },
+  "optionsMediaNotAllGranted": {
+    "message": "Nem todos os hosts foram autorizados."
+  },
+  "optionsMediaPendingCount": {
+    "message": "Faltam $1 hosts para autorizar."
+  },
+  "optionsMediaReturnRetry": {
+    "message": "Volte ao Instagram e tente novamente."
+  },
+  "optionsMetaAccountLabel": {
+    "message": "ID da conta profissional"
+  },
+  "optionsMetaCheckCreds": {
+    "message": "Verifique ID e token."
+  },
+  "optionsMetaClear": {
+    "message": "Limpar credenciais"
+  },
+  "optionsMetaClearFailed": {
+    "message": "Falha ao limpar Meta."
+  },
+  "optionsMetaConnect": {
+    "message": "Autorizar e salvar"
+  },
+  "optionsMetaDesc": {
+    "message": "Prioriza Meta Business Discovery para perfis comerciais. Credenciais ficam apenas nesta sessão. "
+  },
+  "optionsMetaDocLink": {
+    "message": "Guia da API Meta ↗"
+  },
+  "optionsMetaNotGranted": {
+    "message": "Permissão Meta não concedida."
+  },
+  "optionsMetaReadFailed": {
+    "message": "Falha ao ler Meta."
+  },
+  "optionsMetaRegrant": {
+    "message": "Reautorize o host da Meta."
+  },
+  "optionsMetaSaveFailed": {
+    "message": "Falha ao salvar Meta."
+  },
+  "optionsMetaSaved": {
+    "message": "Credenciais salvas."
+  },
+  "optionsMetaTitle": {
+    "message": "API Meta Profissional"
+  },
+  "optionsMetaTokenLabel": {
+    "message": "Token de acesso de usuário do Facebook"
+  },
+  "optionsMetaUnconfigured": {
+    "message": "Meta não configurada. Usará rolagem automática."
+  },
+  "optionsNamingLabel": {
+    "message": "Nomeação"
+  },
+  "optionsNamingOriginal": {
+    "message": "Nome original"
+  },
+  "optionsNamingPrefixed": {
+    "message": "Código + nome original"
+  },
+  "optionsNamingSequence": {
+    "message": "Código + índice (3 dígitos)"
+  },
+  "optionsNamingTemplate": {
+    "message": "Modelo personalizado"
+  },
+  "optionsOpenChromeDownloads": {
+    "message": "Abrir ajustes do Chrome ↗"
+  },
+  "optionsPageTitle": {
+    "message": "Ajustes · PhotoPocket"
+  },
+  "optionsPreviewLabel": {
+    "message": "Prévia do caminho"
+  },
+  "optionsRegrantDir": {
+    "message": "Reautorizar pasta"
+  },
+  "optionsSaveBtn": {
+    "message": "Salvar ajustes"
+  },
+  "optionsSaveFailed": {
+    "message": "Falha ao salvar ajustes."
+  },
+  "optionsSaved": {
+    "message": "Ajustes salvos."
+  },
+  "optionsShowSavedPathHelp": {
+    "message": "Exibe o último caminho salvo com botão copiar."
+  },
+  "optionsShowSavedPathLabel": {
+    "message": "Mostrar caminho no card de conclusão"
+  },
+  "optionsSubfolderHelp": {
+    "message": "Use / para subpastas. Deixe vazio para salvar direto."
+  },
+  "optionsSubfolderLabel": {
+    "message": "Subpasta"
+  },
+  "optionsTemplateHelp": {
+    "message": "Variáveis: {author}, {date}, {time}, {downloadTime} (UTC), {type}, {mediaId}, {code}, {index}, {name}."
+  },
+  "optionsTemplateLabel": {
+    "message": "Modelo"
+  },
+  "optionsTemplateValidity": {
+    "message": "Verifique o modelo; não use barras."
+  },
+  "outputChromeQueueFailed": {
+    "message": "Alguns arquivos não entraram nos Downloads do Chrome."
+  },
+  "outputDirAccessError": {
+    "message": "Reautorize sua pasta personalizada nas Configurações."
+  },
+  "outputExpiredMediaLink": {
+    "message": "Link expirado. Atualize e selecione novamente."
+  },
+  "outputFetchMediaFailed": {
+    "message": "Falha ao baixar mídia. Verifique rede e permissões."
+  },
+  "outputInvalidFilePath": {
+    "message": "Caminho inválido."
+  },
+  "outputInvalidMediaLink": {
+    "message": "URL inválida. Atualize o Instagram."
+  },
+  "outputLocalWriteFailed": {
+    "message": "Falha ao salvar na pasta. Verifique permissões e espaço."
+  },
+  "outputMediaAccessError": {
+    "message": "Autorize os hosts de mídia nas Configurações e tente novamente."
+  },
+  "outputMediaLinkUnavailable": {
+    "message": "URL indisponível. Atualize o post."
+  },
+  "outputNoSavableMedia": {
+    "message": "Nenhuma mídia salvável encontrada."
+  },
+  "outputPartialInvalidLinks": {
+    "message": "Algumas URLs eram inválidas."
+  },
+  "outputSaveFailed": {
+    "message": "Falha ao salvar. Verifique as configurações."
+  },
+  "outputTooManyDuplicates": {
+    "message": "Muitos arquivos com mesmo nome. Ajuste a nomenclatura."
+  },
+  "outputZipCreateFailed": {
+    "message": "Falha ao criar ZIP."
+  },
+  "outputZipInterrupted": {
+    "message": "Compactação ZIP interrompida."
+  },
+  "outputZipLimitError": {
+    "message": "Um ZIP suporta até 200 arquivos."
+  },
+  "popupBatchLinks": {
+    "message": "Lote links"
+  },
+  "popupCarouselHint": {
+    "message": "Continuaremos coletando ao navegar o carrossel."
+  },
+  "popupChromePathHint": {
+    "message": "O local segue as configurações de download do Chrome."
+  },
+  "popupCurrentMedia": {
+    "message": "Mídia nesta página"
+  },
+  "popupCurrentMediaCount": {
+    "message": "Mídia nesta página · $1"
+  },
+  "popupDeselectAll": {
+    "message": "Desmarcar tudo"
+  },
+  "popupDownloadSelected": {
+    "message": "Baixar selecionados"
+  },
+  "popupDownloadSelectedCount": {
+    "message": "Baixar ($1)"
+  },
+  "popupDownloadZip": {
+    "message": "Salvar ZIP"
+  },
+  "popupGalleryLabel": {
+    "message": "Mídia disponível"
+  },
+  "popupGridPreviewHint": {
+    "message": "Na grade são salvas prévias. Abra o post para maior resolução."
+  },
+  "popupInitialStatus": {
+    "message": "Mais fotos serão coletadas ao avançar o carrossel."
+  },
+  "popupLimit": {
+    "message": "Mostrando os 200 itens mais recentes."
+  },
+  "popupMediaAccessBtn": {
+    "message": "Acesso mídia"
+  },
+  "popupNoMediaCopy": {
+    "message": "Abra um post ou role a página e escaneie novamente."
+  },
+  "popupNoMediaTitle": {
+    "message": "Nenhuma mídia encontrada"
+  },
+  "popupOpenFolderError": {
+    "message": "Não foi possível abrir a pasta."
+  },
+  "popupOpenIgCopy": {
+    "message": "Abra um post ou perfil e clique no PhotoPocket."
+  },
+  "popupOpenIgTitle": {
+    "message": "Abra o Instagram para começar"
+  },
+  "popupOpenInstagram": {
+    "message": "Abrir Instagram ↗"
+  },
+  "popupPackingZip": {
+    "message": "Compactando $1 itens…"
+  },
+  "popupPreviewAlt": {
+    "message": "Prévia $1"
+  },
+  "popupProcessedWithFailures": {
+    "message": "$1 processados, $2 falharam."
+  },
+  "popupProcessingMedia": {
+    "message": "Processando $1 itens…"
+  },
+  "popupRefresh": {
+    "message": "Escanear novamente"
+  },
+  "popupReloadTabHint": {
+    "message": "Abas abertas antes da extensão precisam ser recarregadas."
+  },
+  "popupSavedCount": {
+    "message": "$1 salvos."
+  },
+  "popupScanErrorCopy": {
+    "message": "Se o Instagram já estiver aberto, atualize a aba."
+  },
+  "popupScanErrorTitle": {
+    "message": "Não foi possível escanear"
+  },
+  "popupScanResults": {
+    "message": "Resultados"
+  },
+  "popupScanning": {
+    "message": "Escaneando…"
+  },
+  "popupScanningCopy": {
+    "message": "Procurando fotos carregadas na página."
+  },
+  "popupScanningStatus": {
+    "message": "Escaneando página…"
+  },
+  "popupSelectAll": {
+    "message": "Selecionar tudo"
+  },
+  "popupSelectPhotoIndex": {
+    "message": "Selecionar foto $1"
+  },
+  "popupSelectVideoIndex": {
+    "message": "Selecionar vídeo $1"
+  },
+  "popupSettings": {
+    "message": "Ajustes"
+  },
+  "popupStoryHint": {
+    "message": "Avance os stories para coletar os itens exibidos."
+  },
+  "popupStreamVideoHint": {
+    "message": "Alguns vídeos são apenas streaming e não podem ser salvos."
+  },
+  "popupSubmitFailed": {
+    "message": "Download não enviado. Escaneie novamente."
+  },
+  "popupSubmittedCount": {
+    "message": "$1 enviados. Veja os Downloads do Chrome."
+  },
+  "popupSubtitle": {
+    "message": "Baixador para Instagram"
+  },
+  "popupThumbnailSuffix": {
+    "message": " (miniatura)"
+  },
+  "popupTitle": {
+    "message": "PhotoPocket"
+  },
+  "profileAutoLoadDownload": {
+    "message": "Carregar e baixar"
+  },
+  "profileAutoLoadFailed": {
+    "message": "Falha ao carregar automaticamente."
+  },
+  "profileAutoTitleOther": {
+    "message": "Rola para coletar e volta ao início"
+  },
+  "profileAutoTitleProfile": {
+    "message": "Prioriza API Meta; caso contrário rola a página"
+  },
+  "profileBatchError": {
+    "message": "Erro na tarefa em lote."
+  },
+  "profileBatchOptions": {
+    "message": "Opções"
+  },
+  "profileCardDownload": {
+    "message": "↓ Salvar"
+  },
+  "profileCardDownloadAria": {
+    "message": "Salvar fotos deste post"
+  },
+  "profileDownloadAllPhotos": {
+    "message": "↓ Baixar todas as fotos"
+  },
+  "profileDownloadFailedRetry": {
+    "message": "Falha, tentar novamente"
+  },
+  "profileDownloadLoadedPhotos": {
+    "message": "↓ Baixar fotos carregadas"
+  },
+  "profileDownloadLoadedReels": {
+    "message": "↓ Baixar Reels carregados"
+  },
+  "profileDownloadSaved": {
+    "message": "↓ Baixar salvos"
+  },
+  "profileDownloadSelectedPosts": {
+    "message": "Baixar selecionados"
+  },
+  "profileFoundPostsCount": {
+    "message": "$1 posts encontrados"
+  },
+  "profileItemIndex": {
+    "message": "Item $1"
+  },
+  "profileLeftProfile": {
+    "message": "Você saiu do perfil."
+  },
+  "profileLimitReachedNote": {
+    "message": "Limite de $1 posts atingido."
+  },
+  "profileLoadStopped": {
+    "message": "Parado. Download não iniciado."
+  },
+  "profileLoadStoppedCount": {
+    "message": "Parado · $1 encontrados. Download não iniciado."
+  },
+  "profileLoadingAriaLabel": {
+    "message": "Carregando posts"
+  },
+  "profileLoadingMeta": {
+    "message": "Carregando via Meta API"
+  },
+  "profileLoadingScroll": {
+    "message": "Rolando automaticamente"
+  },
+  "profileMediaAccessHint": {
+    "message": "Autorize em Ajustes."
+  },
+  "profileMediaCounters": {
+    "message": "Salvos $1 · Baixando $2 · Falhas $3 · Ignorados $4"
+  },
+  "profileMediaProgressAriaLabel": {
+    "message": "Progresso de mídias"
+  },
+  "profileMetaNoData": {
+    "message": "Meta sem dados; carregando pela web."
+  },
+  "profileMetaNotConnected": {
+    "message": "Meta desconectada; carregando pela web."
+  },
+  "profileMetaSourceNote": {
+    "message": "Lista carregada da API Meta."
+  },
+  "profileMetaUnconfigured": {
+    "message": "Reconecte a Meta em Ajustes."
+  },
+  "profileMetaUnsupported": {
+    "message": "A Meta não pode ler este perfil. Pausado."
+  },
+  "profileNoGridError": {
+    "message": "Nenhuma grade de posts encontrada."
+  },
+  "profileNoPhotosInPost": {
+    "message": "Nenhuma foto disponível."
+  },
+  "profileNoPhotosShort": {
+    "message": "Sem fotos"
+  },
+  "profileNoPostsInDateRange": {
+    "message": "Nenhum post nesse período."
+  },
+  "profileNoPostsYet": {
+    "message": "Nenhum post disponível neste perfil."
+  },
+  "profileOpeningMediaSettings": {
+    "message": "Abrindo permissões de mídia"
+  },
+  "profileOptFiles": {
+    "message": "Arquivos individuais"
+  },
+  "profileOptFormat": {
+    "message": "Formato"
+  },
+  "profileOptFromDate": {
+    "message": "Data inicial"
+  },
+  "profileOptFromIndex": {
+    "message": "Índice inicial"
+  },
+  "profileOptLoadMode": {
+    "message": "Modo de carga"
+  },
+  "profileOptManual": {
+    "message": "Escolher manualmente"
+  },
+  "profileOptMedia": {
+    "message": "Mídia"
+  },
+  "profileOptModeAuto": {
+    "message": "Automático (API Meta)"
+  },
+  "profileOptModeLoaded": {
+    "message": "Somente carregados"
+  },
+  "profileOptModeScroll": {
+    "message": "Rolagem automática"
+  },
+  "profileOptPhotosOnly": {
+    "message": "Somente fotos"
+  },
+  "profileOptStart": {
+    "message": "Iniciar"
+  },
+  "profileOptToDate": {
+    "message": "Data final"
+  },
+  "profileOptToIndex": {
+    "message": "Índice final"
+  },
+  "profileOptVideosOnly": {
+    "message": "Somente vídeos"
+  },
+  "profileOptZip": {
+    "message": "ZIP em lotes"
+  },
+  "profileOptionsTitle": {
+    "message": "Opções de lote"
+  },
+  "profileOwnerHeading": {
+    "message": "PhotoPocket · @$1"
+  },
+  "profilePanelAriaLabel": {
+    "message": "Download em lote PhotoPocket"
+  },
+  "profilePartialLabel": {
+    "message": "$1 · Parcial"
+  },
+  "profilePartialSavedTag": {
+    "message": "Somente fotos lidas"
+  },
+  "profilePartialTitle": {
+    "message": "$1 Pode haver fotos não lidas."
+  },
+  "profilePostsNeedRetry": {
+    "message": "$1 para tentar novamente"
+  },
+  "profilePostsProgressSentence": {
+    "message": "$1 $2 / $3 posts."
+  },
+  "profilePreviewHint": {
+    "message": "Apenas a miniatura foi lida. Abra o post para mais fotos."
+  },
+  "profilePreviewSaved": {
+    "message": "Prévia salva"
+  },
+  "profilePreviewSubmitted": {
+    "message": "Prévia enviada"
+  },
+  "profilePreviewTag": {
+    "message": "Prévia"
+  },
+  "profileProgressAriaLabel": {
+    "message": "Posts processados"
+  },
+  "profileReading": {
+    "message": "Lendo…"
+  },
+  "profileReadingPostTitle": {
+    "message": "Lendo fotos do post"
+  },
+  "profileRefreshPage": {
+    "message": "Atualizar página"
+  },
+  "profileRetryAfterGrant": {
+    "message": "Tentar após autorizar"
+  },
+  "profileRetryFailed": {
+    "message": "Tentar falhas"
+  },
+  "profileSavedHeading": {
+    "message": "PhotoPocket · Salvos"
+  },
+  "profileScrollStalledNote": {
+    "message": "Tempo esgotado aguardando mais posts."
+  },
+  "profileSelectAtLeastOne": {
+    "message": "Selecione pelo menos um post."
+  },
+  "profileSelectTitle": {
+    "message": "Selecionar posts"
+  },
+  "profileStatusComplete": {
+    "message": "Processado"
+  },
+  "profileStopLoading": {
+    "message": "Parar"
+  },
+  "profileStoppingLoad": {
+    "message": "Parando…"
+  },
+  "profileSubmitPostError": {
+    "message": "Falha ao enviar fotos."
+  },
+  "progressActiveCount": {
+    "message": "$1 baixando"
+  },
+  "progressAriaLabel": {
+    "message": "Progresso PhotoPocket"
+  },
+  "progressLastSaved": {
+    "message": "Último salvo: $1"
+  },
+  "progressReadInterrupted": {
+    "message": "Progresso interrompido. Veja Downloads do Chrome."
+  },
+  "progressSavedSummary": {
+    "message": "$1/$2 salvos"
+  },
+  "progressSubmittedViewHistory": {
+    "message": "Enviado. Veja Downloads do Chrome."
+  },
+  "rangeOrderError": {
+    "message": "O fim do intervalo deve ser maior ou igual ao início."
+  },
+  "reloadPageRetry": {
+    "message": "Clique para atualizar e tentar novamente"
+  },
+  "revealDirGeneric": {
+    "message": "Salvo na pasta local autorizada. Abra manualmente."
+  },
+  "revealDirLastPath": {
+    "message": "Último salvo: $1 (o navegador não abre pastas personalizadas diretamente)"
+  },
+  "revealDirNamed": {
+    "message": "Salvo na pasta \"$1\". Abra manualmente no Finder ou Explorador."
+  },
+  "revealFailed": {
+    "message": "Não foi possível abrir a pasta de downloads."
+  },
+  "revealOpenedDefault": {
+    "message": "Pasta padrão de downloads do Chrome aberta."
+  },
+  "revealOpenedFolder": {
+    "message": "Pasta aberta: $1"
+  },
+  "revealRequestedOpen": {
+    "message": "Solicitada abertura da pasta de downloads."
+  },
+  "sentenceEnd": {
+    "message": "."
+  },
+  "statusFailedCount": {
+    "message": "$1 falharam"
+  },
+  "statusLoadingCarousel": {
+    "message": "Carregando carrossel completo em segundo plano…"
+  },
+  "statusOpening": {
+    "message": "Abrindo…"
+  },
+  "statusQueuedCount": {
+    "message": "$1 na fila"
+  },
+  "statusReadingPostPhotos": {
+    "message": "Lendo fotos deste post…"
+  },
+  "statusSavedCount": {
+    "message": "$1 salvos"
+  },
+  "statusSubmitting": {
+    "message": "Enviando…"
+  },
+  "storyControlsAriaLabel": {
+    "message": "Downloads de stories"
+  },
+  "storyDownloadCurrent": {
+    "message": "↓ Salvar story atual"
+  },
+  "storyDownloadCurrentHighlight": {
+    "message": "↓ Salvar destaque atual"
+  },
+  "storyDownloadGroup": {
+    "message": "↓ Salvar stories vistos ($1)"
+  },
+  "storyDownloadGroupHighlight": {
+    "message": "↓ Salvar destaques vistos ($1)"
+  },
+  "storyPreparing": {
+    "message": "Preparando download do story…"
+  },
+  "storySubmitFailed": {
+    "message": "Não enviado. Tente novamente."
+  },
+  "transferPanelAriaLabel": {
+    "message": "Downloads PhotoPocket"
+  },
+  "videoNoDirectUrl": {
+    "message": "Sem URL direta para baixar este vídeo"
+  },
+  "zipBusyError": {
+    "message": "Outro ZIP já está sendo criado ou baixado."
+  },
+  "zipInvalidListError": {
+    "message": "Lista de arquivos ZIP inválida."
+  },
+  "zipInvalidPathError": {
+    "message": "O ZIP contém um caminho inválido ou duplicado."
+  },
+  "zipMaxBytesError": {
+    "message": "Um ZIP suporta até 128 MiB. Divida em lotes menores."
+  },
+  "zipMaxEntriesError": {
+    "message": "Um ZIP suporta até 200 arquivos."
+  },
+  "zipReadTimeoutError": {
+    "message": "Tempo esgotado ao ler mídia."
+  },
+  "zipSaveFailedError": {
+    "message": "Falha ao salvar ZIP. Verifique as configurações."
+  },
+  "zipTimeoutError": {
+    "message": "Tempo esgotado ao compactar."
+  }
+}

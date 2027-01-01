@@ -1,11 +1,12 @@
 globalThis.PhotoPocketBatchControls = (() => {
-  const labels = {
-    idle: "尚未开始",
-    running: "正在处理",
-    paused: "已暂停",
-    complete: "已处理完毕",
-    cancelled: "已取消"
-  };
+  const t = (key, fallback, subs) => globalThis.PhotoPocketI18n ? PhotoPocketI18n.t(key, fallback, subs) : (subs === undefined ? fallback : String(fallback).replace(/\$(\d+)/g, (_, i) => (Array.isArray(subs) ? subs : [subs])[Number(i) - 1] ?? ""));
+  const labels = () => ({
+    idle: t("batchStatusIdle", "尚未开始"),
+    running: t("batchStatusRunning", "正在处理"),
+    paused: t("batchStatusPaused", "已暂停"),
+    complete: t("batchStatusComplete", "已处理完毕"),
+    cancelled: t("batchStatusCancelled", "已取消")
+  });
   const counters = ["saved", "queued", "failed", "skipped"];
   const actions = ["pause", "resume", "cancel", "retry"];
 
@@ -32,13 +33,13 @@ globalThis.PhotoPocketBatchControls = (() => {
 
     return (state, busy = false) => {
       const activity = state.status;
-      status.textContent = labels[activity];
-      if (activity === "running" && state.cooldownUntil) status.textContent = "冷却中";
-      if (activity === "complete" && state.totals.queued) status.textContent = "帖子已处理，媒体下载中";
+      status.textContent = labels()[activity];
+      if (activity === "running" && state.cooldownUntil) status.textContent = t("batchStatusCooling", "冷却中");
+      if (activity === "complete" && state.totals.queued) status.textContent = t("batchStatusPostsDoneDownloading", "帖子已处理，媒体下载中");
       summary.hidden = activity === "idle";
       progress.max = state.total || 1;
       progress.value = state.cursor;
-      position.textContent = `已处理 ${state.cursor} / ${state.total} 条链接`;
+      position.textContent = t("batchLinksProgress", "已处理 $1 / $2 条链接", [state.cursor, state.total]);
       const saved = PhotoPocketDownloadProgress.renderBatch(media, mediaPosition, state.totals);
       if (folder) folder.hidden = !saved;
       detail.textContent = state.detail || "";

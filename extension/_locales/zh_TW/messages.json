@@ -1,0 +1,1139 @@
+{
+  "actionCancelTask": {
+    "message": "取消任務"
+  },
+  "actionClose": {
+    "message": "關閉"
+  },
+  "actionCopied": {
+    "message": "已複製"
+  },
+  "actionCopyDir": {
+    "message": "複製資料夾"
+  },
+  "actionCopyPath": {
+    "message": "複製路徑"
+  },
+  "actionDownloadHistory": {
+    "message": "下載紀錄"
+  },
+  "actionPause": {
+    "message": "暫停"
+  },
+  "actionResume": {
+    "message": "繼續"
+  },
+  "actionRetryAfterGrant": {
+    "message": "授權後點擊重試"
+  },
+  "actionSetAbsolutePath": {
+    "message": "設定絕對路徑"
+  },
+  "actionShowInFolder": {
+    "message": "在資料夾中顯示"
+  },
+  "archivePageTitle": {
+    "message": "拾圖 ZIP 打包"
+  },
+  "batchDuplicateLinksCount": {
+    "message": "$1 條重複"
+  },
+  "batchErrCancel": {
+    "message": "無法取消任務，請重試。"
+  },
+  "batchErrPause": {
+    "message": "無法暫停任務，請重試。"
+  },
+  "batchErrRestore": {
+    "message": "無法讀取上次任務，請重新開啟此頁。"
+  },
+  "batchErrResume": {
+    "message": "無法繼續任務，請重試。"
+  },
+  "batchErrRetry": {
+    "message": "無法重試失敗項，請重試。"
+  },
+  "batchErrStart": {
+    "message": "無法啟動任務，請重試。"
+  },
+  "batchFormatLabel": {
+    "message": "下載方式"
+  },
+  "batchHeading": {
+    "message": "連結批次下載"
+  },
+  "batchImportAdded": {
+    "message": "已匯入 $1 條連結"
+  },
+  "batchImportIgnoredDup": {
+    "message": "忽略 $1 條重複連結"
+  },
+  "batchImportLabel": {
+    "message": "匯入 TXT 或 CSV"
+  },
+  "batchImportReadError": {
+    "message": "無法讀取檔案，請選擇 UTF-8 編碼的 TXT 或 CSV 檔案。"
+  },
+  "batchImportReading": {
+    "message": "正在讀取檔案…"
+  },
+  "batchImportWrongType": {
+    "message": "請選擇 TXT 或 CSV 檔案。"
+  },
+  "batchInvalidLinksCount": {
+    "message": "$1 條無法辨識"
+  },
+  "batchLinksHelp": {
+    "message": "每行一個連結。CSV 檔案的連結可位於任意欄位。"
+  },
+  "batchLinksLabel": {
+    "message": "Instagram 連結"
+  },
+  "batchLinksProgress": {
+    "message": "已處理 $1 / $2 條連結"
+  },
+  "batchLoadingPrevious": {
+    "message": "正在讀取上次任務…"
+  },
+  "batchMaxLinksError": {
+    "message": "每個任務最多 $1 條"
+  },
+  "batchMediaLabel": {
+    "message": "媒體類型"
+  },
+  "batchMediaProgress": {
+    "message": "媒體已儲存 $1 / $2 項已發現"
+  },
+  "batchMediaStaged": {
+    "message": "$1 項待打包"
+  },
+  "batchPageTitle": {
+    "message": "連結批次下載 · 拾圖"
+  },
+  "batchReadError": {
+    "message": "無法讀取批次任務，請重新整理頁面後重試。"
+  },
+  "batchReadFailed": {
+    "message": "讀取失敗"
+  },
+  "batchRetryFailed": {
+    "message": "重試失敗項"
+  },
+  "batchStart": {
+    "message": "開始下載"
+  },
+  "batchStatusCancelled": {
+    "message": "已取消"
+  },
+  "batchStatusComplete": {
+    "message": "已處理完畢"
+  },
+  "batchStatusCooling": {
+    "message": "冷卻中"
+  },
+  "batchStatusIdle": {
+    "message": "尚未開始"
+  },
+  "batchStatusPaused": {
+    "message": "已暫停"
+  },
+  "batchStatusPostsDoneDownloading": {
+    "message": "貼文已處理，媒體下載中"
+  },
+  "batchStatusRunning": {
+    "message": "正在處理"
+  },
+  "batchSubmittedLinksCount": {
+    "message": "本次任務已送出 $1 條連結"
+  },
+  "batchSubtitle": {
+    "message": "儲存公開或獲授權的 Instagram 貼文與 Reels。"
+  },
+  "batchTaskHeading": {
+    "message": "任務進度"
+  },
+  "batchValidLinksCount": {
+    "message": "$1 條有效連結"
+  },
+  "bgDownloadError": {
+    "message": "下載背景未能處理請求，請重試。"
+  },
+  "bgMetaConnectError": {
+    "message": "無法連線 Meta 介面，請稍後重試或在批次選項中選擇自動捲動。"
+  },
+  "bgProfileSwitchedError": {
+    "message": "目前主頁已切換，請在該主頁重新開啟批次任務。"
+  },
+  "contentCollectingPhotos": {
+    "message": "正在收集照片…"
+  },
+  "contentDownloadAll": {
+    "message": "↓ 下載此貼文全部照片"
+  },
+  "contentDownloadAllTitle": {
+    "message": "收集並儲存這則貼文中的照片"
+  },
+  "contentDownloadSingle": {
+    "message": "↓ 下載單張"
+  },
+  "contentDownloadSingleTitle": {
+    "message": "儲存目前顯示的照片"
+  },
+  "contentDownloadVideo": {
+    "message": "↓ 下載影片"
+  },
+  "contentDownloadVideoCount": {
+    "message": "↓ 下載影片（$1 項）"
+  },
+  "contentIncompleteCount": {
+    "message": "目前讀到 $1 張照片。"
+  },
+  "contentIncompleteCountExpected": {
+    "message": "目前讀到 $1 張照片，輪播共 $2 項。"
+  },
+  "contentIncompleteProgress": {
+    "message": "整組未讀取完整。 $1 下載尚未開始。"
+  },
+  "contentIncompleteRetry": {
+    "message": "整組未讀取完整，點擊重試"
+  },
+  "contentLeftPost": {
+    "message": "已離開貼文。"
+  },
+  "contentNoPhotoTitle": {
+    "message": "目前沒有可儲存的照片"
+  },
+  "contentNoPhotosFound": {
+    "message": "此貼文未發現可下載的照片"
+  },
+  "contentOpenMediaSettings": {
+    "message": "開啟媒體授權設定"
+  },
+  "contentOpenSettingsFailedTitle": {
+    "message": "開啟失敗。可在拾圖彈窗中點擊下載設定。"
+  },
+  "contentOpenSettingsHintTitle": {
+    "message": "可在拾圖彈窗中點擊下載設定。"
+  },
+  "contentPhotoUnrecognized": {
+    "message": "目前照片尚未辨識，請重試"
+  },
+  "contentPostActionsAriaLabel": {
+    "message": "貼文下載"
+  },
+  "contentPreparingDownload": {
+    "message": "正在準備下載…"
+  },
+  "contentReadFailedRetry": {
+    "message": "讀取失敗，請重試"
+  },
+  "contentReloadedTitle": {
+    "message": "拾圖已重新載入。重新整理此頁面後可重新送出下載。"
+  },
+  "copiedAbsolutePath": {
+    "message": "已複製絕對路徑，可在 Finder 按 ⌘⇧G 貼上開啟。"
+  },
+  "copiedDirPath": {
+    "message": "已複製資料夾路徑，可在 Finder 按 ⌘⇧G 貼上開啟。"
+  },
+  "copiedFilePath": {
+    "message": "已複製檔案路徑。"
+  },
+  "copiedRelativePath": {
+    "message": "已複製相對路徑。點「設定絕對路徑」填寫一次即可顯示完整路徑。"
+  },
+  "copyFailed": {
+    "message": "無法自動複製，請選取上方路徑手動複製。"
+  },
+  "downloadNoResponse": {
+    "message": "下載背景未回應，請重試。"
+  },
+  "extDescription": {
+    "message": "儲存 Instagram 照片與可用影片，支援主頁、收藏或連結批次下載及暫停續傳。"
+  },
+  "extName": {
+    "message": "拾圖 · 適用於 Instagram 的媒體下載"
+  },
+  "formatFiles": {
+    "message": "單獨檔案"
+  },
+  "formatZip": {
+    "message": "ZIP 壓縮檔"
+  },
+  "igRateLimitError": {
+    "message": "Instagram 暫時限制了請求（429）。"
+  },
+  "igSignInRequiredError": {
+    "message": "Instagram 要求重新登入（401）。請恢復登入後點「繼續」。"
+  },
+  "jobCancelledDetail": {
+    "message": "已取消剩餘任務。已送出的下載仍由 Chrome 處理。"
+  },
+  "jobCooldownPaused": {
+    "message": "Instagram 限流（429），請在 $1 後點「繼續」。"
+  },
+  "jobCooldownRunning": {
+    "message": "Instagram 限流（429），預計在 $1 自動繼續。"
+  },
+  "jobEmptyRangeError": {
+    "message": "所選範圍內沒有可處理的貼文。"
+  },
+  "jobMaxPostsError": {
+    "message": "每個任務最多處理 $1 則貼文，請縮小範圍。"
+  },
+  "jobPostDateUnknown": {
+    "message": "貼文 $1 的發佈日期未能讀取，可重試。"
+  },
+  "jobPostIncompleteCarousel": {
+    "message": "貼文 $1 的輪播未能完整讀取，可重試。"
+  },
+  "jobPostPreviewOnly": {
+    "message": "貼文 $1 只讀到了主頁預覽圖。"
+  },
+  "jobPostUnavailableVideo": {
+    "message": "貼文 $1 有影片未提供可直接儲存的檔案網址。"
+  },
+  "jobPostUnreadable": {
+    "message": "未能讀取貼文 $1 的可下載媒體，可重試。"
+  },
+  "jobRecovered": {
+    "message": "任務已恢復，可從上次進度繼續。"
+  },
+  "jobRepeatedRateLimit": {
+    "message": "Instagram 多次限流（429）。冷卻已結束，可點「繼續」。"
+  },
+  "jobSaveRequestFailed": {
+    "message": "儲存請求失敗，可以重試。"
+  },
+  "listSeparator": {
+    "message": "，"
+  },
+  "mediaAll": {
+    "message": "照片與影片"
+  },
+  "mediaPhotoOnly": {
+    "message": "僅照片"
+  },
+  "mediaTypeVideo": {
+    "message": "影片"
+  },
+  "mediaVideoOnly": {
+    "message": "僅影片"
+  },
+  "metaContinueError": {
+    "message": "無法繼續讀取 Meta 貼文清單，請重試。"
+  },
+  "metaIncompleteList": {
+    "message": "Meta 未回傳完整的貼文清單，本次處理已找到的貼文。"
+  },
+  "metaInvalidParams": {
+    "message": "Meta 請求參數無效。"
+  },
+  "metaPermissionDenied": {
+    "message": "Meta 授權不足，請檢查應用程式與權杖權限，或在批次選項中選擇自動捲動。"
+  },
+  "metaQueryFailed": {
+    "message": "Meta 查詢未成功，請稍後重試或在批次選項中選擇自動捲動。"
+  },
+  "metaRateLimited": {
+    "message": "Meta 請求已受限，請稍後重試。"
+  },
+  "metaTokenExpired": {
+    "message": "Meta 存取權杖已過期或無效，請在拾圖下載設定中更新後重試。"
+  },
+  "metaUnreadableList": {
+    "message": "Meta 未回傳可讀取的貼文清單，請重試。"
+  },
+  "metricDownloading": {
+    "message": "下載中"
+  },
+  "metricFailed": {
+    "message": "失敗"
+  },
+  "metricSaved": {
+    "message": "已儲存"
+  },
+  "metricSkipped": {
+    "message": "略過"
+  },
+  "openDownloadFolder": {
+    "message": "開啟下載資料夾"
+  },
+  "openHistoryFailed": {
+    "message": "無法開啟下載紀錄，請在網址列輸入 chrome://downloads。"
+  },
+  "openSettingsFailed": {
+    "message": "無法開啟設定頁，請點瀏覽器工具列拾圖圖示 → 下載設定。"
+  },
+  "optionsBrowseDir": {
+    "message": "瀏覽自選資料夾…"
+  },
+  "optionsChooseDir": {
+    "message": "選取資料夾…"
+  },
+  "optionsChooseDirFirst": {
+    "message": "請先選取資料夾。"
+  },
+  "optionsDestDirectory": {
+    "message": "自選資料夾"
+  },
+  "optionsDestDownloads": {
+    "message": "Chrome 下載位置"
+  },
+  "optionsDestinationLabel": {
+    "message": "儲存位置"
+  },
+  "optionsDirAccessFailed": {
+    "message": "資料夾存取失敗，請重新選取可寫入的資料夾。"
+  },
+  "optionsDirBrowseFailed": {
+    "message": "無法瀏覽自選資料夾，請檢查該資料夾是否仍可存取。"
+  },
+  "optionsDirGrantFailed": {
+    "message": "資料夾授權失敗，請重新選取資料夾。"
+  },
+  "optionsDirPickerUnsupported": {
+    "message": "目前瀏覽器不支援選取資料夾，請使用 Chrome 下載位置。"
+  },
+  "optionsFolderValidity": {
+    "message": "請輸入相對於儲存位置的資料夾名稱，不能使用絕對路徑或 ..。"
+  },
+  "optionsGrantCdn": {
+    "message": "授權 cdninstagram.com 媒體站點"
+  },
+  "optionsGrantMedia": {
+    "message": "授權本次所需的站點"
+  },
+  "optionsGroupAuthor": {
+    "message": "作者"
+  },
+  "optionsGroupDate": {
+    "message": "發佈日期"
+  },
+  "optionsGroupHelp": {
+    "message": "依所選順序建立最多三層資料夾。缺少作者或日期時使用對應的 unknown 資料夾。"
+  },
+  "optionsGroupLayer": {
+    "message": "第 $1 層"
+  },
+  "optionsGroupNone": {
+    "message": "不分組"
+  },
+  "optionsGroupPost": {
+    "message": "貼文"
+  },
+  "optionsGroupType": {
+    "message": "媒體類型"
+  },
+  "optionsHeading": {
+    "message": "拾圖下載設定"
+  },
+  "optionsInvalidRelativePath": {
+    "message": "請輸入有效的相對路徑"
+  },
+  "optionsInvalidTemplate": {
+    "message": "請輸入有效的命名範本"
+  },
+  "optionsLayoutCustom": {
+    "message": "自訂分組"
+  },
+  "optionsLayoutFlat": {
+    "message": "所有媒體放在同一資料夾"
+  },
+  "optionsLayoutLabel": {
+    "message": "資料夾整理方式"
+  },
+  "optionsLayoutPost": {
+    "message": "只依貼文分組"
+  },
+  "optionsLayoutProfile": {
+    "message": "創作者主頁依帳號與貼文分組"
+  },
+  "optionsLoadFailed": {
+    "message": "設定讀取失敗，請重新開啟此頁。"
+  },
+  "optionsLocalGranted": {
+    "message": "已授權寫入 $1。"
+  },
+  "optionsLocalNeedsGrant": {
+    "message": "$1 需要重新授權。"
+  },
+  "optionsLocalNone": {
+    "message": "尚未選取資料夾。"
+  },
+  "optionsLocalPathHelp": {
+    "message": "瀏覽器無法自動讀取自選資料夾的磁碟絕對路徑。填寫一次後，下載完成卡片會直接顯示最後一筆檔案的絕對網址並可一鍵複製。"
+  },
+  "optionsLocalPathLabel": {
+    "message": "資料夾本機絕對路徑（選填）"
+  },
+  "optionsLocalPathPlaceholder": {
+    "message": "/Users/使用者名稱/Pictures/Photos"
+  },
+  "optionsMediaAccessDesc": {
+    "message": "打包 ZIP 或寫入自選資料夾時，需要讀取媒體檔案。已授權的站點可重複使用。"
+  },
+  "optionsMediaAccessTitle": {
+    "message": "授權媒體站點"
+  },
+  "optionsMediaAllGranted": {
+    "message": "本次所需的媒體站點均已授權。"
+  },
+  "optionsMediaCdnGranted": {
+    "message": "cdninstagram.com 媒體站點已授權。"
+  },
+  "optionsMediaContinueGrant": {
+    "message": "已授權所選站點。請繼續授權上方列出的站點。"
+  },
+  "optionsMediaGrantFailed": {
+    "message": "站點授權失敗，請重試。"
+  },
+  "optionsMediaNotAllGranted": {
+    "message": "未授予全部站點存取權限。"
+  },
+  "optionsMediaPendingCount": {
+    "message": "本次仍有 $1 個媒體站點待授權。"
+  },
+  "optionsMediaReturnRetry": {
+    "message": "可以返回 Instagram 重試。"
+  },
+  "optionsMetaAccountLabel": {
+    "message": "發起查詢的專業帳號 ID"
+  },
+  "optionsMetaCheckCreds": {
+    "message": "請檢查專業帳號 ID 與存取權杖。"
+  },
+  "optionsMetaClear": {
+    "message": "清除憑證"
+  },
+  "optionsMetaClearFailed": {
+    "message": "Meta 設定未能清除，請重試。"
+  },
+  "optionsMetaConnect": {
+    "message": "授權並儲存"
+  },
+  "optionsMetaDesc": {
+    "message": "連線後，批次下載會優先透過 Meta Business Discovery 讀取商業或創作者主頁。憑證僅保存在本次 Chrome 工作階段中。"
+  },
+  "optionsMetaDocLink": {
+    "message": "Meta 介面與授權說明 ↗"
+  },
+  "optionsMetaNotGranted": {
+    "message": "Meta 站點未獲授權。"
+  },
+  "optionsMetaReadFailed": {
+    "message": "Meta 設定未能讀取，請重試。"
+  },
+  "optionsMetaRegrant": {
+    "message": "已儲存憑證，請重新授權 Meta 站點。"
+  },
+  "optionsMetaSaveFailed": {
+    "message": "Meta 設定未能儲存，請重試。"
+  },
+  "optionsMetaSaved": {
+    "message": "憑證已儲存。首次查詢時會驗證權限與權杖。"
+  },
+  "optionsMetaTitle": {
+    "message": "Meta 專業帳號介面"
+  },
+  "optionsMetaTokenLabel": {
+    "message": "Facebook 使用者存取權杖"
+  },
+  "optionsMetaUnconfigured": {
+    "message": "未設定 Meta。全量下載會在目前 Instagram 網頁自動載入。"
+  },
+  "optionsNamingLabel": {
+    "message": "檔案命名方式"
+  },
+  "optionsNamingOriginal": {
+    "message": "保留原檔名"
+  },
+  "optionsNamingPrefixed": {
+    "message": "貼文編號 + 原檔名"
+  },
+  "optionsNamingSequence": {
+    "message": "貼文編號 + 三位序號"
+  },
+  "optionsNamingTemplate": {
+    "message": "自訂命名範本"
+  },
+  "optionsOpenChromeDownloads": {
+    "message": "開啟 Chrome 下載位置設定 ↗"
+  },
+  "optionsPageTitle": {
+    "message": "下載設定 · 拾圖"
+  },
+  "optionsPreviewLabel": {
+    "message": "主頁批次下載預覽"
+  },
+  "optionsRegrantDir": {
+    "message": "重新授權資料夾"
+  },
+  "optionsSaveBtn": {
+    "message": "儲存設定"
+  },
+  "optionsSaveFailed": {
+    "message": "設定儲存失敗，請重試。"
+  },
+  "optionsSaved": {
+    "message": "設定已儲存。"
+  },
+  "optionsShowSavedPathHelp": {
+    "message": "開啟後，下載完成的提示卡片會顯示最後一筆檔案的儲存路徑並提供複製按鈕。"
+  },
+  "optionsShowSavedPathLabel": {
+    "message": "下載完成卡片顯示儲存路徑"
+  },
+  "optionsSubfolderHelp": {
+    "message": "可用 / 建立多層資料夾。留空時直接儲存至所選位置。"
+  },
+  "optionsSubfolderLabel": {
+    "message": "下載子資料夾"
+  },
+  "optionsTemplateHelp": {
+    "message": "{author} 作者、{date} 發佈日期、{time} 發佈時間、{downloadTime} 下載時間（UTC）、{type} 媒體類型、{mediaId} 媒體 ID、{code} 貼文編號、{index} 序號、{name} 原檔名。副檔名會自動加上。"
+  },
+  "optionsTemplateLabel": {
+    "message": "命名範本"
+  },
+  "optionsTemplateValidity": {
+    "message": "請檢查範本中的預留位置，檔名不能包含斜線等路徑字元。"
+  },
+  "outputChromeQueueFailed": {
+    "message": "部分檔案未能加入 Chrome 下載，請重試。"
+  },
+  "outputDirAccessError": {
+    "message": "自選資料夾需要重新授權。請在拾圖下載設定中授權資料夾，然後重試。"
+  },
+  "outputExpiredMediaLink": {
+    "message": "有媒體連結已失效。請重新整理 Instagram 後重新選取並打包。"
+  },
+  "outputFetchMediaFailed": {
+    "message": "讀取媒體失敗。請檢查網路與站點權限，重新整理 Instagram 後重試。"
+  },
+  "outputInvalidFilePath": {
+    "message": "檔案路徑無效。"
+  },
+  "outputInvalidMediaLink": {
+    "message": "媒體連結無效。請返回 Instagram 重新整理後重試。"
+  },
+  "outputLocalWriteFailed": {
+    "message": "儲存到資料夾失敗。請檢查寫入權限、可用空間與檔案大小後重試。"
+  },
+  "outputMediaAccessError": {
+    "message": "請在拾圖下載設定中授權本次所需的媒體站點，然後重試。"
+  },
+  "outputMediaLinkUnavailable": {
+    "message": "Instagram 媒體連結無法使用。請重新整理貼文後重試。"
+  },
+  "outputNoSavableMedia": {
+    "message": "沒有可儲存的 Instagram 媒體。"
+  },
+  "outputPartialInvalidLinks": {
+    "message": "部分媒體連結無效，請重新整理 Instagram 後重試。"
+  },
+  "outputSaveFailed": {
+    "message": "儲存失敗，請檢查設定後重試。"
+  },
+  "outputTooManyDuplicates": {
+    "message": "同名檔案過多，請調整檔案命名後重試。"
+  },
+  "outputZipCreateFailed": {
+    "message": "ZIP 檔案建立失敗，請重試。"
+  },
+  "outputZipInterrupted": {
+    "message": "ZIP 打包中斷，請重試。"
+  },
+  "outputZipLimitError": {
+    "message": "單一 ZIP 最多支援 200 個檔案，請分批打包。"
+  },
+  "popupBatchLinks": {
+    "message": "連結批次"
+  },
+  "popupCarouselHint": {
+    "message": "相簿翻頁後會繼續收集媒體。"
+  },
+  "popupChromePathHint": {
+    "message": "儲存位置由 Chrome 下載設定決定。"
+  },
+  "popupCurrentMedia": {
+    "message": "目前頁面媒體"
+  },
+  "popupCurrentMediaCount": {
+    "message": "目前頁面媒體 · $1 項"
+  },
+  "popupDeselectAll": {
+    "message": "取消全選"
+  },
+  "popupDownloadSelected": {
+    "message": "下載所選"
+  },
+  "popupDownloadSelectedCount": {
+    "message": "下載所選（$1 項）"
+  },
+  "popupDownloadZip": {
+    "message": "打包 ZIP"
+  },
+  "popupGalleryLabel": {
+    "message": "可下載媒體"
+  },
+  "popupGridPreviewHint": {
+    "message": "格線中儲存的是預覽圖。開啟貼文可取得較大版本。"
+  },
+  "popupInitialStatus": {
+    "message": "相簿翻頁後會繼續收集照片。"
+  },
+  "popupLimit": {
+    "message": "目前顯示最近收集的 200 張。"
+  },
+  "popupMediaAccessBtn": {
+    "message": "媒體授權"
+  },
+  "popupNoMediaCopy": {
+    "message": "開啟一則貼文或捲動頁面，然後重新掃描。"
+  },
+  "popupNoMediaTitle": {
+    "message": "尚未找到媒體"
+  },
+  "popupOpenFolderError": {
+    "message": "無法開啟下載資料夾，請重試。"
+  },
+  "popupOpenIgCopy": {
+    "message": "瀏覽貼文或主頁，再點擊拾圖。"
+  },
+  "popupOpenIgTitle": {
+    "message": "開啟 Instagram 開始"
+  },
+  "popupOpenInstagram": {
+    "message": "開啟 Instagram ↗"
+  },
+  "popupPackingZip": {
+    "message": "正在打包 $1 項媒體…"
+  },
+  "popupPreviewAlt": {
+    "message": "預覽 $1"
+  },
+  "popupProcessedWithFailures": {
+    "message": "已處理 $1 項，$2 項失敗，可重試。"
+  },
+  "popupProcessingMedia": {
+    "message": "正在處理 $1 項媒體…"
+  },
+  "popupRefresh": {
+    "message": "重新掃描"
+  },
+  "popupReloadTabHint": {
+    "message": "擴充功能啟用前已開啟的分頁需要重新整理一次。"
+  },
+  "popupSavedCount": {
+    "message": "已儲存 $1 項。"
+  },
+  "popupScanErrorCopy": {
+    "message": "若已開啟 Instagram，請重新整理網頁後再試。"
+  },
+  "popupScanErrorTitle": {
+    "message": "暫時無法掃描"
+  },
+  "popupScanResults": {
+    "message": "掃描結果"
+  },
+  "popupScanning": {
+    "message": "正在掃描…"
+  },
+  "popupScanningCopy": {
+    "message": "正在尋找目前頁面已載入的照片。"
+  },
+  "popupScanningStatus": {
+    "message": "正在掃描目前頁面…"
+  },
+  "popupSelectAll": {
+    "message": "全選"
+  },
+  "popupSelectPhotoIndex": {
+    "message": "選取照片 $1"
+  },
+  "popupSelectVideoIndex": {
+    "message": "選取影片 $1"
+  },
+  "popupSettings": {
+    "message": "下載設定"
+  },
+  "popupStoryHint": {
+    "message": "瀏覽目前系列，拾圖會收集已經顯示的媒體。"
+  },
+  "popupStreamVideoHint": {
+    "message": "部分影片僅提供串流播放，目前無法直接儲存。"
+  },
+  "popupSubmitFailed": {
+    "message": "下載未送出。請重新掃描後再試。"
+  },
+  "popupSubmittedCount": {
+    "message": "已送出 $1 項，請檢視 Chrome 下載紀錄。"
+  },
+  "popupSubtitle": {
+    "message": "Instagram 照片下載"
+  },
+  "popupThumbnailSuffix": {
+    "message": "（格線預覽圖）"
+  },
+  "popupTitle": {
+    "message": "拾圖"
+  },
+  "profileAutoLoadDownload": {
+    "message": "自動載入後下載"
+  },
+  "profileAutoLoadFailed": {
+    "message": "自動載入失敗，請重試。"
+  },
+  "profileAutoTitleOther": {
+    "message": "自動捲動收集貼文，載入結束後回到原位置"
+  },
+  "profileAutoTitleProfile": {
+    "message": "優先使用 Meta 介面讀取專業帳號，其他情況在目前頁面自動載入"
+  },
+  "profileBatchError": {
+    "message": "批次任務遇到錯誤。"
+  },
+  "profileBatchOptions": {
+    "message": "批次選項"
+  },
+  "profileCardDownload": {
+    "message": "↓ 下載此貼文"
+  },
+  "profileCardDownloadAria": {
+    "message": "下載此貼文照片"
+  },
+  "profileDownloadAllPhotos": {
+    "message": "↓ 下載全部照片"
+  },
+  "profileDownloadFailedRetry": {
+    "message": "下載失敗，重試"
+  },
+  "profileDownloadLoadedPhotos": {
+    "message": "↓ 下載已載入照片"
+  },
+  "profileDownloadLoadedReels": {
+    "message": "↓ 下載已載入 Reels"
+  },
+  "profileDownloadSaved": {
+    "message": "↓ 下載收藏夾"
+  },
+  "profileDownloadSelectedPosts": {
+    "message": "下載所選貼文"
+  },
+  "profileFoundPostsCount": {
+    "message": "已找到 $1 則貼文"
+  },
+  "profileItemIndex": {
+    "message": "第 $1 則"
+  },
+  "profileLeftProfile": {
+    "message": "已離開主頁。"
+  },
+  "profileLimitReachedNote": {
+    "message": "本次已達到 $1 則貼文的任務上限。"
+  },
+  "profileLoadStopped": {
+    "message": "已停止載入，下載尚未開始。"
+  },
+  "profileLoadStoppedCount": {
+    "message": "已停止載入 · 找到 $1 則貼文，下載尚未開始。"
+  },
+  "profileLoadingAriaLabel": {
+    "message": "正在載入主頁貼文"
+  },
+  "profileLoadingMeta": {
+    "message": "正在透過 Meta 介面載入"
+  },
+  "profileLoadingScroll": {
+    "message": "正在自動捲動載入"
+  },
+  "profileMediaAccessHint": {
+    "message": "可在拾圖下載設定中授權。"
+  },
+  "profileMediaCounters": {
+    "message": "已儲存 $1 · 下載中 $2 · 檔案失敗 $3 · 略過 $4"
+  },
+  "profileMediaProgressAriaLabel": {
+    "message": "已發現媒體的儲存進度"
+  },
+  "profileMetaNoData": {
+    "message": "Meta 未提供該主頁的資料，本次使用網頁載入。"
+  },
+  "profileMetaNotConnected": {
+    "message": "尚未連線 Meta，本次使用網頁載入。"
+  },
+  "profileMetaSourceNote": {
+    "message": "貼文清單來自 Meta 介面。"
+  },
+  "profileMetaUnconfigured": {
+    "message": "請在拾圖下載設定中重新連線 Meta，再繼續此任務。"
+  },
+  "profileMetaUnsupported": {
+    "message": "Meta 目前無法讀取這個主頁，任務已暫停。"
+  },
+  "profileNoGridError": {
+    "message": "目前頁面沒有可載入的貼文格線。"
+  },
+  "profileNoPhotosInPost": {
+    "message": "此貼文未讀取到可下載的照片。"
+  },
+  "profileNoPhotosShort": {
+    "message": "暫無照片"
+  },
+  "profileNoPostsInDateRange": {
+    "message": "所選日期內沒有可處理的貼文。"
+  },
+  "profileNoPostsYet": {
+    "message": "目前主頁還沒有可處理的貼文。"
+  },
+  "profileOpeningMediaSettings": {
+    "message": "正在開啟媒體授權設定"
+  },
+  "profileOptFiles": {
+    "message": "分別儲存檔案"
+  },
+  "profileOptFormat": {
+    "message": "儲存方式"
+  },
+  "profileOptFromDate": {
+    "message": "最早發佈日期"
+  },
+  "profileOptFromIndex": {
+    "message": "從第幾則開始"
+  },
+  "profileOptLoadMode": {
+    "message": "載入方式"
+  },
+  "profileOptManual": {
+    "message": "載入後手動選取貼文"
+  },
+  "profileOptMedia": {
+    "message": "媒體"
+  },
+  "profileOptModeAuto": {
+    "message": "自動判斷（優先使用 Meta 介面）"
+  },
+  "profileOptModeLoaded": {
+    "message": "只處理已載入貼文"
+  },
+  "profileOptModeScroll": {
+    "message": "在目前頁面自動捲動"
+  },
+  "profileOptPhotosOnly": {
+    "message": "只下載照片"
+  },
+  "profileOptStart": {
+    "message": "開始處理"
+  },
+  "profileOptToDate": {
+    "message": "最晚發佈日期"
+  },
+  "profileOptToIndex": {
+    "message": "到第幾則結束"
+  },
+  "profileOptVideosOnly": {
+    "message": "只下載影片"
+  },
+  "profileOptZip": {
+    "message": "分批打包 ZIP"
+  },
+  "profileOptionsTitle": {
+    "message": "主頁批次選項"
+  },
+  "profileOwnerHeading": {
+    "message": "拾圖 · @$1"
+  },
+  "profilePanelAriaLabel": {
+    "message": "拾圖批次下載"
+  },
+  "profilePartialLabel": {
+    "message": "$1 · 部分照片"
+  },
+  "profilePartialSavedTag": {
+    "message": "僅儲存已讀取的照片"
+  },
+  "profilePartialTitle": {
+    "message": "$1此貼文可能還有照片未能讀取。"
+  },
+  "profilePostsNeedRetry": {
+    "message": "$1 則貼文需重試"
+  },
+  "profilePostsProgressSentence": {
+    "message": "$1 $2 / $3 則貼文。"
+  },
+  "profilePreviewHint": {
+    "message": "只讀取到主頁預覽。開啟貼文可下載其中的其他照片。"
+  },
+  "profilePreviewSaved": {
+    "message": "已儲存預覽圖"
+  },
+  "profilePreviewSubmitted": {
+    "message": "已送出預覽圖"
+  },
+  "profilePreviewTag": {
+    "message": "主頁預覽圖"
+  },
+  "profileProgressAriaLabel": {
+    "message": "已處理的貼文"
+  },
+  "profileReading": {
+    "message": "正在讀取…"
+  },
+  "profileReadingPostTitle": {
+    "message": "正在讀取此貼文的照片"
+  },
+  "profileRefreshPage": {
+    "message": "重新整理頁面"
+  },
+  "profileRetryAfterGrant": {
+    "message": "授權後重試"
+  },
+  "profileRetryFailed": {
+    "message": "重試失敗"
+  },
+  "profileSavedHeading": {
+    "message": "拾圖 · 收藏夾"
+  },
+  "profileScrollStalledNote": {
+    "message": "等待後續貼文逾時，本次處理已找到的貼文。"
+  },
+  "profileSelectAtLeastOne": {
+    "message": "請至少選取一則貼文。"
+  },
+  "profileSelectTitle": {
+    "message": "選取要儲存的貼文"
+  },
+  "profileStatusComplete": {
+    "message": "已處理"
+  },
+  "profileStopLoading": {
+    "message": "停止載入"
+  },
+  "profileStoppingLoad": {
+    "message": "正在停止載入…"
+  },
+  "profileSubmitPostError": {
+    "message": "無法送出此貼文的照片。"
+  },
+  "progressActiveCount": {
+    "message": "$1 項下載中"
+  },
+  "progressAriaLabel": {
+    "message": "拾圖下載進度"
+  },
+  "progressLastSaved": {
+    "message": "最後儲存：$1"
+  },
+  "progressReadInterrupted": {
+    "message": "進度讀取中斷，可在 Chrome 下載紀錄檢視。"
+  },
+  "progressSavedSummary": {
+    "message": "已儲存 $1/$2 項"
+  },
+  "progressSubmittedViewHistory": {
+    "message": "已送出下載，可在 Chrome 下載紀錄檢視。"
+  },
+  "rangeOrderError": {
+    "message": "範圍結束值須大於或等於起始值。"
+  },
+  "reloadPageRetry": {
+    "message": "點擊重新整理頁面後重試"
+  },
+  "revealDirGeneric": {
+    "message": "檔案已寫入授權的本機資料夾，Chrome 無法直接開啟，請在 Finder 或檔案總管中開啟。"
+  },
+  "revealDirLastPath": {
+    "message": "最後儲存：$1（自選資料夾無法由瀏覽器直接開啟 Finder，可複製路徑在 Finder 按 ⌘⇧G 開啟）"
+  },
+  "revealDirNamed": {
+    "message": "檔案已寫入自選資料夾「$1」，Chrome 無法直接開啟，請在 Finder 或檔案總管中開啟。"
+  },
+  "revealFailed": {
+    "message": "無法開啟下載資料夾，可點「下載紀錄」檢視。"
+  },
+  "revealOpenedDefault": {
+    "message": "已開啟 Chrome 預設下載資料夾。"
+  },
+  "revealOpenedFolder": {
+    "message": "已開啟資料夾：$1"
+  },
+  "revealRequestedOpen": {
+    "message": "已請求系統開啟下載資料夾。"
+  },
+  "sentenceEnd": {
+    "message": "。"
+  },
+  "statusFailedCount": {
+    "message": "$1 項失敗"
+  },
+  "statusLoadingCarousel": {
+    "message": "正在背景載入完整輪播…"
+  },
+  "statusOpening": {
+    "message": "正在開啟…"
+  },
+  "statusQueuedCount": {
+    "message": "已送出 $1 項"
+  },
+  "statusReadingPostPhotos": {
+    "message": "正在讀取此貼文照片…"
+  },
+  "statusSavedCount": {
+    "message": "已儲存 $1 項"
+  },
+  "statusSubmitting": {
+    "message": "正在送出…"
+  },
+  "storyControlsAriaLabel": {
+    "message": "拾圖限時動態下載"
+  },
+  "storyDownloadCurrent": {
+    "message": "↓ 下載目前限時動態"
+  },
+  "storyDownloadCurrentHighlight": {
+    "message": "↓ 下載目前精選動態"
+  },
+  "storyDownloadGroup": {
+    "message": "↓ 下載同組已瀏覽限時動態（$1 項）"
+  },
+  "storyDownloadGroupHighlight": {
+    "message": "↓ 下載同組已瀏覽精選動態（$1 項）"
+  },
+  "storyPreparing": {
+    "message": "正在準備下載限時動態…"
+  },
+  "storySubmitFailed": {
+    "message": "下載未送出，請重試。"
+  },
+  "transferPanelAriaLabel": {
+    "message": "拾圖下載"
+  },
+  "videoNoDirectUrl": {
+    "message": "目前影片沒有可下載的檔案網址"
+  },
+  "zipBusyError": {
+    "message": "已有 ZIP 正在產生或下載，請稍後重試。"
+  },
+  "zipInvalidListError": {
+    "message": "ZIP 檔案清單無效，請重新選取媒體。"
+  },
+  "zipInvalidPathError": {
+    "message": "ZIP 包含無效或重複的檔案路徑。"
+  },
+  "zipMaxBytesError": {
+    "message": "單一 ZIP 的媒體總大小最多為 128 MiB，請分批打包。"
+  },
+  "zipMaxEntriesError": {
+    "message": "單一 ZIP 最多支援 200 個檔案。"
+  },
+  "zipReadTimeoutError": {
+    "message": "讀取媒體逾時，請減少檔案數量後重試。"
+  },
+  "zipSaveFailedError": {
+    "message": "ZIP 儲存失敗，請檢查下載設定後重試。"
+  },
+  "zipTimeoutError": {
+    "message": "打包逾時，請減少檔案數量後重試。"
+  }
+}

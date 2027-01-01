@@ -1,4 +1,5 @@
 globalThis.PhotoPocketMediaSources = (() => {
+  const t = (key, fallback, subs) => globalThis.PhotoPocketI18n ? PhotoPocketI18n.t(key, fallback, subs) : (subs === undefined ? fallback : String(fallback).replace(/\$(\d+)/g, (_, i) => (Array.isArray(subs) ? subs : [subs])[Number(i) - 1] ?? ""));
   const { MAX_ITEMS, bestPhoto, mediaUrl, photoUrl, instagramPage, postCode } = PhotoPocketMedia;
   const HIDDEN = "[hidden], [aria-hidden='true']";
   const SLIDE = "li, [aria-roledescription='slide']";
@@ -352,12 +353,12 @@ globalThis.PhotoPocketMediaSources = (() => {
         }
       });
       if (issue === "rate-limit") {
-        const error = new Error("Instagram 暂时限制了请求（429）。");
+        const error = new Error(t("igRateLimitError", "Instagram 暂时限制了请求（429）。"));
         error.name = "InstagramRateLimit";
         error.retryAt = retryAt;
         throw error;
       }
-      if (issue === "sign-in") throw new Error("Instagram 要求重新登录（401）。请恢复登录后点「继续」。");
+      if (issue === "sign-in") throw new Error(t("igSignInRequiredError", "Instagram 要求重新登录（401）。请恢复登录后点「继续」。"));
       return data;
     }
 
@@ -370,14 +371,14 @@ globalThis.PhotoPocketMediaSources = (() => {
     return (second?.items.length ?? -1) >= (first?.items.length ?? -1) ? second : first;
   }
 
-  const RELOAD_DOWNLOAD_LABEL = "点击刷新页面后重试";
+  const RELOAD_DOWNLOAD_LABEL = t("reloadPageRetry", "点击刷新页面后重试");
 
   function downloadNeedsRefresh(runtime, error) {
     return !runtime?.id || /extension context invalidated/i.test(error?.message || "");
   }
 
   function downloadStatus(result, count) {
-    if (!result) return "下载后台未响应，请重试。";
+    if (!result) return t("downloadNoResponse", "下载后台未响应，请重试。");
     let saved = 0;
     let queued = 0;
     for (let index = 0; index < count; index++) {
@@ -385,8 +386,14 @@ globalThis.PhotoPocketMediaSources = (() => {
       else if (result.queued?.[index] === true) queued++;
     }
     const failed = count - saved - queued;
-    const parts = [saved && `已保存 ${saved} 项`, queued && `已提交 ${queued} 项`, failed && `${failed} 项失败`];
-    return `${parts.filter(Boolean).join("，")}。${result.error || ""}`;
+    const parts = [
+      saved && t("statusSavedCount", "已保存 $1 项", [saved]),
+      queued && t("statusQueuedCount", "已提交 $1 项", [queued]),
+      failed && t("statusFailedCount", "$1 项失败", [failed])
+    ];
+    const sep = t("listSeparator", "，");
+    const end = t("sentenceEnd", "。");
+    return `${parts.filter(Boolean).join(sep)}${end}${result.error || ""}`;
   }
 
   return { readPhoto, readVideo, readFrame, embeddedPost, readPostData, readBatchPostData, EMBEDDED_SCRIPTS, metadata, ownerFromLink,

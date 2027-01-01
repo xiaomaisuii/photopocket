@@ -1,4 +1,5 @@
 globalThis.PhotoPocketJob = (() => {
+  const t = (key, fallback, subs) => globalThis.PhotoPocketI18n ? PhotoPocketI18n.t(key, fallback, subs) : (subs === undefined ? fallback : String(fallback).replace(/\$(\d+)/g, (_, i) => (Array.isArray(subs) ? subs : [subs])[Number(i) - 1] ?? ""));
   const { instagramPage, postReference } = PhotoPocketMedia;
   const { profileName } = PhotoPocketProfileJob;
   const codePattern = /^[A-Za-z0-9_-]{1,64}$/;
@@ -84,11 +85,14 @@ globalThis.PhotoPocketJob = (() => {
   }
 
   function cooldownMessage(until, status) {
-    const time = new Date(until).toLocaleString("zh-CN", {
+    const locale = typeof chrome !== "undefined" && typeof chrome?.i18n?.getUILanguage === "function"
+      ? chrome.i18n.getUILanguage() : "zh-CN";
+    const time = new Date(until).toLocaleString(locale, {
       month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false
     });
-    return status === "running" ? `Instagram 限流（429），预计在 ${time} 自动继续。`
-      : `Instagram 限流（429），请在 ${time} 后点「继续」。`;
+    return status === "running"
+      ? t("jobCooldownRunning", "Instagram 限流（429），预计在 $1 自动继续。", [time])
+      : t("jobCooldownPaused", "Instagram 限流（429），请在 $1 后点「继续」。", [time]);
   }
 
   function batchSnapshot(job) {

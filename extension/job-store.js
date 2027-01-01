@@ -1,4 +1,5 @@
 globalThis.PhotoPocketJobStore = (() => {
+  const t = (key, fallback, subs) => globalThis.PhotoPocketI18n ? PhotoPocketI18n.t(key, fallback, subs) : (subs === undefined ? fallback : String(fallback).replace(/\$(\d+)/g, (_, i) => (Array.isArray(subs) ? subs : [subs])[Number(i) - 1] ?? ""));
   const { MAX_ITEMS, mediaUrl } = PhotoPocketMedia;
   const { normalizeOptions, entriesFrom, publicationDate, dateMatch, entryKey, batchSnapshot } = PhotoPocketJob;
   const statePrefix = "photopocket-job:";
@@ -38,7 +39,7 @@ globalThis.PhotoPocketJobStore = (() => {
     if (job.rateLimits > automaticCooldowns) {
       job.status = "paused";
       job.lease = null;
-      job.detail = "Instagram 多次限流（429）。冷却已结束，可以点「继续」。";
+      job.detail = t("jobRepeatedRateLimit", "Instagram 多次限流（429）。冷却已结束，可以点「继续」。");
     }
   }
 
@@ -59,7 +60,7 @@ globalThis.PhotoPocketJobStore = (() => {
     if (alive) return false;
     job.status = "paused";
     job.lease = null;
-    job.detail = "任务已恢复，可以从上次的进度继续。";
+    job.detail = t("jobRecovered", "任务已恢复，可以从上次的进度继续。");
     return true;
   }
 
@@ -143,7 +144,7 @@ globalThis.PhotoPocketJobStore = (() => {
       profile,
       settings: job.settings,
       archiveName: job.options.label || profile || "Instagram"
-    }).catch(() => ({ error: "保存请求失败，可以重试。" }));
+    }).catch(() => ({ error: t("jobSaveRequestFailed", "保存请求失败，可以重试。") }));
     entries.forEach((file, index) => {
       const record = getRecord(job, file.entry);
       const id = result.ids?.[index];
@@ -172,12 +173,13 @@ globalThis.PhotoPocketJobStore = (() => {
     record.failed = 0;
     const missingMedia = (report.incomplete === true && !photosComplete) || (!photoOnly && report.unavailableVideo === true);
     record.incomplete = (date === "match" && missingMedia) || date === "unknown";
-    if (date === "unknown") job.detail = `帖子 ${entry.code} 的发布日期未能读取，可重试。`;
-    else if (date === "match" && report.unreadable) job.detail = `未能读取帖子 ${entry.code} 的可下载媒体，可重试。`;
-    else if (date === "match" && report.preview === true) job.detail = `帖子 ${entry.code} 只读到了主页预览图。`;
+    if (date === "unknown") job.detail = t("jobPostDateUnknown", "帖子 $1 的发布日期未能读取，可重试。", [entry.code]);
+    else if (date === "match" && report.unreadable) job.detail = t("jobPostUnreadable", "未能读取帖子 $1 的可下载媒体，可重试。", [entry.code]);
+    else if (date === "match" && report.preview === true) job.detail = t("jobPostPreviewOnly", "帖子 $1 只读到了主页预览图。", [entry.code]);
     else if (record.incomplete) {
-      job.detail = report.unavailableVideo ? `帖子 ${entry.code} 有视频未提供可直接保存的文件地址。`
-        : `帖子 ${entry.code} 的轮播未能完整读取，可重试。`;
+      job.detail = report.unavailableVideo
+        ? t("jobPostUnavailableVideo", "帖子 $1 有视频未提供可直接保存的文件地址。", [entry.code])
+        : t("jobPostIncompleteCarousel", "帖子 $1 的轮播未能完整读取，可重试。", [entry.code]);
     }
     const files = date === "match" ? collectAssets(job, entry, report, record) : [];
     if (date === "skip" || (!record.incomplete && !files.length && !record.done.length && !record.pending.length)) job.skipped++;
@@ -223,13 +225,13 @@ globalThis.PhotoPocketJobStore = (() => {
         if (job?.status === "running") return { view: batchSnapshot(job), accepted: false };
         const options = normalizeOptions(message.options);
         if ((options.last && options.last < options.first) || (options.from && options.to && options.to < options.from)) {
-          return { view: batchSnapshot(job), accepted: false, error: "范围结束值须大于或等于起始值。" };
+          return { view: batchSnapshot(job), accepted: false, error: t("rangeOrderError", "范围结束值须大于或等于起始值。") };
         }
         const raw = Array.isArray(message.entries) ? message.entries : [];
         const max = source.kind === "links" ? 1000 : 20000;
         queue = entriesFrom(raw, options, max + 1);
-        if (queue.length > max) return { view: batchSnapshot(job), accepted: false, error: `每个任务最多处理 ${max} 条帖子，请缩小范围。` };
-        if (!queue.length) return { view: batchSnapshot(job), accepted: false, error: "所选范围内没有可处理的帖子。" };
+        if (queue.length > max) return { view: batchSnapshot(job), accepted: false, error: t("jobMaxPostsError", "每个任务最多处理 $1 条帖子，请缩小范围。", [max]) };
+        if (!queue.length) return { view: batchSnapshot(job), accepted: false, error: t("jobEmptyRangeError", "所选范围内没有可处理的帖子。") };
         const initial = {
           status: "running", cursor: 0, total: queue.length, saved: 0, skipped: 0,
           options, settings: stored.downloadSettings || {}, records: {}, archive: [], detail: ""
@@ -268,7 +270,7 @@ globalThis.PhotoPocketJobStore = (() => {
         if (action !== "yield" || sameOwner(job, owner)) {
           job.status = action === "cancel" ? "cancelled" : "paused";
           job.lease = null;
-          job.detail = action === "cancel" ? "已取消剩余任务。已提交的下载仍由 Chrome 处理。"
+          job.detail = action === "cancel" ? t("jobCancelledDetail", "已取消剩余任务。已提交的下载仍由 Chrome 处理。")
             : action === "yield" && typeof message.detail === "string" ? message.detail.slice(0, 200) : "";
           if (action === "cancel" && job.archive.length) {
             for (const row of job.archive) {

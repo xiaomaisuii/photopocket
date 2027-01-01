@@ -1,4 +1,5 @@
 globalThis.PhotoPocketDownloadProgress = (() => {
+  const t = (key, fallback, subs) => globalThis.PhotoPocketI18n ? PhotoPocketI18n.t(key, fallback, subs) : (subs === undefined ? fallback : String(fallback).replace(/\$(\d+)/g, (_, i) => (Array.isArray(subs) ? subs : [subs])[Number(i) - 1] ?? ""));
   function summarize(total, result, transfers) {
     let saved = 0;
     let failed = 0;
@@ -58,7 +59,8 @@ globalThis.PhotoPocketDownloadProgress = (() => {
     bar.hidden = label.hidden = total === 0;
     bar.max = total || 1;
     bar.value = saved;
-    label.textContent = `媒体已保存 ${saved} / ${total} 项已发现${staged ? ` · ${staged} 项待打包` : ""}`;
+    label.textContent = t("batchMediaProgress", "媒体已保存 $1 / $2 项已发现", [saved, total])
+      + (staged ? ` · ${t("batchMediaStaged", "$1 项待打包", [staged])}` : "");
     return saved;
   }
 
@@ -68,14 +70,14 @@ globalThis.PhotoPocketDownloadProgress = (() => {
     const label = document.createElement("p");
     label.setAttribute("role", "status");
     const bar = document.createElement("progress");
-    bar.setAttribute("aria-label", "拾图下载进度");
+    bar.setAttribute("aria-label", t("progressAriaLabel", "拾图下载进度"));
     row.append(label, bar);
     if (!host) {
       host = document.querySelector(".photopocket-transfer-panel");
       if (!host) {
         host = document.createElement("aside");
         host.className = "photopocket-transfer-panel";
-        host.setAttribute("aria-label", "拾图下载");
+        host.setAttribute("aria-label", t("transferPanelAriaLabel", "拾图下载"));
         document.body.append(host);
       }
     }
@@ -106,7 +108,7 @@ globalThis.PhotoPocketDownloadProgress = (() => {
       if (lastPath && !row.querySelector(".photopocket-progress-path")) {
         const pathLine = document.createElement("p");
         pathLine.className = "photopocket-progress-path";
-        pathLine.textContent = `最后保存：${lastPath}`;
+        pathLine.textContent = t("progressLastSaved", "最后保存：$1", [lastPath]);
         row.append(pathLine);
       }
       if (folder && (revealIds || lastPath)) {
@@ -124,67 +126,67 @@ globalThis.PhotoPocketDownloadProgress = (() => {
           const btn = action(buttonText, className, async () => {
             const copied = await copyText(target);
             if (copied) {
-              btn.textContent = "已复制";
+              btn.textContent = t("actionCopied", "已复制");
               say(okMessage);
               setTimeout(() => { if (btn.isConnected) btn.textContent = buttonText; }, 2000);
             } else {
-              say("无法自动复制，请长按或手动选中上方路径复制。");
+              say(t("copyFailed", "无法自动复制，请长按或手动选中上方路径复制。"));
             }
           });
           return btn;
         };
         if (Array.isArray(revealIds) && revealIds.length > 0) {
           actions.append(
-            action("在文件夹中显示", "photopocket-progress-folder", async () => {
-              say("正在打开…");
+            action(t("actionShowInFolder", "在文件夹中显示"), "photopocket-progress-folder", async () => {
+              say(t("statusOpening", "正在打开…"));
               const shown = await chrome.runtime.sendMessage({ type: "photo-pocket:show-downloads", ids: revealIds })
                 .catch(() => null);
-              say(globalThis.PhotoPocketReveal ? PhotoPocketReveal.describe(shown) : "无法打开下载文件夹，可点「下载记录」查看。");
+              say(globalThis.PhotoPocketReveal ? PhotoPocketReveal.describe(shown) : t("revealFailed", "无法打开下载文件夹，可点「下载记录」查看。"));
             })
           );
           if (lastPath) {
-            actions.append(copyButton("复制路径", "photopocket-progress-copy", lastPath, "已复制文件路径。"));
+            actions.append(copyButton(t("actionCopyPath", "复制路径"), "photopocket-progress-copy", lastPath, t("copiedFilePath", "已复制文件路径。")));
           }
           actions.append(
-            action("下载记录", "photopocket-progress-history", async () => {
+            action(t("actionDownloadHistory", "下载记录"), "photopocket-progress-history", async () => {
               const opened = await chrome.runtime.sendMessage({ type: "photo-pocket:download-history" }).catch(() => null);
-              if (!opened?.ok) say("无法打开下载记录，请在地址栏输入 chrome://downloads。");
+              if (!opened?.ok) say(t("openHistoryFailed", "无法打开下载记录，请在地址栏输入 chrome://downloads。"));
             }),
-            action("关闭", "photopocket-progress-dismiss", close)
+            action(t("actionClose", "关闭"), "photopocket-progress-dismiss", close)
           );
         } else {
           if (lastPath) {
             const absolute = isAbsolutePath(lastPath);
             actions.append(
               copyButton(
-                "复制路径",
+                t("actionCopyPath", "复制路径"),
                 "photopocket-progress-folder",
                 lastPath,
                 absolute
-                  ? "已复制绝对路径，可在访达按 ⌘⇧G 粘贴打开。"
-                  : "已复制相对路径。点「设置绝对路径」填写一次后可显示完整路径。"
+                  ? t("copiedAbsolutePath", "已复制绝对路径，可在访达按 ⌘⇧G 粘贴打开。")
+                  : t("copiedRelativePath", "已复制相对路径。点「设置绝对路径」填写一次后可显示完整路径。")
               )
             );
             const dir = absolute ? parentDir(lastPath) : "";
             if (dir) {
-              actions.append(copyButton("复制目录", "photopocket-progress-copy-dir", dir, "已复制目录路径，可在访达按 ⌘⇧G 粘贴打开。"));
+              actions.append(copyButton(t("actionCopyDir", "复制目录"), "photopocket-progress-copy-dir", dir, t("copiedDirPath", "已复制目录路径，可在访达按 ⌘⇧G 粘贴打开。")));
             } else {
               actions.append(
-                action("设置绝对路径", "photopocket-progress-settings", async () => {
+                action(t("actionSetAbsolutePath", "设置绝对路径"), "photopocket-progress-settings", async () => {
                   const opened = await chrome.runtime.sendMessage({ type: "photo-pocket:save-settings" }).catch(() => null);
-                  if (!opened?.ok) say("无法打开设置页，请点浏览器工具栏拾图图标 → 下载设置。");
+                  if (!opened?.ok) say(t("openSettingsFailed", "无法打开设置页，请点浏览器工具栏拾图图标 → 下载设置。"));
                 })
               );
             }
           } else {
             actions.append(
-              action("设置绝对路径", "photopocket-progress-folder", async () => {
+              action(t("actionSetAbsolutePath", "设置绝对路径"), "photopocket-progress-folder", async () => {
                 const opened = await chrome.runtime.sendMessage({ type: "photo-pocket:save-settings" }).catch(() => null);
-                if (!opened?.ok) say("无法打开设置页，请点浏览器工具栏拾图图标 → 下载设置。");
+                if (!opened?.ok) say(t("openSettingsFailed", "无法打开设置页，请点浏览器工具栏拾图图标 → 下载设置。"));
               })
             );
           }
-          actions.append(action("关闭", "photopocket-progress-dismiss", close));
+          actions.append(action(t("actionClose", "关闭"), "photopocket-progress-dismiss", close));
         }
         row.append(note, actions);
         row.addEventListener("mouseenter", () => clearTimeout(timer));
@@ -197,14 +199,17 @@ globalThis.PhotoPocketDownloadProgress = (() => {
 
     async function track(result, total, note = "") {
       if (!result || result.action === "authorize-media") {
-        finish(result?.error || "下载后台未响应，请重试。");
+        finish(result?.error || t("downloadNoResponse", "下载后台未响应，请重试。"));
         return;
       }
       const ids = [...new Set((result.ids || []).filter(Number.isInteger))];
       const suffix = note ? ` · ${note}` : "";
       const show = (transfers) => {
         const { saved, failed, active, value, lastPath } = summarize(total, result, transfers);
-        const detail = `已保存 ${saved}/${total} 项${active ? ` · ${active} 项下载中` : ""}${failed ? ` · ${failed} 项失败` : ""}${suffix}`;
+        const detail = t("progressSavedSummary", "已保存 $1/$2 项", [saved, total])
+          + (active ? ` · ${t("progressActiveCount", "$1 项下载中", [active])}` : "")
+          + (failed ? ` · ${t("statusFailedCount", "$1 项失败", [failed])}` : "")
+          + suffix;
         if (value === null) bar.removeAttribute("value");
         else bar.value = value;
         if (active) {
@@ -213,14 +218,14 @@ globalThis.PhotoPocketDownloadProgress = (() => {
           const showPath = result.showSavedPath !== false;
           const revealIds = saved && (ids.length || showPath) ? ids : null;
           const visiblePath = saved && showPath ? lastPath : "";
-          finish(result.error ? `${detail}。 ${result.error}` : detail, false, revealIds, visiblePath);
+          finish(result.error ? `${detail}${t("sentenceEnd", "。")} ${result.error}` : detail, false, revealIds, visiblePath);
         }
         return active > 0;
       };
 
       bar.max = total || 1;
       if (!ids.length) {
-        if (show({})) finish(`已提交下载，可在 Chrome 下载记录查看。${suffix}`);
+        if (show({})) finish(`${t("progressSubmittedViewHistory", "已提交下载，可在 Chrome 下载记录查看。")}${suffix}`);
         return;
       }
       show({});
@@ -233,7 +238,7 @@ globalThis.PhotoPocketDownloadProgress = (() => {
           failures = 0;
         } catch {
           if (++failures >= 3) {
-            finish(`进度读取中断，可在 Chrome 下载记录查看。${suffix}`);
+            finish(`${t("progressReadInterrupted", "进度读取中断，可在 Chrome 下载记录查看。")}${suffix}`);
             return;
           }
         }

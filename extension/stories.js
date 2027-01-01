@@ -1,4 +1,5 @@
 globalThis.PhotoPocketStories = (() => {
+  const t = (key, fallback, subs) => globalThis.PhotoPocketI18n ? PhotoPocketI18n.t(key, fallback, subs) : (subs === undefined ? fallback : String(fallback).replace(/\$(\d+)/g, (_, i) => (Array.isArray(subs) ? subs : [subs])[Number(i) - 1] ?? ""));
   const { instagramPage, MAX_ITEMS, photoKey } = PhotoPocketMedia;
   const { readFrame, metadata, ownerFromLink, downloadStatus,
     downloadNeedsRefresh, RELOAD_DOWNLOAD_LABEL } = PhotoPocketMediaSources;
@@ -101,7 +102,7 @@ globalThis.PhotoPocketStories = (() => {
   function mountControls() {
     if (controls?.isConnected) return;
     controls = document.createElement("div");
-    controls.setAttribute("aria-label", "拾图快拍下载");
+    controls.setAttribute("aria-label", t("storyControlsAriaLabel", "拾图快拍下载"));
     Object.assign(controls.style, { position: "fixed", zIndex: "2147483645", bottom: "16px", left: "12px" });
     status = document.createElement("div");
     status.setAttribute("role", "status");
@@ -133,17 +134,19 @@ globalThis.PhotoPocketStories = (() => {
       label(currentButton, RELOAD_DOWNLOAD_LABEL);
       return;
     }
-    const noun = snapshot.story === "highlight" ? "精选快拍" : "快拍";
+    const isHighlight = snapshot.story === "highlight";
     currentButton.style.display = snapshot.current ? "" : "none";
     currentButton.disabled = busy;
     groupButton.style.display = snapshot.photos.length < 2 ? "none" : "";
     groupButton.disabled = busy;
-    label(currentButton, `↓ 下载当前${noun}`);
-    label(groupButton, `↓ 下载同组已浏览${noun}（${snapshot.photos.length} 项）`);
+    label(currentButton, isHighlight ? t("storyDownloadCurrentHighlight", "↓ 下载当前精选快拍") : t("storyDownloadCurrent", "↓ 下载当前快拍"));
+    label(groupButton, isHighlight
+      ? t("storyDownloadGroupHighlight", "↓ 下载同组已浏览精选快拍（$1 项）", [snapshot.photos.length])
+      : t("storyDownloadGroup", "↓ 下载同组已浏览快拍（$1 项）", [snapshot.photos.length]));
     if (!busy && (!snapshot.current || status.dataset.state === "unavailable")) {
       status.dataset.state = snapshot.unavailableVideo ? "unavailable" : "";
       status.hidden = !snapshot.unavailableVideo;
-      label(status, snapshot.unavailableVideo ? "当前视频没有可下载的文件地址" : "");
+      label(status, snapshot.unavailableVideo ? t("videoNoDirectUrl", "当前视频没有可下载的文件地址") : "");
     }
   }
 
@@ -168,16 +171,16 @@ globalThis.PhotoPocketStories = (() => {
     refresh();
     message.hidden = false;
     message.dataset.state = "";
-    label(message, "正在提交…");
+    label(message, t("statusSubmitting", "正在提交…"));
     let delay = 2200;
-    const progress = PhotoPocketDownloadProgress.start("正在准备下载快拍…");
+    const progress = PhotoPocketDownloadProgress.start(t("storyPreparing", "正在准备下载快拍…"));
     try {
       const result = await chrome.runtime.sendMessage({ type: "photo-pocket:download", items });
       void progress.track(result, items.length);
       label(message, downloadStatus(result, items.length));
       if (!result || result.error) delay = 5400;
     } catch (error) {
-      progress.finish("下载未提交，请重试。");
+      progress.finish(t("storySubmitFailed", "下载未提交，请重试。"));
       if (downloadNeedsRefresh(chrome.runtime, error)) reloadRequired = true;
       else label(message, downloadStatus(null, items.length));
     } finally {

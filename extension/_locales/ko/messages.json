@@ -1,0 +1,1139 @@
+{
+  "actionCancelTask": {
+    "message": "작업 취소"
+  },
+  "actionClose": {
+    "message": "닫기"
+  },
+  "actionCopied": {
+    "message": "복사됨"
+  },
+  "actionCopyDir": {
+    "message": "폴더 복사"
+  },
+  "actionCopyPath": {
+    "message": "경로 복사"
+  },
+  "actionDownloadHistory": {
+    "message": "다운로드 기록"
+  },
+  "actionPause": {
+    "message": "일시정지"
+  },
+  "actionResume": {
+    "message": "계속"
+  },
+  "actionRetryAfterGrant": {
+    "message": "권한 허용 후 재시도"
+  },
+  "actionSetAbsolutePath": {
+    "message": "전체 경로 설정"
+  },
+  "actionShowInFolder": {
+    "message": "폴더에서 보기"
+  },
+  "archivePageTitle": {
+    "message": "PhotoPocket ZIP 생성"
+  },
+  "batchDuplicateLinksCount": {
+    "message": "중복 $1개"
+  },
+  "batchErrCancel": {
+    "message": "작업을 취소할 수 없습니다."
+  },
+  "batchErrPause": {
+    "message": "작업을 일시정지할 수 없습니다."
+  },
+  "batchErrRestore": {
+    "message": "이전 작업을 불러올 수 없습니다."
+  },
+  "batchErrResume": {
+    "message": "작업을 재개할 수 없습니다."
+  },
+  "batchErrRetry": {
+    "message": "실패 항목을 재시도할 수 없습니다."
+  },
+  "batchErrStart": {
+    "message": "작업을 시작할 수 없습니다."
+  },
+  "batchFormatLabel": {
+    "message": "다운로드 방식"
+  },
+  "batchHeading": {
+    "message": "링크 일괄 다운로드"
+  },
+  "batchImportAdded": {
+    "message": "링크 $1개 가져옴"
+  },
+  "batchImportIgnoredDup": {
+    "message": "중복 $1개 무시됨"
+  },
+  "batchImportLabel": {
+    "message": "TXT 또는 CSV 가져오기"
+  },
+  "batchImportReadError": {
+    "message": "파일을 읽을 수 없습니다. UTF-8 TXT/CSV 파일을 선택하세요."
+  },
+  "batchImportReading": {
+    "message": "파일 읽는 중…"
+  },
+  "batchImportWrongType": {
+    "message": "TXT 또는 CSV 파일을 선택하세요."
+  },
+  "batchInvalidLinksCount": {
+    "message": "인식 불가 $1개"
+  },
+  "batchLinksHelp": {
+    "message": "한 줄에 하나씩. CSV는 어느 열에나 링크가 있어도 됩니다."
+  },
+  "batchLinksLabel": {
+    "message": "Instagram 링크"
+  },
+  "batchLinksProgress": {
+    "message": "$1 / $2개 링크 처리됨"
+  },
+  "batchLoadingPrevious": {
+    "message": "이전 작업 불러오는 중…"
+  },
+  "batchMaxLinksError": {
+    "message": "작업당 최대 $1개"
+  },
+  "batchMediaLabel": {
+    "message": "미디어 유형"
+  },
+  "batchMediaProgress": {
+    "message": "발견된 미디어 $1 / $2개 저장됨"
+  },
+  "batchMediaStaged": {
+    "message": "$1개 ZIP 대기"
+  },
+  "batchPageTitle": {
+    "message": "링크 일괄 다운로드 · PhotoPocket"
+  },
+  "batchReadError": {
+    "message": "작업을 읽을 수 없습니다. 새로고침 후 재시도하세요."
+  },
+  "batchReadFailed": {
+    "message": "불러오기 실패"
+  },
+  "batchRetryFailed": {
+    "message": "실패 항목 재시도"
+  },
+  "batchStart": {
+    "message": "다운로드 시작"
+  },
+  "batchStatusCancelled": {
+    "message": "취소됨"
+  },
+  "batchStatusComplete": {
+    "message": "완료"
+  },
+  "batchStatusCooling": {
+    "message": "대기 중"
+  },
+  "batchStatusIdle": {
+    "message": "시작 전"
+  },
+  "batchStatusPaused": {
+    "message": "일시정지됨"
+  },
+  "batchStatusPostsDoneDownloading": {
+    "message": "게시물 처리 완료, 다운로드 중"
+  },
+  "batchStatusRunning": {
+    "message": "처리 중"
+  },
+  "batchSubmittedLinksCount": {
+    "message": "제출된 링크 $1개"
+  },
+  "batchSubtitle": {
+    "message": "공개 또는 권한이 있는 Instagram 게시물과 릴스를 저장합니다."
+  },
+  "batchTaskHeading": {
+    "message": "작업 진행"
+  },
+  "batchValidLinksCount": {
+    "message": "유효한 링크 $1개"
+  },
+  "bgDownloadError": {
+    "message": "백그라운드에서 요청을 처리하지 못했습니다."
+  },
+  "bgMetaConnectError": {
+    "message": "Meta API에 연결할 수 없습니다. 자동 스크롤을 사용하세요."
+  },
+  "bgProfileSwitchedError": {
+    "message": "프로필이 변경되었습니다. 해당 프로필에서 다시 열어주세요."
+  },
+  "contentCollectingPhotos": {
+    "message": "사진 수집 중…"
+  },
+  "contentDownloadAll": {
+    "message": "↓ 전체 사진 저장"
+  },
+  "contentDownloadAllTitle": {
+    "message": "이 게시물의 모든 사진 저장"
+  },
+  "contentDownloadSingle": {
+    "message": "↓ 사진 저장"
+  },
+  "contentDownloadSingleTitle": {
+    "message": "현재 표시된 사진 저장"
+  },
+  "contentDownloadVideo": {
+    "message": "↓ 동영상 저장"
+  },
+  "contentDownloadVideoCount": {
+    "message": "↓ 동영상 저장 ($1)"
+  },
+  "contentIncompleteCount": {
+    "message": "$1장 읽음."
+  },
+  "contentIncompleteCountExpected": {
+    "message": "$2개 중 $1장 읽음."
+  },
+  "contentIncompleteProgress": {
+    "message": "캐러셀이 불완전합니다. $1 다운로드를 시작하지 않았습니다."
+  },
+  "contentIncompleteRetry": {
+    "message": "불완전, 다시 시도"
+  },
+  "contentLeftPost": {
+    "message": "게시물을 벗어났습니다."
+  },
+  "contentNoPhotoTitle": {
+    "message": "저장할 사진이 없습니다"
+  },
+  "contentNoPhotosFound": {
+    "message": "저장 가능한 사진이 없습니다"
+  },
+  "contentOpenMediaSettings": {
+    "message": "미디어 권한 설정 열기"
+  },
+  "contentOpenSettingsFailedTitle": {
+    "message": "설정을 열 수 없습니다. 팝업에서 열어주세요."
+  },
+  "contentOpenSettingsHintTitle": {
+    "message": "팝업에서 다운로드 설정을 여세요."
+  },
+  "contentPhotoUnrecognized": {
+    "message": "현재 사진을 인식할 수 없습니다"
+  },
+  "contentPostActionsAriaLabel": {
+    "message": "게시물 다운로드"
+  },
+  "contentPreparingDownload": {
+    "message": "다운로드 준비 중…"
+  },
+  "contentReadFailedRetry": {
+    "message": "읽기 실패, 재시도"
+  },
+  "contentReloadedTitle": {
+    "message": "PhotoPocket이 다시 로드되었습니다. 페이지를 새로고침하세요."
+  },
+  "copiedAbsolutePath": {
+    "message": "전체 경로가 복사되었습니다. Finder에서 Cmd+Shift+G로 열어보세요."
+  },
+  "copiedDirPath": {
+    "message": "폴더 경로가 복사되었습니다. Finder에서 Cmd+Shift+G로 열어보세요."
+  },
+  "copiedFilePath": {
+    "message": "파일 경로가 복사되었습니다."
+  },
+  "copiedRelativePath": {
+    "message": "상대 경로가 복사되었습니다. 전체 경로를 설정하면 절대 경로가 표시됩니다."
+  },
+  "copyFailed": {
+    "message": "자동 복사할 수 없습니다. 위 경로를 직접 복사하세요."
+  },
+  "downloadNoResponse": {
+    "message": "다운로드 백그라운드가 응답하지 않습니다."
+  },
+  "extDescription": {
+    "message": "Instagram 사진과 동영상을 저장하세요. 프로필, 저장된 게시물, 링크 일괄 다운로드 및 일시정지/재개 지원."
+  },
+  "extName": {
+    "message": "PhotoPocket · Instagram용 미디어 다운로더"
+  },
+  "formatFiles": {
+    "message": "개별 파일"
+  },
+  "formatZip": {
+    "message": "ZIP 압축 파일"
+  },
+  "igRateLimitError": {
+    "message": "Instagram 요청이 일시 제한되었습니다 (429)."
+  },
+  "igSignInRequiredError": {
+    "message": "Instagram 다시 로그인이 필요합니다 (401). 로그인 후 계속을 누르세요."
+  },
+  "jobCancelledDetail": {
+    "message": "남은 작업이 취소되었습니다. 이미 전송된 다운로드는 계속됩니다."
+  },
+  "jobCooldownPaused": {
+    "message": "Instagram 제한(429). $1 이후 계속을 누르세요."
+  },
+  "jobCooldownRunning": {
+    "message": "Instagram 제한(429). $1경 자동 재개됩니다."
+  },
+  "jobEmptyRangeError": {
+    "message": "선택한 범위에 게시물이 없습니다."
+  },
+  "jobMaxPostsError": {
+    "message": "작업당 최대 $1개 게시물까지 지원합니다."
+  },
+  "jobPostDateUnknown": {
+    "message": "게시물 $1의 날짜를 읽을 수 없습니다."
+  },
+  "jobPostIncompleteCarousel": {
+    "message": "게시물 $1의 캐러셀을 완전히 읽지 못했습니다."
+  },
+  "jobPostPreviewOnly": {
+    "message": "게시물 $1은 미리보기 이미지만 읽었습니다."
+  },
+  "jobPostUnavailableVideo": {
+    "message": "게시물 $1에 직접 저장할 수 없는 동영상이 있습니다."
+  },
+  "jobPostUnreadable": {
+    "message": "게시물 $1의 미디어를 읽을 수 없습니다."
+  },
+  "jobRecovered": {
+    "message": "작업이 복구되었습니다. 이전 위치부터 계속할 수 있습니다."
+  },
+  "jobRepeatedRateLimit": {
+    "message": "반복된 제한(429). 대기 종료 후 계속을 누르세요."
+  },
+  "jobSaveRequestFailed": {
+    "message": "저장 요청 실패. 재시도할 수 있습니다."
+  },
+  "listSeparator": {
+    "message": ", "
+  },
+  "mediaAll": {
+    "message": "사진 및 동영상"
+  },
+  "mediaPhotoOnly": {
+    "message": "사진만"
+  },
+  "mediaTypeVideo": {
+    "message": "동영상"
+  },
+  "mediaVideoOnly": {
+    "message": "동영상만"
+  },
+  "metaContinueError": {
+    "message": "Meta 목록을 계속 읽을 수 없습니다."
+  },
+  "metaIncompleteList": {
+    "message": "Meta가 불완전한 목록을 반환했습니다. 찾은 게시물만 처리합니다."
+  },
+  "metaInvalidParams": {
+    "message": "잘못된 Meta 요청 매개변수입니다."
+  },
+  "metaPermissionDenied": {
+    "message": "Meta 권한이 부족합니다. 권한을 확인하거나 자동 스크롤을 사용하세요."
+  },
+  "metaQueryFailed": {
+    "message": "Meta 조회 실패. 잠시 후 재시도하거나 자동 스크롤을 사용하세요."
+  },
+  "metaRateLimited": {
+    "message": "Meta API 요청 제한에 도달했습니다."
+  },
+  "metaTokenExpired": {
+    "message": "Meta 토큰이 만료되었거나 유효하지 않습니다."
+  },
+  "metaUnreadableList": {
+    "message": "Meta에서 읽을 수 있는 목록을 받지 못했습니다."
+  },
+  "metricDownloading": {
+    "message": "다운로드 중"
+  },
+  "metricFailed": {
+    "message": "실패"
+  },
+  "metricSaved": {
+    "message": "저장됨"
+  },
+  "metricSkipped": {
+    "message": "건너뜀"
+  },
+  "openDownloadFolder": {
+    "message": "다운로드 폴더 열기"
+  },
+  "openHistoryFailed": {
+    "message": "기록을 열 수 없습니다. 주소창에 chrome://downloads를 입력하세요."
+  },
+  "openSettingsFailed": {
+    "message": "설정을 열 수 없습니다. 툴바의 PhotoPocket → 설정을 여세요."
+  },
+  "optionsBrowseDir": {
+    "message": "폴더 보기…"
+  },
+  "optionsChooseDir": {
+    "message": "폴더 선택…"
+  },
+  "optionsChooseDirFirst": {
+    "message": "먼저 폴더를 선택하세요."
+  },
+  "optionsDestDirectory": {
+    "message": "사용자 지정 폴더"
+  },
+  "optionsDestDownloads": {
+    "message": "Chrome 다운로드 폴더"
+  },
+  "optionsDestinationLabel": {
+    "message": "저장 위치"
+  },
+  "optionsDirAccessFailed": {
+    "message": "폴더 접근 실패."
+  },
+  "optionsDirBrowseFailed": {
+    "message": "폴더를 열 수 없습니다."
+  },
+  "optionsDirGrantFailed": {
+    "message": "폴더 권한 허용 실패."
+  },
+  "optionsDirPickerUnsupported": {
+    "message": "이 브라우저에서는 폴더 선택을 지원하지 않습니다."
+  },
+  "optionsFolderValidity": {
+    "message": "상대 경로만 입력하세요."
+  },
+  "optionsGrantCdn": {
+    "message": "cdninstagram.com 허용"
+  },
+  "optionsGrantMedia": {
+    "message": "필요한 호스트 허용"
+  },
+  "optionsGroupAuthor": {
+    "message": "작성자"
+  },
+  "optionsGroupDate": {
+    "message": "게시일"
+  },
+  "optionsGroupHelp": {
+    "message": "선택한 순서로 최대 3단계 폴더를 만듭니다."
+  },
+  "optionsGroupLayer": {
+    "message": "$1단계"
+  },
+  "optionsGroupNone": {
+    "message": "없음"
+  },
+  "optionsGroupPost": {
+    "message": "게시물"
+  },
+  "optionsGroupType": {
+    "message": "유형"
+  },
+  "optionsHeading": {
+    "message": "PhotoPocket 다운로드 설정"
+  },
+  "optionsInvalidRelativePath": {
+    "message": "유효한 상대 경로를 입력하세요"
+  },
+  "optionsInvalidTemplate": {
+    "message": "유효한 템플릿을 입력하세요"
+  },
+  "optionsLayoutCustom": {
+    "message": "사용자 지정 그룹"
+  },
+  "optionsLayoutFlat": {
+    "message": "한 폴더에 모두 저장"
+  },
+  "optionsLayoutLabel": {
+    "message": "폴더 정리 방식"
+  },
+  "optionsLayoutPost": {
+    "message": "게시물별 그룹화"
+  },
+  "optionsLayoutProfile": {
+    "message": "계정 및 게시물별 그룹화"
+  },
+  "optionsLoadFailed": {
+    "message": "설정을 불러오지 못했습니다."
+  },
+  "optionsLocalGranted": {
+    "message": "$1 쓰기 권한 허용됨."
+  },
+  "optionsLocalNeedsGrant": {
+    "message": "$1 권한 재허용 필요."
+  },
+  "optionsLocalNone": {
+    "message": "선택된 폴더가 없습니다."
+  },
+  "optionsLocalPathHelp": {
+    "message": "한 번 입력하면 완료 카드에 전체 파일 경로를 표시하고 복사할 수 있습니다."
+  },
+  "optionsLocalPathLabel": {
+    "message": "로컬 절대 경로 (선택)"
+  },
+  "optionsLocalPathPlaceholder": {
+    "message": "/Users/name/Pictures/Photos"
+  },
+  "optionsMediaAccessDesc": {
+    "message": "ZIP 생성 또는 사용자 지정 폴더 저장 시 필요합니다."
+  },
+  "optionsMediaAccessTitle": {
+    "message": "미디어 호스트 권한"
+  },
+  "optionsMediaAllGranted": {
+    "message": "필요한 미디어 호스트가 모두 허용되었습니다."
+  },
+  "optionsMediaCdnGranted": {
+    "message": "cdninstagram.com이 허용되었습니다."
+  },
+  "optionsMediaContinueGrant": {
+    "message": "선택한 호스트 허용됨. 나머지 호스트도 허용하세요."
+  },
+  "optionsMediaGrantFailed": {
+    "message": "호스트 권한 허용 실패."
+  },
+  "optionsMediaNotAllGranted": {
+    "message": "모든 호스트 권한이 허용되지 않았습니다."
+  },
+  "optionsMediaPendingCount": {
+    "message": "$1개 호스트 권한이 더 필요합니다."
+  },
+  "optionsMediaReturnRetry": {
+    "message": "Instagram으로 돌아가 재시도하세요."
+  },
+  "optionsMetaAccountLabel": {
+    "message": "프로페셔널 계정 ID"
+  },
+  "optionsMetaCheckCreds": {
+    "message": "계정 ID와 토큰을 확인하세요."
+  },
+  "optionsMetaClear": {
+    "message": "자격 증명 삭제"
+  },
+  "optionsMetaClearFailed": {
+    "message": "Meta 설정 삭제 실패."
+  },
+  "optionsMetaConnect": {
+    "message": "허용 및 저장"
+  },
+  "optionsMetaDesc": {
+    "message": "연결 시 비즈니스/크리에이터 프로필에 Meta Business Discovery를 우선 사용합니다. 자격 증명은 현재 세션에만 유지됩니다."
+  },
+  "optionsMetaDocLink": {
+    "message": "Meta API 안내 ↗"
+  },
+  "optionsMetaNotGranted": {
+    "message": "Meta 호스트 권한이 허용되지 않았습니다."
+  },
+  "optionsMetaReadFailed": {
+    "message": "Meta 설정 읽기 실패."
+  },
+  "optionsMetaRegrant": {
+    "message": "자격 증명 저장됨. Meta 호스트를 다시 허용하세요."
+  },
+  "optionsMetaSaveFailed": {
+    "message": "Meta 설정 저장 실패."
+  },
+  "optionsMetaSaved": {
+    "message": "자격 증명 저장됨. 첫 조회 시 검증됩니다."
+  },
+  "optionsMetaTitle": {
+    "message": "Meta 프로페셔널 계정 API"
+  },
+  "optionsMetaTokenLabel": {
+    "message": "Facebook 사용자 액세스 토큰"
+  },
+  "optionsMetaUnconfigured": {
+    "message": "Meta 미설정. 웹 자동 스크롤을 사용합니다."
+  },
+  "optionsNamingLabel": {
+    "message": "파일 이름 지정"
+  },
+  "optionsNamingOriginal": {
+    "message": "원본 파일명 유지"
+  },
+  "optionsNamingPrefixed": {
+    "message": "게시물 코드 + 원본 파일명"
+  },
+  "optionsNamingSequence": {
+    "message": "게시물 코드 + 3자리 번호"
+  },
+  "optionsNamingTemplate": {
+    "message": "사용자 지정 템플릿"
+  },
+  "optionsOpenChromeDownloads": {
+    "message": "Chrome 다운로드 설정 열기 ↗"
+  },
+  "optionsPageTitle": {
+    "message": "설정 · PhotoPocket"
+  },
+  "optionsPreviewLabel": {
+    "message": "일괄 저장 경로 미리보기"
+  },
+  "optionsRegrantDir": {
+    "message": "폴더 다시 허용"
+  },
+  "optionsSaveBtn": {
+    "message": "설정 저장"
+  },
+  "optionsSaveFailed": {
+    "message": "설정 저장 실패."
+  },
+  "optionsSaved": {
+    "message": "설정이 저장되었습니다."
+  },
+  "optionsShowSavedPathHelp": {
+    "message": "켜면 마지막 저장 파일 경로와 복사 버튼을 표시합니다."
+  },
+  "optionsShowSavedPathLabel": {
+    "message": "완료 카드에 저장 경로 표시"
+  },
+  "optionsSubfolderHelp": {
+    "message": "/ 로 폴더를 나눌 수 있습니다. 비워두면 기본 위치에 저장됩니다."
+  },
+  "optionsSubfolderLabel": {
+    "message": "하위 폴더"
+  },
+  "optionsTemplateHelp": {
+    "message": "{author}, {date}, {time}, {downloadTime} (UTC), {type}, {mediaId}, {code}, {index}, {name} 사용 가능."
+  },
+  "optionsTemplateLabel": {
+    "message": "템플릿"
+  },
+  "optionsTemplateValidity": {
+    "message": "템플릿을 확인하세요. 슬래시 등은 사용할 수 없습니다."
+  },
+  "outputChromeQueueFailed": {
+    "message": "일부 파일을 Chrome 다운로드에 추가하지 못했습니다."
+  },
+  "outputDirAccessError": {
+    "message": "사용자 지정 폴더 권한을 다시 허용하세요."
+  },
+  "outputExpiredMediaLink": {
+    "message": "미디어 링크가 만료되었습니다."
+  },
+  "outputFetchMediaFailed": {
+    "message": "미디어 가져오기 실패. 네트워크와 권한을 확인하세요."
+  },
+  "outputInvalidFilePath": {
+    "message": "유효하지 않은 파일 경로입니다."
+  },
+  "outputInvalidMediaLink": {
+    "message": "유효하지 않은 미디어 URL입니다."
+  },
+  "outputLocalWriteFailed": {
+    "message": "폴더 저장 실패. 권한과 저장 공간을 확인하세요."
+  },
+  "outputMediaAccessError": {
+    "message": "설정에서 필요한 미디어 호스트 권한을 허용 후 재시도하세요."
+  },
+  "outputMediaLinkUnavailable": {
+    "message": "미디어 URL을 사용할 수 없습니다."
+  },
+  "outputNoSavableMedia": {
+    "message": "저장할 수 있는 Instagram 미디어가 없습니다."
+  },
+  "outputPartialInvalidLinks": {
+    "message": "일부 미디어 URL이 유효하지 않습니다."
+  },
+  "outputSaveFailed": {
+    "message": "저장 실패. 설정을 확인하세요."
+  },
+  "outputTooManyDuplicates": {
+    "message": "중복 파일명이 너무 많습니다. 이름 설정을 변경하세요."
+  },
+  "outputZipCreateFailed": {
+    "message": "ZIP 파일 생성 실패."
+  },
+  "outputZipInterrupted": {
+    "message": "ZIP 생성이 중단되었습니다."
+  },
+  "outputZipLimitError": {
+    "message": "ZIP 하나당 최대 200개 파일까지 지원합니다."
+  },
+  "popupBatchLinks": {
+    "message": "링크 일괄"
+  },
+  "popupCarouselHint": {
+    "message": "캐러셀을 넘기면 계속 수집됩니다."
+  },
+  "popupChromePathHint": {
+    "message": "저장 위치는 Chrome 다운로드 설정을 따릅니다."
+  },
+  "popupCurrentMedia": {
+    "message": "현재 페이지 미디어"
+  },
+  "popupCurrentMediaCount": {
+    "message": "현재 페이지 미디어 · $1개"
+  },
+  "popupDeselectAll": {
+    "message": "전체 해제"
+  },
+  "popupDownloadSelected": {
+    "message": "선택 다운로드"
+  },
+  "popupDownloadSelectedCount": {
+    "message": "선택 다운로드 ($1)"
+  },
+  "popupDownloadZip": {
+    "message": "ZIP 저장"
+  },
+  "popupGalleryLabel": {
+    "message": "다운로드 가능한 미디어"
+  },
+  "popupGridPreviewHint": {
+    "message": "그리드에서는 미리보기만 저장됩니다. 게시물을 열어 큰 이미지를 받으세요."
+  },
+  "popupInitialStatus": {
+    "message": "캐러셀을 넘기면 계속 수집합니다."
+  },
+  "popupLimit": {
+    "message": "최근 수집된 200개를 표시합니다."
+  },
+  "popupMediaAccessBtn": {
+    "message": "미디어 권한"
+  },
+  "popupNoMediaCopy": {
+    "message": "게시물을 열거나 스크롤한 뒤 다시 스캔하세요."
+  },
+  "popupNoMediaTitle": {
+    "message": "미디어를 찾지 못했습니다"
+  },
+  "popupOpenFolderError": {
+    "message": "다운로드 폴더를 열 수 없습니다."
+  },
+  "popupOpenIgCopy": {
+    "message": "게시물이나 프로필을 열고 PhotoPocket을 클릭하세요."
+  },
+  "popupOpenIgTitle": {
+    "message": "Instagram을 열어 시작"
+  },
+  "popupOpenInstagram": {
+    "message": "Instagram 열기 ↗"
+  },
+  "popupPackingZip": {
+    "message": "$1개 압축 중…"
+  },
+  "popupPreviewAlt": {
+    "message": "미리보기 $1"
+  },
+  "popupProcessedWithFailures": {
+    "message": "$1개 처리, $2개 실패."
+  },
+  "popupProcessingMedia": {
+    "message": "$1개 처리 중…"
+  },
+  "popupRefresh": {
+    "message": "다시 스캔"
+  },
+  "popupReloadTabHint": {
+    "message": "확장 활성화 전 열린 탭은 새로고침이 필요합니다."
+  },
+  "popupSavedCount": {
+    "message": "$1개 저장됨."
+  },
+  "popupScanErrorCopy": {
+    "message": "Instagram이 열려 있다면 새로고침 후 다시 시도하세요."
+  },
+  "popupScanErrorTitle": {
+    "message": "스캔할 수 없음"
+  },
+  "popupScanResults": {
+    "message": "스캔 결과"
+  },
+  "popupScanning": {
+    "message": "스캔 중…"
+  },
+  "popupScanningCopy": {
+    "message": "불러온 사진을 찾고 있습니다."
+  },
+  "popupScanningStatus": {
+    "message": "현재 페이지 스캔 중…"
+  },
+  "popupSelectAll": {
+    "message": "전체 선택"
+  },
+  "popupSelectPhotoIndex": {
+    "message": "사진 $1 선택"
+  },
+  "popupSelectVideoIndex": {
+    "message": "동영상 $1 선택"
+  },
+  "popupSettings": {
+    "message": "설정"
+  },
+  "popupStoryHint": {
+    "message": "스토리를 넘기면 표시된 미디어가 수집됩니다."
+  },
+  "popupStreamVideoHint": {
+    "message": "일부 동영상은 스트리밍 전용이라 직접 저장할 수 없습니다."
+  },
+  "popupSubmitFailed": {
+    "message": "요청되지 않았습니다. 다시 스캔하세요."
+  },
+  "popupSubmittedCount": {
+    "message": "$1개 제출됨. Chrome 다운로드를 확인하세요."
+  },
+  "popupSubtitle": {
+    "message": "Instagram 미디어 다운로더"
+  },
+  "popupThumbnailSuffix": {
+    "message": " (미리보기)"
+  },
+  "popupTitle": {
+    "message": "PhotoPocket"
+  },
+  "profileAutoLoadDownload": {
+    "message": "자동 로드 및 다운로드"
+  },
+  "profileAutoLoadFailed": {
+    "message": "자동 로드 실패."
+  },
+  "profileAutoTitleOther": {
+    "message": "자동 스크롤 후 원래 위치로 돌아옵니다"
+  },
+  "profileAutoTitleProfile": {
+    "message": "프로페셔널 계정은 Meta API 우선, 그 외는 자동 스크롤"
+  },
+  "profileBatchError": {
+    "message": "일괄 작업 오류가 발생했습니다."
+  },
+  "profileBatchOptions": {
+    "message": "일괄 옵션"
+  },
+  "profileCardDownload": {
+    "message": "↓ 게시물 저장"
+  },
+  "profileCardDownloadAria": {
+    "message": "이 게시물 사진 저장"
+  },
+  "profileDownloadAllPhotos": {
+    "message": "↓ 전체 사진 다운로드"
+  },
+  "profileDownloadFailedRetry": {
+    "message": "실패, 재시도"
+  },
+  "profileDownloadLoadedPhotos": {
+    "message": "↓ 로드된 사진 다운로드"
+  },
+  "profileDownloadLoadedReels": {
+    "message": "↓ 로드된 릴스 다운로드"
+  },
+  "profileDownloadSaved": {
+    "message": "↓ 저장됨 컬렉션 다운로드"
+  },
+  "profileDownloadSelectedPosts": {
+    "message": "선택 게시물 다운로드"
+  },
+  "profileFoundPostsCount": {
+    "message": "$1개 게시물 발견"
+  },
+  "profileItemIndex": {
+    "message": "$1번째"
+  },
+  "profileLeftProfile": {
+    "message": "프로필을 벗어났습니다."
+  },
+  "profileLimitReachedNote": {
+    "message": "최대 $1개 한도에 도달했습니다."
+  },
+  "profileLoadStopped": {
+    "message": "중지됨. 다운로드 미시작."
+  },
+  "profileLoadStoppedCount": {
+    "message": "중지됨 · $1개 발견. 다운로드 미시작."
+  },
+  "profileLoadingAriaLabel": {
+    "message": "프로필 게시물 불러오는 중"
+  },
+  "profileLoadingMeta": {
+    "message": "Meta API로 불러오는 중"
+  },
+  "profileLoadingScroll": {
+    "message": "자동 스크롤 중"
+  },
+  "profileMediaAccessHint": {
+    "message": "설정에서 허용하세요."
+  },
+  "profileMediaCounters": {
+    "message": "저장 $1 · 진행 $2 · 실패 $3 · 건너뜀 $4"
+  },
+  "profileMediaProgressAriaLabel": {
+    "message": "발견된 미디어 진행률"
+  },
+  "profileMetaNoData": {
+    "message": "Meta 데이터 없음. 웹페이지로 불러옵니다."
+  },
+  "profileMetaNotConnected": {
+    "message": "Meta 미연결. 웹페이지로 불러옵니다."
+  },
+  "profileMetaSourceNote": {
+    "message": "Meta API 목록을 불러왔습니다."
+  },
+  "profileMetaUnconfigured": {
+    "message": "설정에서 Meta를 다시 연결하세요."
+  },
+  "profileMetaUnsupported": {
+    "message": "Meta가 이 프로필을 읽을 수 없습니다. 일시정지되었습니다."
+  },
+  "profileNoGridError": {
+    "message": "불러올 게시물 그리드가 없습니다."
+  },
+  "profileNoPhotosInPost": {
+    "message": "저장 가능한 사진이 없습니다."
+  },
+  "profileNoPhotosShort": {
+    "message": "사진 없음"
+  },
+  "profileNoPostsInDateRange": {
+    "message": "선택한 기간에 게시물이 없습니다."
+  },
+  "profileNoPostsYet": {
+    "message": "이 프로필에 처리할 게시물이 없습니다."
+  },
+  "profileOpeningMediaSettings": {
+    "message": "미디어 권한 설정 여는 중"
+  },
+  "profileOptFiles": {
+    "message": "개별 파일 저장"
+  },
+  "profileOptFormat": {
+    "message": "형식"
+  },
+  "profileOptFromDate": {
+    "message": "시작일"
+  },
+  "profileOptFromIndex": {
+    "message": "시작 번호"
+  },
+  "profileOptLoadMode": {
+    "message": "불러오기"
+  },
+  "profileOptManual": {
+    "message": "로드 후 직접 선택"
+  },
+  "profileOptMedia": {
+    "message": "미디어"
+  },
+  "profileOptModeAuto": {
+    "message": "자동 (Meta API 우선)"
+  },
+  "profileOptModeLoaded": {
+    "message": "로드된 게시물만"
+  },
+  "profileOptModeScroll": {
+    "message": "현재 페이지 자동 스크롤"
+  },
+  "profileOptPhotosOnly": {
+    "message": "사진만"
+  },
+  "profileOptStart": {
+    "message": "시작"
+  },
+  "profileOptToDate": {
+    "message": "종료일"
+  },
+  "profileOptToIndex": {
+    "message": "끝 번호"
+  },
+  "profileOptVideosOnly": {
+    "message": "동영상만"
+  },
+  "profileOptZip": {
+    "message": "배치 ZIP 압축"
+  },
+  "profileOptionsTitle": {
+    "message": "일괄 옵션"
+  },
+  "profileOwnerHeading": {
+    "message": "PhotoPocket · @$1"
+  },
+  "profilePanelAriaLabel": {
+    "message": "PhotoPocket 일괄 다운로드"
+  },
+  "profilePartialLabel": {
+    "message": "$1 · 일부"
+  },
+  "profilePartialSavedTag": {
+    "message": "읽은 사진만 저장"
+  },
+  "profilePartialTitle": {
+    "message": "$1 읽지 못한 사진이 있을 수 있습니다."
+  },
+  "profilePostsNeedRetry": {
+    "message": "$1개 재시도 필요"
+  },
+  "profilePostsProgressSentence": {
+    "message": "$1 $2 / $3 게시물."
+  },
+  "profilePreviewHint": {
+    "message": "미리보기만 읽었습니다. 다른 사진은 게시물을 여세요."
+  },
+  "profilePreviewSaved": {
+    "message": "미리보기 저장됨"
+  },
+  "profilePreviewSubmitted": {
+    "message": "미리보기 요청됨"
+  },
+  "profilePreviewTag": {
+    "message": "미리보기"
+  },
+  "profileProgressAriaLabel": {
+    "message": "처리된 게시물"
+  },
+  "profileReading": {
+    "message": "읽는 중…"
+  },
+  "profileReadingPostTitle": {
+    "message": "이 게시물 사진 읽는 중"
+  },
+  "profileRefreshPage": {
+    "message": "새로고침"
+  },
+  "profileRetryAfterGrant": {
+    "message": "허용 후 재시도"
+  },
+  "profileRetryFailed": {
+    "message": "실패 재시도"
+  },
+  "profileSavedHeading": {
+    "message": "PhotoPocket · 저장됨"
+  },
+  "profileScrollStalledNote": {
+    "message": "추가 게시물 대기 시간 초과. 찾은 게시물만 처리합니다."
+  },
+  "profileSelectAtLeastOne": {
+    "message": "하나 이상 선택하세요."
+  },
+  "profileSelectTitle": {
+    "message": "저장할 게시물 선택"
+  },
+  "profileStatusComplete": {
+    "message": "처리됨"
+  },
+  "profileStopLoading": {
+    "message": "로드 중지"
+  },
+  "profileStoppingLoad": {
+    "message": "중지 중…"
+  },
+  "profileSubmitPostError": {
+    "message": "이 게시물 사진을 요청하지 못했습니다."
+  },
+  "progressActiveCount": {
+    "message": "$1 다운로드 중"
+  },
+  "progressAriaLabel": {
+    "message": "PhotoPocket 진행률"
+  },
+  "progressLastSaved": {
+    "message": "마지막 저장: $1"
+  },
+  "progressReadInterrupted": {
+    "message": "진행률 확인 중단. Chrome 기록을 확인하세요."
+  },
+  "progressSavedSummary": {
+    "message": "$1/$2 저장됨"
+  },
+  "progressSubmittedViewHistory": {
+    "message": "전송됨. Chrome 다운로드 기록을 확인하세요."
+  },
+  "rangeOrderError": {
+    "message": "범위 끝 값은 시작 값 이상이어야 합니다."
+  },
+  "reloadPageRetry": {
+    "message": "새로고침 후 재시도"
+  },
+  "revealDirGeneric": {
+    "message": "허용된 로컬 폴더에 저장되었습니다. Finder 또는 파일 탐색기에서 직접 열어주세요."
+  },
+  "revealDirLastPath": {
+    "message": "마지막 저장: $1 (사용자 지정 폴더는 브라우저에서 직접 열 수 없습니다)"
+  },
+  "revealDirNamed": {
+    "message": "사용자 지정 폴더 \"$1\"에 저장되었습니다. Finder 또는 파일 탐색기에서 직접 열어주세요."
+  },
+  "revealFailed": {
+    "message": "다운로드 폴더를 열 수 없습니다. Chrome 다운로드 기록을 확인하세요."
+  },
+  "revealOpenedDefault": {
+    "message": "Chrome 기본 다운로드 폴더를 열었습니다."
+  },
+  "revealOpenedFolder": {
+    "message": "폴더 열림: $1"
+  },
+  "revealRequestedOpen": {
+    "message": "시스템에 다운로드 폴더 열기를 요청했습니다."
+  },
+  "sentenceEnd": {
+    "message": "."
+  },
+  "statusFailedCount": {
+    "message": "$1개 실패"
+  },
+  "statusLoadingCarousel": {
+    "message": "백그라운드에서 전체 캐러셀 불러오는 중…"
+  },
+  "statusOpening": {
+    "message": "여는 중…"
+  },
+  "statusQueuedCount": {
+    "message": "$1개 대기 중"
+  },
+  "statusReadingPostPhotos": {
+    "message": "게시물 사진 읽는 중…"
+  },
+  "statusSavedCount": {
+    "message": "$1개 저장됨"
+  },
+  "statusSubmitting": {
+    "message": "요청 중…"
+  },
+  "storyControlsAriaLabel": {
+    "message": "PhotoPocket 스토리 다운로드"
+  },
+  "storyDownloadCurrent": {
+    "message": "↓ 현재 스토리 저장"
+  },
+  "storyDownloadCurrentHighlight": {
+    "message": "↓ 현재 하이라이트 저장"
+  },
+  "storyDownloadGroup": {
+    "message": "↓ 본 스토리 저장 ($1)"
+  },
+  "storyDownloadGroupHighlight": {
+    "message": "↓ 본 하이라이트 저장 ($1)"
+  },
+  "storyPreparing": {
+    "message": "스토리 다운로드 준비 중…"
+  },
+  "storySubmitFailed": {
+    "message": "요청되지 않았습니다. 재시도하세요."
+  },
+  "transferPanelAriaLabel": {
+    "message": "PhotoPocket 다운로드"
+  },
+  "videoNoDirectUrl": {
+    "message": "직접 다운로드 가능한 동영상 URL이 없습니다"
+  },
+  "zipBusyError": {
+    "message": "다른 ZIP이 생성 또는 다운로드 중입니다."
+  },
+  "zipInvalidListError": {
+    "message": "ZIP 파일 목록이 유효하지 않습니다."
+  },
+  "zipInvalidPathError": {
+    "message": "ZIP에 유효하지 않거나 중복된 파일 경로가 있습니다."
+  },
+  "zipMaxBytesError": {
+    "message": "ZIP 파일 하나당 최대 128 MiB까지 지원합니다. 나누어 저장하세요."
+  },
+  "zipMaxEntriesError": {
+    "message": "ZIP 파일 하나당 최대 200개 파일까지 지원합니다."
+  },
+  "zipReadTimeoutError": {
+    "message": "미디어 읽기 시간이 초과되었습니다."
+  },
+  "zipSaveFailedError": {
+    "message": "ZIP 저장에 실패했습니다. 설정을 확인하세요."
+  },
+  "zipTimeoutError": {
+    "message": "압축 시간이 초과되었습니다. 파일 수를 줄여주세요."
+  }
+}

@@ -1,4 +1,5 @@
 globalThis.PhotoPocketMetaProfile = (() => {
+  const t = (key, fallback, subs) => globalThis.PhotoPocketI18n ? PhotoPocketI18n.t(key, fallback, subs) : (subs === undefined ? fallback : String(fallback).replace(/\$(\d+)/g, (_, i) => (Array.isArray(subs) ? subs : [subs])[Number(i) - 1] ?? ""));
   const { mediaUrl, postReference } = PhotoPocketMedia;
   const origin = "https://graph.facebook.com";
   const permission = origin + "/*";
@@ -6,7 +7,7 @@ globalThis.PhotoPocketMetaProfile = (() => {
   const accountId = /^\d{5,30}$/;
   const cursorPattern = /^[A-Za-z0-9_+=/-]{1,1024}$/;
   const fields = "id,permalink,media_type,media_url,timestamp,children.limit(50){id,media_type,media_url}";
-  const incomplete = "Meta 未返回完整的帖子列表，本次处理已找到的帖子。";
+  const incomplete = t("metaIncompleteList", "Meta 未返回完整的帖子列表，本次处理已找到的帖子。");
 
   function validSettings(settings) {
     return typeof settings?.id === "string" && accountId.test(settings.id) && typeof settings.token === "string"
@@ -16,7 +17,7 @@ globalThis.PhotoPocketMetaProfile = (() => {
   function requestUrl(id, username, cursor = "") {
     if (!accountId.test(id) || !/^[a-z0-9_.]{1,30}$/i.test(username)
         || typeof cursor !== "string" || (cursor && !cursorPattern.test(cursor))) {
-      throw new Error("Meta 请求参数无效。");
+      throw new Error(t("metaInvalidParams", "Meta 请求参数无效。"));
     }
     const edge = cursor ? `media.limit(50).after(${cursor})` : "media.limit(50)";
     const url = new URL(`/v27.0/${id}`, origin);
@@ -53,18 +54,18 @@ globalThis.PhotoPocketMetaProfile = (() => {
           && /^(?:\(#100\)\s*)?(?:Cannot find User|.*not (?:an?|a valid) (?:Instagram )?(?:Business|Creator)(?: or Creator)? account)\.?$/i.test(error.message || "")) {
         return { status: "unsupported" };
       }
-      if ([102, 190].includes(error?.code)) return { status: "error", error: "Meta 访问令牌已过期或无效，请在拾图下载设置中更新后重试。" };
-      if ([10, 200].includes(error?.code)) return { status: "error", error: "Meta 授权不足，请检查应用和访问令牌的权限，或在批量选项中选择自动下滑。" };
+      if ([102, 190].includes(error?.code)) return { status: "error", error: t("metaTokenExpired", "Meta 访问令牌已过期或无效，请在拾图下载设置中更新后重试。") };
+      if ([10, 200].includes(error?.code)) return { status: "error", error: t("metaPermissionDenied", "Meta 授权不足，请检查应用和访问令牌的权限，或在批量选项中选择自动下滑。") };
       if (status === 429 || [4, 17, 32, 613, 80002].includes(error?.code)) {
-        return { status: "error", error: "Meta 请求已受限，请稍后重试。" };
+        return { status: "error", error: t("metaRateLimited", "Meta 请求已受限，请稍后重试。") };
       }
-      return { status: "error", error: "Meta 查询未成功，请稍后重试或在批量选项中选择自动下滑。" };
+      return { status: "error", error: t("metaQueryFailed", "Meta 查询未成功，请稍后重试或在批量选项中选择自动下滑。") };
     }
     if (!cursor && payload?.business_discovery === null) return { status: "unsupported" };
     const profile = payload?.business_discovery;
     const total = Number.isSafeInteger(profile?.media_count) && profile.media_count >= 0 ? profile.media_count : null;
     const rows = profile?.media?.data ?? (total === 0 ? [] : null);
-    if (!Array.isArray(rows)) return { status: "error", error: "Meta 未返回可读取的帖子列表，请重试。" };
+    if (!Array.isArray(rows)) return { status: "error", error: t("metaUnreadableList", "Meta 未返回可读取的帖子列表，请重试。") };
     const after = profile.media?.paging?.cursors?.after || "";
     const posts = rows.map((row) => postFrom(row, author)).filter(Boolean);
     return { status: "ok", total, posts, cursor: cursorPattern.test(after) ? after : "",
@@ -95,7 +96,7 @@ globalThis.PhotoPocketMetaProfile = (() => {
       if (!running()) break;
       if (page?.status !== "ok") {
         if (!cursor && ["unconfigured", "unsupported"].includes(page?.status)) return { reason: page.status, posts };
-        throw new Error(page?.error || "无法继续读取 Meta 帖子列表，请重试。");
+        throw new Error(page?.error || t("metaContinueError", "无法继续读取 Meta 帖子列表，请重试。"));
       }
       partial ||= page.incomplete === true;
       for (const post of page.posts) {

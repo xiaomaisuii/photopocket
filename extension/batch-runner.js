@@ -1,4 +1,5 @@
 globalThis.PhotoPocketBatch = (() => {
+  const t = (key, fallback, subs) => globalThis.PhotoPocketI18n ? PhotoPocketI18n.t(key, fallback, subs) : (subs === undefined ? fallback : String(fallback).replace(/\$(\d+)/g, (_, i) => (Array.isArray(subs) ? subs : [subs])[Number(i) - 1] ?? ""));
   const send = (type, payload = {}) => chrome.runtime.sendMessage({ type: `photo-pocket:${type}`, ...payload });
   function wait(ms, signal) {
     return new Promise((resolve) => {
@@ -39,7 +40,7 @@ globalThis.PhotoPocketBatch = (() => {
 
     async function command(action, args = {}) {
       const result = await send("batch", { key, nonce, pageUrl, action, ...args });
-      if (!result?.view) throw new Error(result?.error || "无法读取批量任务，请刷新页面后重试。");
+      if (!result?.view) throw new Error(result?.error || t("batchReadError", "无法读取批量任务，请刷新页面后重试。"));
       publish(result.view);
       return result;
     }

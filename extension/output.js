@@ -1,4 +1,5 @@
 globalThis.PhotoPocketOutput = (() => {
+  const t = (key, fallback, subs) => globalThis.PhotoPocketI18n ? PhotoPocketI18n.t(key, fallback, subs) : (subs === undefined ? fallback : String(fallback).replace(/\$(\d+)/g, (_, i) => (Array.isArray(subs) ? subs : [subs])[Number(i) - 1] ?? ""));
   const { MAX_ITEMS, downloadFile, downloadSettings, mediaUrl } = PhotoPocketMedia;
   const GROUPS = ["author", "date", "type", "post"];
   const TOKENS = ["author", "date", "time", "downloadTime", "type", "mediaId", "code", "index", "name"];
@@ -6,8 +7,8 @@ globalThis.PhotoPocketOutput = (() => {
   const PENDING_KEY = "photoPocketPendingOrigins";
   const LAST_LOCAL_KEY = "photoPocketLastLocalPath";
   const MEDIA_CDN = "https://*.cdninstagram.com/*";
-  const MEDIA_ACCESS_ERROR = "请在拾图下载设置中授权本次所需的媒体站点，然后重试。";
-  const DIRECTORY_ACCESS_ERROR = "自选文件夹需要重新授权。请在拾图下载设置中授权文件夹，然后重试。";
+  const MEDIA_ACCESS_ERROR = t("outputMediaAccessError", "请在拾图下载设置中授权本次所需的媒体站点，然后重试。");
+  const DIRECTORY_ACCESS_ERROR = t("outputDirAccessError", "自选文件夹需要重新授权。请在拾图下载设置中授权文件夹，然后重试。");
   const DB_NAME = "photo-pocket-output";
   const STORE = "preferences";
   const RESERVED_NAME = /^(?:con|prn|aux|nul|com[1-9¹²³]|lpt[1-9¹²³]|conin\$|conout\$)(?:\.|$)/i;
@@ -172,11 +173,11 @@ globalThis.PhotoPocketOutput = (() => {
         if ((await file.getFile()).size === 0) return { handle: file, name };
       }
     }
-    throw new Error("同名文件过多，请调整文件命名后重试。");
+    throw new Error(t("outputTooManyDuplicates", "同名文件过多，请调整文件命名后重试。"));
   }
 
   async function writeFile(root, path, stream) {
-    if (!PhotoPocketArchive.safePath(path)) throw new Error("文件路径无效。");
+    if (!PhotoPocketArchive.safePath(path)) throw new Error(t("outputInvalidFilePath", "文件路径无效。"));
     return navigator.locks.request("photo-pocket:directory-write", async () => {
       const parts = path.split("/");
       const filename = parts.pop();
@@ -191,19 +192,19 @@ globalThis.PhotoPocketOutput = (() => {
 
   async function fetchMedia(value, signal) {
     const asset = mediaUrl(value);
-    if (!asset) throw new Error("媒体链接无效。请返回 Instagram 刷新后重试。");
+    if (!asset) throw new Error(t("outputInvalidMediaLink", "媒体链接无效。请返回 Instagram 刷新后重试。"));
     const options = { credentials: "omit", redirect: "error", referrerPolicy: "no-referrer", signal };
     let response;
     try {
       response = await fetch(asset.href, options);
     } catch {
-      throw new Error("读取媒体失败。请检查网络和站点权限，刷新 Instagram 后重试。");
+      throw new Error(t("outputFetchMediaFailed", "读取媒体失败。请检查网络和站点权限，刷新 Instagram 后重试。"));
     }
     const type = response.headers.get("content-type")?.split(";")[0].trim().toLowerCase();
     const matchingType = !type || type === "application/octet-stream" || type.startsWith(asset.kind === "video" ? "video/" : "image/");
     if (!response.ok || !response.body || !matchingType) {
       await response.body?.cancel().catch(() => {});
-      throw new Error("Instagram 媒体链接不可用。请刷新帖子后重试。");
+      throw new Error(t("outputMediaLinkUnavailable", "Instagram 媒体链接不可用。请刷新帖子后重试。"));
     }
     return response;
   }
@@ -263,7 +264,7 @@ globalThis.PhotoPocketOutput = (() => {
   }
 
   async function queueArchive(entries, config, profile, archiveName, result) {
-    if (entries.length !== result.queued.length) throw new Error("有媒体链接已失效。请刷新 Instagram 后重新选择并打包。");
+    if (entries.length !== result.queued.length) throw new Error(t("outputExpiredMediaLink", "有媒体链接已失效。请刷新 Instagram 后重新选择并打包。"));
     const local = config.destination === "directory";
     const name = segment(username(profile) ? `@${username(profile)}` : entries[0].code);
     const folderPath = config.folder ? `${config.folder.split("/").map((part) => segment(part)).join("/")}/` : "";
@@ -275,14 +276,14 @@ globalThis.PhotoPocketOutput = (() => {
     const answer = await archiveMessage("build", { token, local, path, entries: entries.map((entry) => ({
       href: entry.asset.href, path: entry.path.slice(folderPath.length), date: entry.date
     })) });
-    if (!answer || answer.error) throw new Error(answer?.error || "ZIP 打包中断，请重试。");
+    if (!answer || answer.error) throw new Error(answer?.error || t("outputZipInterrupted", "ZIP 打包中断，请重试。"));
     if (local && answer.saved === true) {
       result.saved.fill(true);
       result.lastPath = joinLocalPath(config.localPath, answer.folder, answer.path || path);
       return;
     }
     if (local || !answer.url?.startsWith(`blob:${chrome.runtime.getURL("")}`)) {
-      throw new Error("ZIP 文件创建失败，请重试。");
+      throw new Error(t("outputZipCreateFailed", "ZIP 文件创建失败，请重试。"));
     }
     let id;
     let tracked = false;
@@ -323,13 +324,13 @@ globalThis.PhotoPocketOutput = (() => {
       const path = pathFor(item, asset, config, profile, index, downloadedAt);
       if (path) entries.push({ position, path, asset, code: item.code, date: isoDate(item.date) });
     }
-    if (!entries.length) return { ...result, error: "没有可保存的 Instagram 媒体。" };
-    if (entries.length !== items.length) result.error = "部分媒体链接无效，请刷新 Instagram 后重试。";
+    if (!entries.length) return { ...result, error: t("outputNoSavableMedia", "没有可保存的 Instagram 媒体。") };
+    if (entries.length !== items.length) result.error = t("outputPartialInvalidLinks", "部分媒体链接无效，请刷新 Instagram 后重试。");
     const local = config.destination === "directory";
     const zip = format === "zip";
     const keepAlive = local || zip ? setInterval(() => void chrome.runtime.getPlatformInfo().catch(() => {}), 25000) : null;
     try {
-      if (zip && entries.length > PhotoPocketArchive.MAX_ENTRIES) throw new Error("单个 ZIP 最多支持 200 个文件，请分批打包。");
+      if (zip && entries.length > PhotoPocketArchive.MAX_ENTRIES) throw new Error(t("outputZipLimitError", "单个 ZIP 最多支持 200 个文件，请分批打包。"));
       if (local || zip) await demandMediaAccess(entries);
       if (zip) {
         await queueArchive(entries, config, profile, archiveName, result);
@@ -352,8 +353,8 @@ globalThis.PhotoPocketOutput = (() => {
             }
           } catch (error) {
             result.error ??= local && error.name === "Error" ? error.message
-              : local ? "保存到文件夹失败。请检查写入权限、可用空间和文件大小，再重试。"
-                : "部分文件未能加入 Chrome 下载，请重试。";
+              : local ? t("outputLocalWriteFailed", "保存到文件夹失败。请检查写入权限、可用空间和文件大小，再重试。")
+                : t("outputChromeQueueFailed", "部分文件未能加入 Chrome 下载，请重试。");
           }
         }
         if (lastPath) result.lastPath = lastPath;
@@ -362,7 +363,7 @@ globalThis.PhotoPocketOutput = (() => {
         void chrome.storage?.session?.set?.({ [LAST_LOCAL_KEY]: result.lastPath })?.catch?.(() => {});
       }
     } catch (error) {
-      result.error = error.name === "Error" ? error.message : "保存失败，请检查设置后重试。";
+      result.error = error.name === "Error" ? error.message : t("outputSaveFailed", "保存失败，请检查设置后重试。");
       if (error.action === "authorize-media") result.action = error.action;
     } finally {
       if (keepAlive !== null) clearInterval(keepAlive);

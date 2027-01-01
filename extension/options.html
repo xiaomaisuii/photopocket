@@ -3,9 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>下载设置 · 拾图</title>
+  <title data-i18n="optionsPageTitle">下载设置 · 拾图</title>
   <link rel="stylesheet" href="popup.css">
   <link rel="stylesheet" href="options.css">
+  <script src="i18n.js" defer></script>
   <script src="media.js" defer></script>
   <script src="meta-profile.js" defer></script>
   <script src="archive.js" defer></script>
@@ -16,30 +17,30 @@
   <main class="options">
     <header class="options-header">
       <img src="icons/48.png" width="42" height="42" alt="">
-      <h1>拾图下载设置</h1>
+      <h1 data-i18n="optionsHeading">拾图下载设置</h1>
     </header>
     <section class="media-access" aria-labelledby="media-access-title">
-      <h2 id="media-access-title">授权媒体站点</h2>
-      <p>打包 ZIP 或写入自选文件夹时，需要读取媒体文件。已授权的站点可重复使用。若照片来自其他域名，请授权本次所需的站点。</p>
-      <button class="select-all" id="grant-cdn" type="button" hidden>授权 cdninstagram.com 媒体站点</button>
+      <h2 id="media-access-title" data-i18n="optionsMediaAccessTitle">授权媒体站点</h2>
+      <p data-i18n="optionsMediaAccessDesc">打包 ZIP 或写入自选文件夹时，需要读取媒体文件。已授权的站点可重复使用。若照片来自其他域名，请授权本次所需的站点。</p>
+      <button class="select-all" id="grant-cdn" type="button" hidden data-i18n="optionsGrantCdn">授权 cdninstagram.com 媒体站点</button>
       <div class="field" id="media-pending" hidden>
         <p class="media-hosts" id="media-hosts"></p>
-        <button class="select-all" id="grant-media" type="button">授权本次所需的站点</button>
+        <button class="select-all" id="grant-media" type="button" data-i18n="optionsGrantMedia">授权本次所需的站点</button>
       </div>
       <p id="media-check" class="status" role="status"></p>
       <p id="media-feedback" class="status" role="status"></p>
     </section>
     <section class="media-access" aria-labelledby="meta-discovery-title">
-      <h2 id="meta-discovery-title">Meta 专业账号接口</h2>
-      <p>连接后，批量下载会优先通过 Meta Business Discovery 读取商业或创作者主页。凭据仅保存在这次 Chrome 会话中。<a href="https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-user/business_discovery" target="_blank" rel="noopener noreferrer">Meta 接口和授权说明 ↗</a></p>
+      <h2 id="meta-discovery-title" data-i18n="optionsMetaTitle">Meta 专业账号接口</h2>
+      <p><span data-i18n="optionsMetaDesc">连接后，批量下载会优先通过 Meta Business Discovery 读取商业或创作者主页。凭据仅保存在这次 Chrome 会话中。</span><a href="https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-user/business_discovery" target="_blank" rel="noopener noreferrer" data-i18n="optionsMetaDocLink">Meta 接口和授权说明 ↗</a></p>
       <form id="meta-discovery" class="field" autocomplete="off">
-        <label for="meta-account">发起查询的专业账号 ID</label>
+        <label for="meta-account" data-i18n="optionsMetaAccountLabel">发起查询的专业账号 ID</label>
         <input id="meta-account" type="text" inputmode="numeric" pattern="[0-9]{5,30}" required>
-        <label for="meta-token">Facebook 用户访问令牌</label>
+        <label for="meta-token" data-i18n="optionsMetaTokenLabel">Facebook 用户访问令牌</label>
         <input id="meta-token" type="password" spellcheck="false" maxlength="4096" required>
         <div class="inline-actions">
-          <button class="select-all" id="connect-meta" type="submit">授权并保存</button>
-          <button class="select-all" id="clear-meta" type="button" hidden>清除凭据</button>
+          <button class="select-all" id="connect-meta" type="submit" data-i18n="optionsMetaConnect">授权并保存</button>
+          <button class="select-all" id="clear-meta" type="button" hidden data-i18n="optionsMetaClear">清除凭据</button>
         </div>
       </form>
       <p id="meta-feedback" class="status" role="status"></p>
@@ -47,69 +48,69 @@
     <form id="preferences">
       <fieldset id="fields" disabled>
         <div class="field" id="save-location">
-          <label for="destination">保存位置</label>
+          <label for="destination" data-i18n="optionsDestinationLabel">保存位置</label>
           <select id="destination">
-            <option value="downloads">Chrome 下载位置</option>
-            <option value="directory">自选文件夹</option>
+            <option value="downloads" data-i18n="optionsDestDownloads">Chrome 下载位置</option>
+            <option value="directory" data-i18n="optionsDestDirectory">自选文件夹</option>
           </select>
           <div id="local-controls" class="field" hidden>
-            <p id="local-status" role="status">尚未选择文件夹。</p>
+            <p id="local-status" role="status" data-i18n="optionsLocalNone">尚未选择文件夹。</p>
             <div class="inline-actions">
-              <button class="select-all" id="choose-directory" type="button">选择文件夹…</button>
-              <button class="select-all" id="browse-directory" type="button" hidden>浏览自选文件夹…</button>
-              <button class="select-all" id="grant-directory" type="button" hidden>重新授权文件夹</button>
+              <button class="select-all" id="choose-directory" type="button" data-i18n="optionsChooseDir">选择文件夹…</button>
+              <button class="select-all" id="browse-directory" type="button" hidden data-i18n="optionsBrowseDir">浏览自选文件夹…</button>
+              <button class="select-all" id="grant-directory" type="button" hidden data-i18n="optionsRegrantDir">重新授权文件夹</button>
             </div>
-            <label for="local-path">文件夹本地绝对路径（可选）</label>
-            <input id="local-path" type="text" maxlength="500" spellcheck="false" placeholder="/Users/用户名/Pictures/审美照片" aria-describedby="local-path-help">
-            <p id="local-path-help">浏览器无法自动读取自选文件夹的磁盘绝对路径。填写一次后，下载完成卡片会直接显示最后一条文件的绝对地址并可一键复制。</p>
+            <label for="local-path" data-i18n="optionsLocalPathLabel">文件夹本地绝对路径（可选）</label>
+            <input id="local-path" type="text" maxlength="500" spellcheck="false" placeholder="/Users/name/Pictures/Photos" data-i18n-placeholder="optionsLocalPathPlaceholder" aria-describedby="local-path-help">
+            <p id="local-path-help" data-i18n="optionsLocalPathHelp">浏览器无法自动读取自选文件夹的磁盘绝对路径。填写一次后，下载完成卡片会直接显示最后一条文件的绝对地址并可一键复制。</p>
           </div>
-          <button class="select-all" id="chrome-downloads" type="button">打开 Chrome 下载位置设置 ↗</button>
+          <button class="select-all" id="chrome-downloads" type="button" data-i18n="optionsOpenChromeDownloads">打开 Chrome 下载位置设置 ↗</button>
         </div>
         <div class="field">
-          <label for="folder">下载子目录</label>
+          <label for="folder" data-i18n="optionsSubfolderLabel">下载子目录</label>
           <input id="folder" type="text" maxlength="100" spellcheck="false" aria-describedby="folder-help">
-          <p id="folder-help">可用 / 建立多层目录。留空时直接保存到所选位置。</p>
+          <p id="folder-help" data-i18n="optionsSubfolderHelp">可用 / 建立多层目录。留空时直接保存到所选位置。</p>
         </div>
         <div class="field">
-          <label for="layout">文件夹整理方式</label>
+          <label for="layout" data-i18n="optionsLayoutLabel">文件夹整理方式</label>
           <select id="layout">
-            <option value="profile">博主主页按账号和帖子分组</option>
-            <option value="post">只按帖子分组</option>
-            <option value="flat">所有媒体放在同一目录</option>
-            <option value="custom">自定义分组</option>
+            <option value="profile" data-i18n="optionsLayoutProfile">博主主页按账号和帖子分组</option>
+            <option value="post" data-i18n="optionsLayoutPost">只按帖子分组</option>
+            <option value="flat" data-i18n="optionsLayoutFlat">所有媒体放在同一目录</option>
+            <option value="custom" data-i18n="optionsLayoutCustom">自定义分组</option>
           </select>
           <div id="group-controls" class="field" hidden>
             <div class="group-controls" id="groups"></div>
-            <p>按所选顺序建立最多三层文件夹。缺少作者或日期时使用对应的 unknown 文件夹。</p>
+            <p data-i18n="optionsGroupHelp">按所选顺序建立最多三层文件夹。缺少作者或日期时使用对应的 unknown 文件夹。</p>
           </div>
         </div>
         <div class="field">
-          <label for="naming">文件命名方式</label>
+          <label for="naming" data-i18n="optionsNamingLabel">文件命名方式</label>
           <select id="naming">
-            <option value="original">保留原文件名</option>
-            <option value="sequence">帖子编号 + 三位序号</option>
-            <option value="prefixed">帖子编号 + 原文件名</option>
-            <option value="template">自定义命名模板</option>
+            <option value="original" data-i18n="optionsNamingOriginal">保留原文件名</option>
+            <option value="sequence" data-i18n="optionsNamingSequence">帖子编号 + 三位序号</option>
+            <option value="prefixed" data-i18n="optionsNamingPrefixed">帖子编号 + 原文件名</option>
+            <option value="template" data-i18n="optionsNamingTemplate">自定义命名模板</option>
           </select>
           <div id="template-controls" class="field" hidden>
-            <label for="template">命名模板</label>
+            <label for="template" data-i18n="optionsTemplateLabel">命名模板</label>
             <input id="template" type="text" maxlength="100" spellcheck="false" aria-describedby="template-help">
-            <p id="template-help"><code>{author}</code> 作者、<code>{date}</code> 发布日期、<code>{time}</code> 发布时间、<code>{downloadTime}</code> 下载时间（UTC）、<code>{type}</code> 媒体类型、<code>{mediaId}</code> 媒体 ID、<code>{code}</code> 帖子编号、<code>{index}</code> 序号、<code>{name}</code> 原文件名。扩展名会自动添加。缺少媒体 ID 时使用帖子编号。</p>
+            <p id="template-help" data-i18n="optionsTemplateHelp">{author} 作者、{date} 发布日期、{time} 发布时间、{downloadTime} 下载时间（UTC）、{type} 媒体类型、{mediaId} 媒体 ID、{code} 帖子编号、{index} 序号、{name} 原文件名。扩展名会自动添加。缺少媒体 ID 时使用帖子编号。</p>
           </div>
         </div>
         <div class="field">
           <label class="checkbox-label" for="show-saved-path">
             <input id="show-saved-path" type="checkbox" checked>
-            <span>下载完成卡片显示保存地址</span>
+            <span data-i18n="optionsShowSavedPathLabel">下载完成卡片显示保存地址</span>
           </label>
-          <p>开启后，下载完成的提示卡片会显示最后一条文件的保存路径并提供复制按钮；关闭后隐藏路径显示。</p>
+          <p data-i18n="optionsShowSavedPathHelp">开启后，下载完成的提示卡片会显示最后一条文件的保存路径并提供复制按钮；关闭后隐藏路径显示。</p>
         </div>
         <div class="sample">
-          <label for="example">主页批量下载示例</label>
+          <label for="example" data-i18n="optionsPreviewLabel">主页批量下载示例</label>
           <output id="example"></output>
         </div>
         <div class="form-actions">
-          <button class="download" type="submit">保存设置</button>
+          <button class="download" type="submit" data-i18n="optionsSaveBtn">保存设置</button>
           <p id="feedback" class="status" role="status"></p>
         </div>
       </fieldset>

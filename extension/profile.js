@@ -1,4 +1,5 @@
 (() => {
+  const t = (key, fallback, subs) => globalThis.PhotoPocketI18n ? PhotoPocketI18n.t(key, fallback, subs) : (subs === undefined ? fallback : String(fallback).replace(/\$(\d+)/g, (_, i) => (Array.isArray(subs) ? subs : [subs])[Number(i) - 1] ?? ""));
   const { listPosts, discoverPosts, postReport } = PhotoPocketProfileJob;
   const { batchSource, normalizeOptions, entriesFrom, dateMatch, publicationDate } = PhotoPocketJob;
   const maxPosts = 20000;
@@ -30,7 +31,7 @@
     if (context !== task) return;
     render(task, task.view);
     task.panel.hidden = false;
-    task.status.textContent = message || "批量任务遇到错误。";
+    task.status.textContent = message || t("profileBatchError", "批量任务遇到错误。");
   }
 
   function createUI(source) {
@@ -38,52 +39,54 @@
       source, seen: new Map(), cards: new Map(), cardHosts: new Set(), cardStates: new Map()
     };
     task.toolbar = make("div", "", "photopocket-profile-toolbar");
-    const label = source.kind === "saved" ? "↓ 下载收藏夹" : source.kind === "reels" ? "↓ 下载已加载 Reels" : "↓ 下载已加载照片";
+    const label = source.kind === "saved" ? t("profileDownloadSaved", "↓ 下载收藏夹")
+      : source.kind === "reels" ? t("profileDownloadLoadedReels", "↓ 下载已加载 Reels")
+        : t("profileDownloadLoadedPhotos", "↓ 下载已加载照片");
     task.primary = button(label, "photopocket-profile-action", () => {
       if (task.view?.status === "paused") runAction(task, () => task.controller.resume());
       else startScan(task, defaults(task), false);
     });
-    task.auto = button(source.kind === "profile" ? "↓ 下载全部照片" : "自动加载后下载",
+    task.auto = button(source.kind === "profile" ? t("profileDownloadAllPhotos", "↓ 下载全部照片") : t("profileAutoLoadDownload", "自动加载后下载"),
       "photopocket-profile-action photopocket-load-action",
       () => startScan(task, defaults(task), false, allMode(task)));
     task.auto.title = source.kind === "profile"
-      ? "优先用 Meta 接口读取专业账号，其他情况在当前页自动加载"
-      : "自动下滑收集帖子，加载结束后回到原位置";
-    task.config = button("批量选项", "photopocket-progress-action", () => openOptions(task));
+      ? t("profileAutoTitleProfile", "优先用 Meta 接口读取专业账号，其他情况在当前页自动加载")
+      : t("profileAutoTitleOther", "自动下滑收集帖子，加载结束后回到原位置");
+    task.config = button(t("profileBatchOptions", "批量选项"), "photopocket-progress-action", () => openOptions(task));
     task.toolbar.append(task.primary, task.auto, task.config);
 
     task.panel = make("section", "", "photopocket-progress");
-    task.panel.setAttribute("aria-label", "拾图批量下载");
-    const heading = make("strong", source.kind === "saved" ? "拾图 · 收藏夹" : `拾图 · @${source.owner}`);
+    task.panel.setAttribute("aria-label", t("profilePanelAriaLabel", "拾图批量下载"));
+    const heading = make("strong", source.kind === "saved" ? t("profileSavedHeading", "拾图 · 收藏夹") : t("profileOwnerHeading", "拾图 · @$1", [source.owner]));
     task.status = make("p");
     task.status.setAttribute("role", "status");
     task.progress = make("progress");
-    task.progress.setAttribute("aria-label", "已处理的帖子");
+    task.progress.setAttribute("aria-label", t("profileProgressAriaLabel", "已处理的帖子"));
     task.counts = make("p");
     task.mediaProgress = make("progress");
-    task.mediaProgress.setAttribute("aria-label", "已发现媒体的保存进度");
+    task.mediaProgress.setAttribute("aria-label", t("profileMediaProgressAriaLabel", "已发现媒体的保存进度"));
     task.mediaPosition = make("p");
     const actions = make("div", "", "photopocket-job-actions");
-    task.pause = button("暂停", "photopocket-progress-action", () => runAction(task, () => task.controller.pause()));
-    task.resume = button("继续", "photopocket-progress-action", () => runAction(task, () => task.controller.resume()));
-    task.retry = button("重试失败", "photopocket-progress-action", () => {
+    task.pause = button(t("actionPause", "暂停"), "photopocket-progress-action", () => runAction(task, () => task.controller.pause()));
+    task.resume = button(t("actionResume", "继续"), "photopocket-progress-action", () => runAction(task, () => task.controller.resume()));
+    task.retry = button(t("profileRetryFailed", "重试失败"), "photopocket-progress-action", () => {
       task.metaPosts = undefined;
       runAction(task, () => task.controller.retry());
     });
-    task.cancel = button("取消任务", "photopocket-progress-action", () => {
+    task.cancel = button(t("actionCancelTask", "取消任务"), "photopocket-progress-action", () => {
       if (task.discovery) {
         task.discovery.cancelled = true;
         render(task, task.view);
       } else runAction(task, () => task.controller.cancel());
     });
-    task.close = button("关闭", "photopocket-progress-action", () => { task.panel.hidden = true; });
-    task.folder = button("打开下载文件夹", "photopocket-progress-action", async () => {
+    task.close = button(t("actionClose", "关闭"), "photopocket-progress-action", () => { task.panel.hidden = true; });
+    task.folder = button(t("openDownloadFolder", "打开下载文件夹"), "photopocket-progress-action", async () => {
       task.folder.disabled = true;
       try {
         const shown = await send("show-downloads");
         task.status.textContent = PhotoPocketReveal.describe(shown);
       } catch {
-        error(task, "无法打开下载文件夹，可在 Chrome 下载记录查看。");
+        error(task, t("revealFailed", "无法打开下载文件夹，可点「下载记录」查看。"));
       } finally {
         task.folder.disabled = false;
       }
@@ -128,17 +131,17 @@
     task.auto.disabled = running || paused || busy;
     task.config.disabled = running || busy;
     task.cancel.disabled = task.discovery?.cancelled === true;
-    task.cancel.textContent = task.discovery ? "停止加载" : "取消任务";
+    task.cancel.textContent = task.discovery ? t("profileStopLoading", "停止加载") : t("actionCancelTask", "取消任务");
     if (task.discovery) {
       const { count, cancelled, mode } = task.discovery;
       task.panel.hidden = false;
-      task.status.textContent = cancelled ? "正在停止加载…" : [
-        mode === "meta" ? "正在通过 Meta 接口加载" : "正在自动下滑加载",
-        `已找到 ${count} 条帖子`, task.discoveryNote
+      task.status.textContent = cancelled ? t("profileStoppingLoad", "正在停止加载…") : [
+        mode === "meta" ? t("profileLoadingMeta", "正在通过 Meta 接口加载") : t("profileLoadingScroll", "正在自动下滑加载"),
+        t("profileFoundPostsCount", "已找到 $1 条帖子", [count]), task.discoveryNote
       ].filter(Boolean).join(" · ");
       task.progress.hidden = false;
       task.progress.removeAttribute("value");
-      task.progress.setAttribute("aria-label", "正在加载主页帖子");
+      task.progress.setAttribute("aria-label", t("profileLoadingAriaLabel", "正在加载主页帖子"));
       task.mediaPosition.hidden = task.mediaProgress.hidden = true;
       task.counts.textContent = "";
       task.pause.hidden = task.resume.hidden = task.retry.hidden = task.close.hidden = task.folder.hidden = true;
@@ -151,7 +154,7 @@
     task.retry.hidden = running || paused || !state.failures;
     task.close.hidden = running || paused;
     task.progress.hidden = !state.total;
-    task.progress.setAttribute("aria-label", "已处理的帖子");
+    task.progress.setAttribute("aria-label", t("profileProgressAriaLabel", "已处理的帖子"));
     task.progress.max = state.total || 1;
     task.progress.value = state.cursor || 0;
     if (state.status === "idle") {
@@ -159,15 +162,20 @@
       return;
     }
     task.panel.hidden = false;
-    const labels = { running: state.cooldownUntil ? "冷却中" : "正在处理", paused: "已暂停", complete: "已处理", cancelled: "已取消" };
+    const labels = {
+      running: state.cooldownUntil ? t("batchStatusCooling", "冷却中") : t("batchStatusRunning", "正在处理"),
+      paused: t("batchStatusPaused", "已暂停"),
+      complete: t("profileStatusComplete", "已处理"),
+      cancelled: t("batchStatusCancelled", "已取消")
+    };
     const { saved = 0, queued = 0, failed = 0, skipped = 0 } = state.totals;
-    const incomplete = state.failures ? ` · ${state.failures} 条帖子需重试` : "";
+    const incomplete = state.failures ? ` · ${t("profilePostsNeedRetry", "$1 条帖子需重试", [state.failures])}` : "";
     task.status.textContent = [
-      `${labels[state.status] || ""} ${state.cursor} / ${state.total} 条帖子。`,
+      t("profilePostsProgressSentence", "$1 $2 / $3 条帖子。", [labels[state.status] || "", state.cursor, state.total]),
       task.discoveryNote, state.detail
     ].filter(Boolean).join(" ");
     task.folder.hidden = !renderBatch(task.mediaProgress, task.mediaPosition, state.totals);
-    task.counts.textContent = `已保存 ${saved} · 下载中 ${queued} · 文件失败 ${failed} · 跳过 ${skipped}${incomplete}`;
+    task.counts.textContent = t("profileMediaCounters", "已保存 $1 · 下载中 $2 · 文件失败 $3 · 跳过 $4", [saved, queued, failed, skipped]) + incomplete;
   }
 
   async function runAction(task, action) {
@@ -228,8 +236,8 @@
       if (!task.metaPosts) {
         const result = await readMetaPosts(task, maxPosts, () => sameProfile(task) && !signal.aborted);
         if (result.reason === "cancelled") return postReport(null);
-        if (result.reason === "unconfigured") throw new Error("请在拾图下载设置中重新连接 Meta，再继续此任务。");
-        if (result.reason === "unsupported") throw new Error("Meta 当前无法读取这个主页，任务已暂停。");
+        if (result.reason === "unconfigured") throw new Error(t("profileMetaUnconfigured", "请在拾图下载设置中重新连接 Meta，再继续此任务。"));
+        if (result.reason === "unsupported") throw new Error(t("profileMetaUnsupported", "Meta 当前无法读取这个主页，任务已暂停。"));
         task.metaPosts = result.posts;
       }
       return postReport(task.metaPosts.get(entry.code)?.data);
@@ -265,26 +273,26 @@
       return;
     }
     if (downloadNeedsRefresh(chrome.runtime)) {
-      show("刷新页面", RELOAD_DOWNLOAD_LABEL, "refresh");
+      show(t("profileRefreshPage", "刷新页面"), RELOAD_DOWNLOAD_LABEL, "refresh");
       return;
     }
     task.singleBusy = true;
     let progress;
     try {
       if (state.next === "authorize") {
-        show("正在打开…", "正在打开媒体授权设置", "authorize", true);
+        show(t("statusOpening", "正在打开…"), t("profileOpeningMediaSettings", "正在打开媒体授权设置"), "authorize", true);
         const result = await send("media-settings");
-        if (result?.ok) show("授权后重试");
-        else show("媒体授权", "可在拾图下载设置中授权。", "authorize");
+        if (result?.ok) show(t("profileRetryAfterGrant", "授权后重试"));
+        else show(t("popupMediaAccessBtn", "媒体授权"), t("profileMediaAccessHint", "可在拾图下载设置中授权。"), "authorize");
         return;
       }
-      progress = startProgress("正在读取此帖照片…");
-      show("正在读取…", "正在读取此帖的照片", "", true);
+      progress = startProgress(t("statusReadingPostPhotos", "正在读取此帖照片…"));
+      show(t("profileReading", "正在读取…"), t("profileReadingPostTitle", "正在读取此帖的照片"), "", true);
       const result = await readGridPost({ ...entry, carousel: task.seen.get(entry.code)?.carousel }, {
-        onEmbed: () => progress.prepare("正在后台加载完整轮播…")
+        onEmbed: () => progress.prepare(t("statusLoadingCarousel", "正在后台加载完整轮播…"))
       });
       if (context !== task) {
-        progress.finish("已离开主页。");
+        progress.finish(t("profileLeftProfile", "已离开主页。"));
         return;
       }
       const items = (result?.items || []).filter((item) => item.kind === "photo").slice(0, MAX_ITEMS)
@@ -299,30 +307,32 @@
         }
       }
       if (!items.length) {
-        progress.finish("此帖未读取到可下载的照片。");
-        show("暂无照片", "此帖未读取到可下载的照片。");
+        progress.finish(t("profileNoPhotosInPost", "此帖未读取到可下载的照片。"));
+        show(t("profileNoPhotosShort", "暂无照片"), t("profileNoPhotosInPost", "此帖未读取到可下载的照片。"));
         return;
       }
       const response = await send("download", { items });
-      void progress.track(response, items.length, preview ? "主页预览图" : result?.complete ? "" : "仅保存已读取的照片");
+      void progress.track(response, items.length, preview ? t("profilePreviewTag", "主页预览图") : result?.complete ? "" : t("profilePartialSavedTag", "仅保存已读取的照片"));
       if (response?.action === "authorize-media") {
-        show("媒体授权", response.error, "authorize");
+        show(t("popupMediaAccessBtn", "媒体授权"), response.error, "authorize");
         return;
       }
       const detail = downloadStatus(response, items.length);
       if (preview && (response?.queued?.[0] || response?.saved?.[0])) {
-        show(response.saved?.[0] ? "已保存预览图" : "已提交预览图", "只读取到主页预览。打开帖子可下载其中的其他照片。");
+        show(response.saved?.[0] ? t("profilePreviewSaved", "已保存预览图") : t("profilePreviewSubmitted", "已提交预览图"),
+          t("profilePreviewHint", "只读取到主页预览。打开帖子可下载其中的其他照片。"));
       } else if (result && !result.complete && !preview) {
-        show(`${detail.replace(/[。].*$/, "")} · 部分照片`, `${detail}此帖可能还有照片未能读取。`);
+        show(t("profilePartialLabel", "$1 · 部分照片", [detail.replace(/[。.].*$/, "")]),
+          t("profilePartialTitle", "$1此帖可能还有照片未能读取。", [detail]));
       } else {
-        show(detail.replace(/[。].*$/, ""), detail);
+        show(detail.replace(/[。.].*$/, ""), detail);
       }
     } catch (error) {
-      progress?.finish(error.message || "无法提交此帖的照片。");
+      progress?.finish(error.message || t("profileSubmitPostError", "无法提交此帖的照片。"));
       if (downloadNeedsRefresh(chrome.runtime, error)) {
-        show("刷新页面", RELOAD_DOWNLOAD_LABEL, "refresh");
+        show(t("profileRefreshPage", "刷新页面"), RELOAD_DOWNLOAD_LABEL, "refresh");
       } else {
-        show("下载失败，重试", error.message || "无法提交此帖的照片。");
+        show(t("profileDownloadFailedRetry", "下载失败，重试"), error.message || t("profileSubmitPostError", "无法提交此帖的照片。"));
       }
     } finally {
       task.singleBusy = false;
@@ -344,10 +354,10 @@
       if (!record || record.code !== entry.code || record.host !== host || !record.action.isConnected) {
         record?.action.remove();
         const permalink = link.getAttribute("href");
-        const action = button("↓ 下载此帖", "photopocket-card-action",
+        const action = button(t("profileCardDownload", "↓ 下载此帖"), "photopocket-card-action",
           (event) => downloadCard(task, { ...entry, permalink }, link, event));
-        action.setAttribute("aria-label", "下载此帖照片");
-        action.title = "下载此帖照片";
+        action.setAttribute("aria-label", t("profileCardDownloadAria", "下载此帖照片"));
+        action.title = t("profileCardDownloadAria", "下载此帖照片");
         const state = task.cardStates.get(entry.code);
         if (state) applyCardState(action, state);
         link.after(action);
@@ -392,7 +402,7 @@
   async function loadProfile(task, scanOptions, discovery) {
     const main = document.querySelector("main, [role='main']");
     const viewport = gridViewport(task, main);
-    if (!main || !viewport) throw new Error("当前页面没有可加载的帖子网格。");
+    if (!main || !viewport) throw new Error(t("profileNoGridError", "当前页面没有可加载的帖子网格。"));
     const original = { top: viewport.scrollTop, left: viewport.scrollLeft, behavior: "instant" };
     const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
     const onCount = (count) => {
@@ -426,7 +436,7 @@
     if (context !== task || task.discovery || task.queueing || task.view?.status === "running") return;
     const options = normalizeOptions(input);
     if ((options.last && options.last < options.first) || (options.from && options.to && options.to < options.from)) {
-      error(task, "范围结束值须大于或等于起始值。");
+      error(task, t("rangeOrderError", "范围结束值须大于或等于起始值。"));
       return;
     }
     task.scanOptions = { ...options, mode, manual };
@@ -453,30 +463,30 @@
           });
           if (result.reason === "unconfigured" || result.reason === "unsupported") {
             task.discoveryNote = result.reason === "unconfigured"
-              ? "尚未连接 Meta，本次使用网页加载。"
-              : "Meta 未提供该主页的数据，本次使用网页加载。";
+              ? t("profileMetaNotConnected", "尚未连接 Meta，本次使用网页加载。")
+              : t("profileMetaNoData", "Meta 未提供该主页的数据，本次使用网页加载。");
             discovery.mode = "scroll";
             render(task, task.view);
           } else {
             task.metaPosts = result.posts;
             entries = [...result.posts.values()].map(({ entry }) => entry);
             task.discoveryNote = result.reason === "incomplete"
-              ? PhotoPocketMetaProfile.incomplete : "帖子列表来自 Meta 接口。";
+              ? PhotoPocketMetaProfile.incomplete : t("profileMetaSourceNote", "帖子列表来自 Meta 接口。");
           }
         }
         if (discovery.mode === "scroll" && sameProfile(task) && !discovery.cancelled) {
           result = await loadProfile(task, { ...scanOptions, limit }, discovery);
           entries = result.entries;
-          if (result.reason === "stalled") task.discoveryNote += " 等待后续帖子超时，本次处理已找到的帖子。";
+          if (result.reason === "stalled") task.discoveryNote += ` ${t("profileScrollStalledNote", "等待后续帖子超时，本次处理已找到的帖子。")}`;
         }
         if (discovery.cancelled || result?.reason === "cancelled") {
-          scanError = `已停止加载 · 找到 ${discovery.count} 条帖子，下载尚未开始。`;
+          scanError = t("profileLoadStoppedCount", "已停止加载 · 找到 $1 条帖子，下载尚未开始。", [discovery.count]);
         }
         if (result?.reason === "limit" && limit < (options.last || Infinity)) {
-          task.discoveryNote += ` 本次已达到 ${limit} 条帖子的任务上限。`;
+          task.discoveryNote += ` ${t("profileLimitReachedNote", "本次已达到 $1 条帖子的任务上限。", [limit])}`;
         }
       } catch (reason) {
-        scanError = discovery.cancelled ? "已停止加载，下载尚未开始。" : reason.message || "自动加载失败，请重试。";
+        scanError = discovery.cancelled ? t("profileLoadStopped", "已停止加载，下载尚未开始。") : reason.message || t("profileAutoLoadFailed", "自动加载失败，请重试。");
       } finally {
         task.discovery = undefined;
       }
@@ -490,7 +500,7 @@
       }
     }
     if (!entries.length) {
-      error(task, ["当前主页还没有可处理的帖子。", task.discoveryNote].filter(Boolean).join(" "));
+      error(task, [t("profileNoPostsYet", "当前主页还没有可处理的帖子。"), task.discoveryNote].filter(Boolean).join(" "));
       return;
     }
     if (manual) openSelection(task, entriesFrom(entries, options), options);
@@ -555,12 +565,22 @@
 
   function openOptions(task) {
     const options = task.scanOptions || task.view?.options || defaults(task);
-    const popup = dialog(task, "主页批量选项");
+    const popup = dialog(task, t("profileOptionsTitle", "主页批量选项"));
     const form = make("form", "", "photopocket-dialog-form");
-    const media = select([["photo", "只下载照片"], ["video", "只下载视频"], ["all", "照片和视频"]], options.media);
-    const format = select([["files", "分别保存文件"], ["zip", "分批打包 ZIP"]], options.format || "files");
-    const modes = [["scroll", "在当前页自动下滑"], ["loaded", "只处理已加载帖子"]];
-    if (task.source.kind === "profile") modes.unshift(["auto", "自动判断（优先使用 Meta 接口）"]);
+    const media = select([
+      ["photo", t("profileOptPhotosOnly", "只下载照片")],
+      ["video", t("profileOptVideosOnly", "只下载视频")],
+      ["all", t("mediaAll", "照片和视频")]
+    ], options.media);
+    const format = select([
+      ["files", t("profileOptFiles", "分别保存文件")],
+      ["zip", t("profileOptZip", "分批打包 ZIP")]
+    ], options.format || "files");
+    const modes = [
+      ["scroll", t("profileOptModeScroll", "在当前页自动下滑")],
+      ["loaded", t("profileOptModeLoaded", "只处理已加载帖子")]
+    ];
+    if (task.source.kind === "profile") modes.unshift(["auto", t("profileOptModeAuto", "自动判断（优先使用 Meta 接口）")]);
     const load = select(modes, options.mode || allMode(task));
     const first = input("number", options.first || 1);
     const last = input("number", options.last);
@@ -571,12 +591,20 @@
     const feedback = make("p", "", "photopocket-dialog-status");
     feedback.setAttribute("role", "status");
     const actions = make("div", "", "photopocket-job-actions");
-    const submit = make("button", "开始处理", "photopocket-progress-action");
+    const submit = make("button", t("profileOptStart", "开始处理"), "photopocket-progress-action");
     submit.type = "submit";
-    actions.append(button("关闭", "photopocket-progress-action", () => popup.close()), submit);
-    form.append(field("媒体", media), field("保存方式", format), field("加载方式", load), field("从第几条开始", first),
-      field("到第几条结束", last), field("最早发布日期", from), field("最晚发布日期", to),
-      field("加载后手动选择帖子", manual), feedback, actions);
+    actions.append(button(t("actionClose", "关闭"), "photopocket-progress-action", () => popup.close()), submit);
+    form.append(
+      field(t("profileOptMedia", "媒体"), media),
+      field(t("profileOptFormat", "保存方式"), format),
+      field(t("profileOptLoadMode", "加载方式"), load),
+      field(t("profileOptFromIndex", "从第几条开始"), first),
+      field(t("profileOptToIndex", "到第几条结束"), last),
+      field(t("profileOptFromDate", "最早发布日期"), from),
+      field(t("profileOptToDate", "最晚发布日期"), to),
+      field(t("profileOptManual", "加载后手动选择帖子"), manual),
+      feedback, actions
+    );
     form.addEventListener("submit", (event) => {
       event.preventDefault();
       if (!event.isTrusted) return;
@@ -585,7 +613,7 @@
         from: from.value, to: to.value, label: options.label || defaults(task).label
       };
       if ((config.last && config.last < config.first) || (config.to && config.from && config.to < config.from)) {
-        feedback.textContent = "范围结束值须大于或等于起始值。";
+        feedback.textContent = t("rangeOrderError", "范围结束值须大于或等于起始值。");
         return;
       }
       popup.close();
@@ -596,14 +624,14 @@
   }
 
   function openSelection(task, entries, options) {
-    const popup = dialog(task, "选择要保存的帖子");
+    const popup = dialog(task, t("profileSelectTitle", "选择要保存的帖子"));
     const list = make("div", "", "photopocket-selection");
     const choices = entries.flatMap((entry, index) => {
       const data = entry.provider === "meta" ? task.metaPosts?.get(entry.code)?.data : null;
       const date = data ? publicationDate(data) : "";
       if (dateMatch(date, options) === "skip") return [];
       const check = input("checkbox");
-      const title = [`第 ${index + options.first} 条`, date, entry.code].filter(Boolean).join(" · ");
+      const title = [t("profileItemIndex", "第 $1 条", [index + options.first]), date, entry.code].filter(Boolean).join(" · ");
       const row = field(title, check);
       const url = data?.items.find((item) => item.kind === "photo")?.url || task.seen.get(entry.code)?.preview?.url;
       if (url) {
@@ -619,13 +647,13 @@
     const actions = make("div", "", "photopocket-job-actions");
     const feedback = make("p", "", "photopocket-dialog-status");
     feedback.setAttribute("role", "status");
-    if (!choices.length) feedback.textContent = "所选日期内没有可处理的帖子。";
-    actions.append(button("全选", "photopocket-progress-action", () => choices.forEach(({ check }) => { check.checked = true; })),
-      button("关闭", "photopocket-progress-action", () => popup.close()),
-      button("下载所选帖子", "photopocket-progress-action", () => {
+    if (!choices.length) feedback.textContent = t("profileNoPostsInDateRange", "所选日期内没有可处理的帖子。");
+    actions.append(button(t("popupSelectAll", "全选"), "photopocket-progress-action", () => choices.forEach(({ check }) => { check.checked = true; })),
+      button(t("actionClose", "关闭"), "photopocket-progress-action", () => popup.close()),
+      button(t("profileDownloadSelectedPosts", "下载所选帖子"), "photopocket-progress-action", () => {
         const selected = choices.filter(({ check }) => check.checked).map(({ entry }) => entry);
         if (!selected.length) {
-          feedback.textContent = "请至少选择一条帖子。";
+          feedback.textContent = t("profileSelectAtLeastOne", "请至少选择一条帖子。");
           return;
         }
         popup.close();

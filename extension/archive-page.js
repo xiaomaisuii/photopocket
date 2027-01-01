@@ -1,6 +1,8 @@
+const t = (key, fallback, subs) => globalThis.PhotoPocketI18n ? PhotoPocketI18n.t(key, fallback, subs) : (subs === undefined ? fallback : String(fallback).replace(/\$(\d+)/g, (_, i) => (Array.isArray(subs) ? subs : [subs])[Number(i) - 1] ?? ""));
+globalThis.PhotoPocketI18n?.apply();
 const { create, safePath, MAX_BYTES, MAX_ENTRIES } = PhotoPocketArchive;
 const { fetchMedia, uniqueName, writableFolder, writeFile } = PhotoPocketOutput;
-const ZIP_SIZE_ERROR = "单个 ZIP 的媒体总大小最多为 128 MiB，请分批打包。";
+const zipSizeError = () => t("zipMaxBytesError", "单个 ZIP 的媒体总大小最多为 128 MiB，请分批打包。");
 let building = false;
 let active = null;
 
@@ -16,12 +18,12 @@ async function readBlob(response, remaining) {
   let size = 0;
   const parts = [];
   try {
-    if (Number(response.headers.get("content-length")) > remaining) throw new Error(ZIP_SIZE_ERROR);
+    if (Number(response.headers.get("content-length")) > remaining) throw new Error(zipSizeError());
     while (true) {
       const { done, value } = await reader.read();
       if (done) return new Blob(parts);
       size += value.byteLength;
-      if (size > remaining) throw new Error(ZIP_SIZE_ERROR);
+      if (size > remaining) throw new Error(zipSizeError());
       parts.push(value);
     }
   } catch (error) {
@@ -33,10 +35,10 @@ async function readBlob(response, remaining) {
 }
 
 async function build({ entries, token, local, path }) {
-  if (building || active) throw new Error("已有 ZIP 正在生成或下载，请稍后重试。");
+  if (building || active) throw new Error(t("zipBusyError", "已有 ZIP 正在生成或下载，请稍后重试。"));
   if (!Array.isArray(entries) || !entries.length || entries.length > MAX_ENTRIES
       || !entries.every((entry) => safePath(entry?.path)) || !safePath(path)) {
-    throw new Error("ZIP 文件列表无效，请重新选择媒体。");
+    throw new Error(t("zipInvalidListError", "ZIP 文件列表无效，请重新选择媒体。"));
   }
   building = true;
   try {
@@ -46,7 +48,7 @@ async function build({ entries, token, local, path }) {
     const files = [];
     let remaining = MAX_BYTES;
     for (const entry of entries) {
-      if (deadline.aborted) throw new Error("打包超时，请减少文件数量后重试。");
+      if (deadline.aborted) throw new Error(t("zipTimeoutError", "打包超时，请减少文件数量后重试。"));
       const signal = AbortSignal.any([deadline, AbortSignal.timeout(30000)]);
       const response = await fetchMedia(entry.href, signal);
       const data = await readBlob(response, remaining);
@@ -57,7 +59,7 @@ async function build({ entries, token, local, path }) {
       names.add(name.normalize("NFC").toLowerCase());
       files.push({ path: name, data, date: entry.date });
     }
-    if (deadline.aborted) throw new Error("打包超时，请减少文件数量后重试。");
+    if (deadline.aborted) throw new Error(t("zipTimeoutError", "打包超时，请减少文件数量后重试。"));
     const archive = await create(files);
     if (directory) {
       const written = await writeFile(directory, path, archive.stream());
@@ -76,8 +78,8 @@ chrome.runtime.onMessage.addListener((message, sender, respond) => {
       || (sender.url && sender.url !== chrome.runtime.getURL("background.js"))) return;
   if (message?.type === "photo-pocket:archive-build") {
     build(message).then(respond, (error) => {
-      respond({ error: error.name === "TimeoutError" ? "读取媒体超时，请减少文件数量后重试。"
-        : error.name === "Error" ? error.message : "ZIP 保存失败，请检查下载设置后重试。" });
+      respond({ error: error.name === "TimeoutError" ? t("zipReadTimeoutError", "读取媒体超时，请减少文件数量后重试。")
+        : error.name === "Error" ? error.message : t("zipSaveFailedError", "ZIP 保存失败，请检查下载设置后重试。") });
     });
     return true;
   }

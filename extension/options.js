@@ -1,3 +1,5 @@
+const t = (key, fallback, subs) => globalThis.PhotoPocketI18n ? PhotoPocketI18n.t(key, fallback, subs) : (subs === undefined ? fallback : String(fallback).replace(/\$(\d+)/g, (_, i) => (Array.isArray(subs) ? subs : [subs])[Number(i) - 1] ?? ""));
+globalThis.PhotoPocketI18n?.apply();
 const { downloadFolder } = PhotoPocketMedia;
 const { folderHandle, normalize, pathFor, validTemplate, PENDING_KEY, MEDIA_CDN, pendingOrigin } = PhotoPocketOutput;
 const form = document.getElementById("preferences");
@@ -22,14 +24,20 @@ const mediaCheck = document.getElementById("media-check");
 const mediaFeedback = document.getElementById("media-feedback");
 const sample = { code: "AbC12", author: "photographer", date: "2025-03-12", time: "15:30:00", mediaId: "734" };
 const samplePhoto = { filename: "photo.jpg", kind: "photo" };
-const GROUP_LABELS = { "": "不分组", author: "作者", date: "发布日期", type: "媒体类型", post: "帖子" };
+const GROUP_LABELS = {
+  "": t("optionsGroupNone", "不分组"),
+  author: t("optionsGroupAuthor", "作者"),
+  date: t("optionsGroupDate", "发布日期"),
+  type: t("optionsGroupType", "媒体类型"),
+  post: t("optionsGroupPost", "帖子")
+};
 let selectedFolder = null;
 let pendingOrigins = [];
 let mediaRefresh = 0;
 
 const groups = Array.from({ length: 3 }, (_, index) => {
   const label = document.createElement("label");
-  label.textContent = `第 ${index + 1} 层`;
+  label.textContent = t("optionsGroupLayer", "第 $1 层", [index + 1]);
   const select = document.createElement("select");
   for (const [value, name] of Object.entries(GROUP_LABELS)) select.add(new Option(name, value));
   label.append(select);
@@ -63,8 +71,8 @@ function updateExample() {
     const otherGroups = groups.filter((item) => item !== group).map((item) => item.value);
     for (const option of group.options) option.disabled = Boolean(option.value && otherGroups.includes(option.value));
   }
-  if (settings.folder === null) example.textContent = "请输入有效的相对路径";
-  else if (custom && !validTemplate(settings.template)) example.textContent = "请输入有效的命名模板";
+  if (settings.folder === null) example.textContent = t("optionsInvalidRelativePath", "请输入有效的相对路径");
+  else if (custom && !validTemplate(settings.template)) example.textContent = t("optionsInvalidTemplate", "请输入有效的命名模板");
   else {
     const cleanLocal = settings.localPath ? settings.localPath.replace(/[\\/]+$/, "") : "";
     const prefix = local ? (cleanLocal ? `${cleanLocal}/` : selectedFolder ? `${selectedFolder.name}/` : "") : "";
@@ -77,7 +85,11 @@ async function updateFolderStatus() {
   const handle = selectedFolder;
   const permission = handle ? await handle.queryPermission({ mode: "readwrite" }).catch(() => "denied") : "denied";
   if (handle !== selectedFolder) return;
-  localStatus.textContent = !handle ? "尚未选择文件夹。" : permission === "granted" ? `已授权写入 ${handle.name}。` : `${handle.name} 需要重新授权。`;
+  localStatus.textContent = !handle
+    ? t("optionsLocalNone", "尚未选择文件夹。")
+    : permission === "granted"
+      ? t("optionsLocalGranted", "已授权写入 $1。", [handle.name])
+      : t("optionsLocalNeedsGrant", "$1 需要重新授权。", [handle.name]);
   grantDirectory.hidden = !handle || permission === "granted";
   browseDirectory.hidden = !handle || typeof window.showOpenFilePicker !== "function";
   updateExample();
@@ -96,9 +108,10 @@ async function refreshMediaAccess() {
   pendingOrigins = outstanding;
   grantCdn.hidden = cdnGranted;
   mediaPending.hidden = !pendingOrigins.length;
-  document.getElementById("media-hosts").textContent = pendingOrigins.map((origin) => new URL(origin).hostname).join("、");
-  mediaCheck.textContent = pendingOrigins.length ? `本次仍有 ${pendingOrigins.length} 个媒体站点待授权。`
-    : valid.length ? "本次所需的媒体站点均已授权。" : cdnGranted ? "cdninstagram.com 媒体站点已授权。" : "";
+  document.getElementById("media-hosts").textContent = pendingOrigins.map((origin) => new URL(origin).hostname).join(t("listSeparator", "、"));
+  mediaCheck.textContent = pendingOrigins.length
+    ? t("optionsMediaPendingCount", "本次仍有 $1 个媒体站点待授权。", [pendingOrigins.length])
+    : valid.length ? t("optionsMediaAllGranted", "本次所需的媒体站点均已授权。") : cdnGranted ? t("optionsMediaCdnGranted", "cdninstagram.com 媒体站点已授权。") : "";
   return pendingOrigins.length;
 }
 
@@ -113,17 +126,17 @@ form.addEventListener("submit", async (event) => {
   event.preventDefault();
   const settings = updateExample();
   if (settings.folder === null) {
-    folderInput.setCustomValidity("请输入相对于保存位置的目录名，不能使用绝对路径或 ..。");
+    folderInput.setCustomValidity(t("optionsFolderValidity", "请输入相对于保存位置的目录名，不能使用绝对路径或 ..。"));
     folderInput.reportValidity();
     return;
   }
   if (settings.naming === "template" && !validTemplate(settings.template)) {
-    templateInput.setCustomValidity("请检查模板中的占位符，文件名不能包含斜线等路径字符。");
+    templateInput.setCustomValidity(t("optionsTemplateValidity", "请检查模板中的占位符，文件名不能包含斜线等路径字符。"));
     templateInput.reportValidity();
     return;
   }
   if (settings.destination === "directory" && !selectedFolder) {
-    feedback.textContent = "请先选择文件夹。";
+    feedback.textContent = t("optionsChooseDirFirst", "请先选择文件夹。");
     return;
   }
   fields.disabled = true;
@@ -131,9 +144,9 @@ form.addEventListener("submit", async (event) => {
     await chrome.storage.local.set({ downloadSettings: normalize(settings) });
     localPathInput.value = normalize(settings).localPath;
     folderInput.value = settings.folder;
-    feedback.textContent = "设置已保存。";
+    feedback.textContent = t("optionsSaved", "设置已保存。");
   } catch {
-    feedback.textContent = "设置保存失败，请重试。";
+    feedback.textContent = t("optionsSaveFailed", "设置保存失败，请重试。");
   } finally {
     fields.disabled = false;
   }
@@ -145,7 +158,7 @@ document.getElementById("chrome-downloads").addEventListener("click", () => {
 
 document.getElementById("choose-directory").addEventListener("click", async () => {
   if (typeof window.showDirectoryPicker !== "function") {
-    localStatus.textContent = "当前浏览器不支持选择文件夹，请使用 Chrome 下载位置。";
+    localStatus.textContent = t("optionsDirPickerUnsupported", "当前浏览器不支持选择文件夹，请使用 Chrome 下载位置。");
     return;
   }
   try {
@@ -153,7 +166,7 @@ document.getElementById("choose-directory").addEventListener("click", async () =
     selectedFolder = await folderHandle(handle);
     await updateFolderStatus();
   } catch (error) {
-    if (error.name !== "AbortError") localStatus.textContent = "文件夹访问失败，请重新选择一个可写文件夹。";
+    if (error.name !== "AbortError") localStatus.textContent = t("optionsDirAccessFailed", "文件夹访问失败，请重新选择一个可写文件夹。");
   }
 });
 
@@ -163,7 +176,7 @@ browseDirectory.addEventListener("click", async () => {
   try {
     await window.showOpenFilePicker({ startIn: selectedFolder });
   } catch (error) {
-    if (error.name !== "AbortError") localStatus.textContent = "无法浏览自选文件夹，请检查该文件夹是否仍然可访问。";
+    if (error.name !== "AbortError") localStatus.textContent = t("optionsDirBrowseFailed", "无法浏览自选文件夹，请检查该文件夹是否仍然可访问。");
   } finally {
     browseDirectory.disabled = false;
   }
@@ -174,7 +187,7 @@ grantDirectory.addEventListener("click", async () => {
     await selectedFolder.requestPermission({ mode: "readwrite" });
     await updateFolderStatus();
   } catch {
-    localStatus.textContent = "文件夹授权失败，请重新选择文件夹。";
+    localStatus.textContent = t("optionsDirGrantFailed", "文件夹授权失败，请重新选择文件夹。");
   }
 });
 
@@ -184,10 +197,13 @@ async function requestMediaAccess(button, origins) {
   try {
     const granted = await chrome.permissions.request({ origins });
     const remaining = await refreshMediaAccess();
-    mediaFeedback.textContent = !granted ? "未授予全部站点访问权限。"
-      : remaining ? "已授权所选站点。请继续授权上方列出的站点。" : "可以返回 Instagram 重试。";
+    mediaFeedback.textContent = !granted
+      ? t("optionsMediaNotAllGranted", "未授予全部站点访问权限。")
+      : remaining
+        ? t("optionsMediaContinueGrant", "已授权所选站点。请继续授权上方列出的站点。")
+        : t("optionsMediaReturnRetry", "可以返回 Instagram 重试。");
   } catch {
-    mediaFeedback.textContent = "站点授权失败，请重试。";
+    mediaFeedback.textContent = t("optionsMediaGrantFailed", "站点授权失败，请重试。");
   } finally {
     button.disabled = false;
   }
@@ -210,20 +226,20 @@ async function refreshMetaSettings() {
   const saved = meta.validSettings(settings);
   clearMeta.hidden = !saved;
   if (!saved) {
-    metaFeedback.textContent = "未配置 Meta。全量下载会在当前 Instagram 网页自动加载。";
+    metaFeedback.textContent = t("optionsMetaUnconfigured", "未配置 Meta。全量下载会在当前 Instagram 网页自动加载。");
     return;
   }
   metaAccount.value = settings.id;
   metaFeedback.textContent = await chrome.permissions.contains(metaOrigins)
-    ? "凭据已保存。首次查询时会验证权限和令牌。"
-    : "已保存凭据，请重新授权 Meta 站点。";
+    ? t("optionsMetaSaved", "凭据已保存。首次查询时会验证权限和令牌。")
+    : t("optionsMetaRegrant", "已保存凭据，请重新授权 Meta 站点。");
 }
 
 metaForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   const settings = { id: metaAccount.value.trim(), token: metaToken.value.trim() };
   if (!meta.validSettings(settings)) {
-    metaFeedback.textContent = "请检查专业账号 ID 和访问令牌。";
+    metaFeedback.textContent = t("optionsMetaCheckCreds", "请检查专业账号 ID 和访问令牌。");
     return;
   }
   connectMeta.disabled = clearMeta.disabled = true;
@@ -232,9 +248,9 @@ metaForm.addEventListener("submit", async (event) => {
       await chrome.storage.session.set({ [meta.settingsKey]: settings });
       metaToken.value = "";
       await refreshMetaSettings();
-    } else metaFeedback.textContent = "Meta 站点未获授权。";
+    } else metaFeedback.textContent = t("optionsMetaNotGranted", "Meta 站点未获授权。");
   } catch {
-    metaFeedback.textContent = "Meta 设置未能保存，请重试。";
+    metaFeedback.textContent = t("optionsMetaSaveFailed", "Meta 设置未能保存，请重试。");
   } finally {
     connectMeta.disabled = clearMeta.disabled = false;
   }
@@ -247,13 +263,13 @@ clearMeta.addEventListener("click", async () => {
     metaAccount.value = metaToken.value = "";
     await refreshMetaSettings();
   } catch {
-    metaFeedback.textContent = "Meta 设置未能清除，请重试。";
+    metaFeedback.textContent = t("optionsMetaClearFailed", "Meta 设置未能清除，请重试。");
   } finally {
     connectMeta.disabled = clearMeta.disabled = false;
   }
 });
 
-void refreshMetaSettings().catch(() => { metaFeedback.textContent = "Meta 设置未能读取，请重试。"; });
+void refreshMetaSettings().catch(() => { metaFeedback.textContent = t("optionsMetaReadFailed", "Meta 设置未能读取，请重试。"); });
 
 chrome.storage.onChanged.addListener((changes, area) => {
   if (area === "session" && PENDING_KEY in changes) {
@@ -280,5 +296,5 @@ async function initialize() {
   fields.disabled = false;
 }
 
-initialize().catch(() => { feedback.textContent = "设置读取失败，请重新打开此页。"; });
+initialize().catch(() => { feedback.textContent = t("optionsLoadFailed", "设置读取失败，请重新打开此页。"); });
 void refreshMediaAccess().catch(() => {});

@@ -1,4 +1,5 @@
-importScripts("media.js", "profile-job.js", "job-state.js", "meta-profile.js", "job-store.js", "archive.js", "output.js", "reveal.js");
+importScripts("i18n.js", "media.js", "profile-job.js", "job-state.js", "meta-profile.js", "job-store.js", "archive.js", "output.js", "reveal.js");
+const t = (key, fallback, subs) => globalThis.PhotoPocketI18n ? PhotoPocketI18n.t(key, fallback, subs) : (subs === undefined ? fallback : String(fallback).replace(/\$(\d+)/g, (_, i) => (Array.isArray(subs) ? subs : [subs])[Number(i) - 1] ?? ""));
 
 const { MAX_ITEMS, instagramPage } = PhotoPocketMedia;
 const { batchSource } = PhotoPocketJob;
@@ -60,7 +61,7 @@ chrome.runtime.onMessage.addListener((message, sender, respond) => {
       format: message.format === "zip" ? "zip" : "files",
       profile: message.profileBatch === true && source ? source.owner : "",
       archiveName: typeof message.archiveName === "string" ? message.archiveName : ""
-    }).then(respond, () => respond({ queued: [], saved: [], error: "下载后台未能处理请求，请重试。" }));
+    }).then(respond, () => respond({ queued: [], saved: [], error: t("bgDownloadError", "下载后台未能处理请求，请重试。") }));
     return true;
   }
   if (message.type === "photo-pocket:download-progress" && (extensionPopup || page)) {
@@ -84,13 +85,13 @@ chrome.runtime.onMessage.addListener((message, sender, respond) => {
   }
   if (message.type === "photo-pocket:meta-profile" && page && source?.kind === "profile" && message.key === source.key) {
     PhotoPocketMetaProfile.readPage(source.owner, message.cursor).then(respond, () => respond({
-      status: "error", error: "无法连接 Meta 接口，请稍后重试或在批量选项中选择自动下滑。"
+      status: "error", error: t("bgMetaConnectError", "无法连接 Meta 接口，请稍后重试或在批量选项中选择自动下滑。")
     }));
     return true;
   }
   if (message.type === "photo-pocket:batch" && (dashboard || page)) {
     if (!source || message.key !== source.key || typeof message.nonce !== "string" || message.nonce.length > 64) {
-      respond({ error: "当前主页已切换，请在该主页重新打开批量任务。" });
+      respond({ error: t("bgProfileSwitchedError", "当前主页已切换，请在该主页重新打开批量任务。") });
       return;
     }
     const owner = { tabId: sender.tab.id, documentId: sender.documentId, nonce: message.nonce };

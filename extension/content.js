@@ -1,4 +1,5 @@
 (() => {
+  const t = (key, fallback, subs) => globalThis.PhotoPocketI18n ? PhotoPocketI18n.t(key, fallback, subs) : (subs === undefined ? fallback : String(fallback).replace(/\$(\d+)/g, (_, i) => (Array.isArray(subs) ? subs : [subs])[Number(i) - 1] ?? ""));
   const { MAX_ITEMS, postCode, postReference, photoKey } = PhotoPocketMedia;
   const { embeddedPost, EMBEDDED_SCRIPTS, metadata, readPhoto, readFrame, readPostData, pageCarousel, downloadStatus,
     downloadNeedsRefresh, RELOAD_DOWNLOAD_LABEL } = PhotoPocketMediaSources;
@@ -78,7 +79,7 @@
     button.dataset.refreshPage = "true";
     button.disabled = false;
     button.textContent = RELOAD_DOWNLOAD_LABEL;
-    button.title = "拾图已重载。刷新此页面后可重新提交下载。";
+    button.title = t("contentReloadedTitle", "拾图已重载。刷新此页面后可重新提交下载。");
   }
 
   function mediaHost(article, slide) {
@@ -111,7 +112,7 @@
       const element = document.createElement("div");
       element.className = "photopocket-post-actions";
       element.setAttribute("role", "group");
-      element.setAttribute("aria-label", "帖子下载");
+      element.setAttribute("aria-label", t("contentPostActionsAriaLabel", "帖子下载"));
       const primary = document.createElement("button");
       const all = document.createElement("button");
       control = { article, code, element, primary, all };
@@ -174,11 +175,14 @@
     const photoControls = state.kind !== "reel" && (photos || state.carousel);
     all.hidden = !photoControls;
     if (photoControls) {
-      setAction(primary, "↓ 下载单张", !state.currentPhoto, state.currentPhoto ? "保存当前显示的照片" : "当前没有可保存的照片");
-      setAction(all, "↓ 下载此帖全部照片", readingAll, "收集并保存这条帖子里的照片");
+      setAction(primary, t("contentDownloadSingle", "↓ 下载单张"), !state.currentPhoto,
+        state.currentPhoto ? t("contentDownloadSingleTitle", "保存当前显示的照片") : t("contentNoPhotoTitle", "当前没有可保存的照片"));
+      setAction(all, t("contentDownloadAll", "↓ 下载此帖全部照片"), readingAll, t("contentDownloadAllTitle", "收集并保存这条帖子里的照片"));
     } else {
-      const label = items.length > 1 ? `↓ 下载视频（${Math.min(items.length, MAX_ITEMS)} 项）` : "↓ 下载视频";
-      setAction(primary, items.length ? label : "当前视频没有可下载的文件地址", !items.length, "");
+      const label = items.length > 1
+        ? t("contentDownloadVideoCount", "↓ 下载视频（$1 项）", [Math.min(items.length, MAX_ITEMS)])
+        : t("contentDownloadVideo", "↓ 下载视频");
+      setAction(primary, items.length ? label : t("videoNoDirectUrl", "当前视频没有可下载的文件地址"), !items.length, "");
     }
   }
 
@@ -203,7 +207,7 @@
       let result = complete(present) ? present : pageCarousel(code);
       if (!complete(result)) {
         result = await readPostData({ code, kind: "post", permalink }, location.href, {
-          allowEmbed: true, photosOnly: true, expected: minimum, onEmbed: () => progress.prepare("正在后台加载完整轮播…")
+          allowEmbed: true, photosOnly: true, expected: minimum, onEmbed: () => progress.prepare(t("statusLoadingCarousel", "正在后台加载完整轮播…"))
         });
         if (!complete(result)) {
           const loaded = pageCarousel(code);
@@ -242,13 +246,13 @@
         const opened = await chrome.runtime.sendMessage({ type: "photo-pocket:media-settings" });
         if (opened?.ok) {
           button.dataset.permissionAction = "retry";
-          button.textContent = "授权后点击重试";
+          button.textContent = t("actionRetryAfterGrant", "授权后点击重试");
         } else {
-          button.title = "打开失败。可在拾图弹窗中点击下载设置。";
+          button.title = t("contentOpenSettingsFailedTitle", "打开失败。可在拾图弹窗中点击下载设置。");
         }
       } catch (error) {
         if (downloadNeedsRefresh(chrome.runtime, error)) offerRefresh(button);
-        else button.title = "可在拾图弹窗中点击下载设置。";
+        else button.title = t("contentOpenSettingsHintTitle", "可在拾图弹窗中点击下载设置。");
       } finally {
         button.disabled = false;
       }
@@ -261,9 +265,9 @@
     delete button.dataset.permissionAction;
     button.dataset.submitting = "true";
     button.disabled = true;
-    button.textContent = everything ? "正在收集照片…" : "正在提交…";
+    button.textContent = everything ? t("contentCollectingPhotos", "正在收集照片…") : t("statusSubmitting", "正在提交…");
     let delay = 2200;
-    const progress = startProgress(everything ? "正在读取此帖照片…" : "正在准备下载…");
+    const progress = startProgress(everything ? t("statusReadingPostPhotos", "正在读取此帖照片…") : t("contentPreparingDownload", "正在准备下载…"));
     try {
       const state = states.get(code);
       const { items, incomplete, expected } = everything ? await allPostPhotos(control, progress) : {
@@ -272,20 +276,21 @@
         incomplete: false
       };
       if (controls.get(article) !== control) {
-        progress.finish("已离开帖子。");
+        progress.finish(t("contentLeftPost", "已离开帖子。"));
         return;
       }
       if (incomplete || items.length > MAX_ITEMS) {
         const count = expected > items.length
-          ? `当前读到 ${items.length} 张照片，轮播共 ${expected} 项。` : `当前读到 ${items.length} 张照片。`;
-        button.textContent = "整组未读取完整，点击重试";
-        progress.finish(`整组未读取完整。 ${count} 下载尚未开始。`);
+          ? t("contentIncompleteCountExpected", "当前读到 $1 张照片，轮播共 $2 项。", [items.length, expected])
+          : t("contentIncompleteCount", "当前读到 $1 张照片。", [items.length]);
+        button.textContent = t("contentIncompleteRetry", "整组未读取完整，点击重试");
+        progress.finish(t("contentIncompleteProgress", "整组未读取完整。 $1 下载尚未开始。", [count]));
         delay = 5400;
         return;
       }
       const selected = items;
       if (!selected.length) {
-        button.textContent = everything ? "此帖未发现可下载的照片" : "当前照片尚未识别，请重试";
+        button.textContent = everything ? t("contentNoPhotosFound", "此帖未发现可下载的照片") : t("contentPhotoUnrecognized", "当前照片尚未识别，请重试");
         progress.finish(button.textContent);
         return;
       }
@@ -294,7 +299,7 @@
       if (response?.action === "authorize-media") {
         delete button.dataset.submitting;
         button.dataset.permissionAction = "settings";
-        button.textContent = "打开媒体授权设置";
+        button.textContent = t("contentOpenMediaSettings", "打开媒体授权设置");
         button.title = response.error;
         button.disabled = false;
         return;
@@ -303,7 +308,7 @@
       if (!response || response.error) delay = 5400;
     } catch (error) {
       if (downloadNeedsRefresh(chrome.runtime, error)) offerRefresh(button);
-      else button.textContent = everything ? "读取失败，请重试" : downloadStatus(null, 1);
+      else button.textContent = everything ? t("contentReadFailedRetry", "读取失败，请重试") : downloadStatus(null, 1);
       progress.finish(button.textContent);
     } finally {
       if (button.dataset.refreshPage !== "true" && !button.dataset.permissionAction) {

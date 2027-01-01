@@ -1,4 +1,5 @@
 globalThis.PhotoPocketReveal = (() => {
+  const t = (key, fallback, subs) => globalThis.PhotoPocketI18n ? PhotoPocketI18n.t(key, fallback, subs) : (subs === undefined ? fallback : String(fallback).replace(/\$(\d+)/g, (_, i) => (Array.isArray(subs) ? subs : [subs])[Number(i) - 1] ?? ""));
   const MEDIA_URL = "^https://[^/]+\\.(?:cdninstagram\\.com|fbcdn\\.net)/";
 
   function own({ id, byExtensionId, state, exists }) {
@@ -56,18 +57,18 @@ globalThis.PhotoPocketReveal = (() => {
 
   // Short, readable description of where files went, for status text.
   function describe(result) {
-    if (!result?.ok) return "无法打开下载文件夹，可点「下载记录」查看。";
+    if (!result?.ok) return t("revealFailed", "无法打开下载文件夹，可点「下载记录」查看。");
     if (result.action === "directory") {
       if (result.path) {
-        return `最后保存：${result.path}（自选文件夹无法由浏览器直接唤起访达，可复制路径在访达按 ⌘⇧G 打开）`;
+        return t("revealDirLastPath", "最后保存：$1（自选文件夹无法由浏览器直接唤起访达，可复制路径在访达按 ⌘⇧G 打开）", [result.path]);
       }
       if (result.folder) {
-        return `文件已写入自选文件夹「${result.folder}」，Chrome 无法直接打开它，请在访达或资源管理器中打开。`;
+        return t("revealDirNamed", "文件已写入自选文件夹「$1」，Chrome 无法直接打开它，请在访达或资源管理器中打开。", [result.folder]);
       }
-      return "文件已写入授权的本地文件夹，Chrome 无法直接打开它，请在访达或资源管理器中打开。";
+      return t("revealDirGeneric", "文件已写入授权的本地文件夹，Chrome 无法直接打开它，请在访达或资源管理器中打开。");
     }
-    if (result.action === "default") return "已打开 Chrome 默认下载文件夹。";
-    return result.folder ? `已打开文件夹：${result.folder}` : "已请求系统打开下载文件夹。";
+    if (result.action === "default") return t("revealOpenedDefault", "已打开 Chrome 默认下载文件夹。");
+    return result.folder ? t("revealOpenedFolder", "已打开文件夹：$1", [result.folder]) : t("revealRequestedOpen", "已请求系统打开下载文件夹。");
   }
 
   return { reveal, history, describe, folderOf, latest };

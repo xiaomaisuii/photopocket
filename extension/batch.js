@@ -1,4 +1,6 @@
 (() => {
+  const t = (key, fallback, subs) => globalThis.PhotoPocketI18n ? PhotoPocketI18n.t(key, fallback, subs) : (subs === undefined ? fallback : String(fallback).replace(/\$(\d+)/g, (_, i) => (Array.isArray(subs) ? subs : [subs])[Number(i) - 1] ?? ""));
+  globalThis.PhotoPocketI18n?.apply();
   const { parse } = PhotoPocketLinkImport;
   const { readBatchPostData } = PhotoPocketMediaSources;
   const { postReport } = PhotoPocketProfileJob;
@@ -16,12 +18,12 @@
   const importFeedback = get("import-feedback");
   const error = get("task-error");
   const actionErrors = {
-    restore: "无法读取上次任务，请重新打开此页。",
-    start: "无法启动任务，请重试。",
-    pause: "无法暂停任务，请重试。",
-    resume: "无法继续任务，请重试。",
-    retry: "无法重试失败项，请重试。",
-    cancel: "无法取消任务，请重试。"
+    restore: t("batchErrRestore", "无法读取上次任务，请重新打开此页。"),
+    start: t("batchErrStart", "无法启动任务，请重试。"),
+    pause: t("batchErrPause", "无法暂停任务，请重试。"),
+    resume: t("batchErrResume", "无法继续任务，请重试。"),
+    retry: t("batchErrRetry", "无法重试失败项，请重试。"),
+    cancel: t("batchErrCancel", "无法取消任务，请重试。")
   };
 
   let state = { status: "idle", cursor: 0, total: 0, totals: {}, failures: 0 };
@@ -52,10 +54,12 @@
     const size = draft.entries.length;
     fields.disabled = !ready || active || busy || importing;
     start.disabled = fields.disabled || size === 0 || size > MAX_ENTRIES;
-    const details = [active && !size ? `本次任务已提交 ${state.total} 条链接` : `${size} 条有效链接`];
-    if (draft.duplicates) details.push(`${draft.duplicates} 条重复`);
-    if (draft.invalid) details.push(`${draft.invalid} 条无法识别`);
-    if (size > MAX_ENTRIES) details.push(`每个任务最多 ${MAX_ENTRIES} 条`);
+    const details = [active && !size
+      ? t("batchSubmittedLinksCount", "本次任务已提交 $1 条链接", [state.total])
+      : t("batchValidLinksCount", "$1 条有效链接", [size])];
+    if (draft.duplicates) details.push(t("batchDuplicateLinksCount", "$1 条重复", [draft.duplicates]));
+    if (draft.invalid) details.push(t("batchInvalidLinksCount", "$1 条无法识别", [draft.invalid]));
+    if (size > MAX_ENTRIES) details.push(t("batchMaxLinksError", "每个任务最多 $1 条", [MAX_ENTRIES]));
     count.textContent = details.join(" · ");
     if (ready) renderTask(state, busy || importing);
   }
@@ -73,7 +77,7 @@
         await chrome.tabs.create({ url: chrome.runtime.getURL("options.html#save-location") });
       }
     } catch {
-      showError("无法打开下载文件夹，可在 Chrome 下载记录查看。");
+      showError(t("revealFailed", "无法打开下载文件夹，可点「下载记录」查看。"));
     }
   }
 
@@ -87,7 +91,7 @@
       if (action === "restore") ready = true;
     } catch (failure) {
       showError(failure?.message || actionErrors[action]);
-      if (action === "restore") get("batch-task").querySelector("[data-batch-status]").textContent = "读取失败";
+      if (action === "restore") get("batch-task").querySelector("[data-batch-status]").textContent = t("batchReadFailed", "读取失败");
     } finally {
       busy = false;
       render();
@@ -107,11 +111,11 @@
     if (!file) return;
     importFeedback.hidden = false;
     if (!/\.(txt|csv)$/i.test(file.name)) {
-      importFeedback.textContent = "请选择 TXT 或 CSV 文件。";
+      importFeedback.textContent = t("batchImportWrongType", "请选择 TXT 或 CSV 文件。");
       return;
     }
     importing = true;
-    importFeedback.textContent = "正在读取文件…";
+    importFeedback.textContent = t("batchImportReading", "正在读取文件…");
     render();
     try {
       const imported = parse(await file.text(), { csv: /\.csv$/i.test(file.name) });
@@ -119,14 +123,14 @@
       const added = imported.entries.filter(({ code }) => !existing.has(code));
       const urls = added.map(({ code, kind }) => `https://www.instagram.com/${kind === "reel" ? "reel" : "p"}/${code}/`);
       if (urls.length) text.value = [text.value.trimEnd(), ...urls].filter(Boolean).join("\n");
-      const details = [`已导入 ${added.length} 条链接`];
+      const details = [t("batchImportAdded", "已导入 $1 条链接", [added.length])];
       const duplicates = imported.duplicates + imported.entries.length - added.length;
-      if (duplicates) details.push(`忽略 ${duplicates} 条重复链接`);
-      if (imported.invalid) details.push(`${imported.invalid} 条无法识别`);
+      if (duplicates) details.push(t("batchImportIgnoredDup", "忽略 $1 条重复链接", [duplicates]));
+      if (imported.invalid) details.push(t("batchInvalidLinksCount", "$1 条无法识别", [imported.invalid]));
       importFeedback.textContent = details.join(" · ");
       updateDraft();
     } catch {
-      importFeedback.textContent = "无法读取文件，请选择 UTF-8 编码的 TXT 或 CSV 文件。";
+      importFeedback.textContent = t("batchImportReadError", "无法读取文件，请选择 UTF-8 编码的 TXT 或 CSV 文件。");
     } finally {
       importing = false;
       render();

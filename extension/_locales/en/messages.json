@@ -1,0 +1,1139 @@
+{
+  "actionCancelTask": {
+    "message": "Cancel task"
+  },
+  "actionClose": {
+    "message": "Close"
+  },
+  "actionCopied": {
+    "message": "Copied"
+  },
+  "actionCopyDir": {
+    "message": "Copy folder"
+  },
+  "actionCopyPath": {
+    "message": "Copy path"
+  },
+  "actionDownloadHistory": {
+    "message": "Downloads"
+  },
+  "actionPause": {
+    "message": "Pause"
+  },
+  "actionResume": {
+    "message": "Resume"
+  },
+  "actionRetryAfterGrant": {
+    "message": "Retry after granting access"
+  },
+  "actionSetAbsolutePath": {
+    "message": "Set full path"
+  },
+  "actionShowInFolder": {
+    "message": "Show in folder"
+  },
+  "archivePageTitle": {
+    "message": "PhotoPocket ZIP Builder"
+  },
+  "batchDuplicateLinksCount": {
+    "message": "$1 duplicates"
+  },
+  "batchErrCancel": {
+    "message": "Could not cancel the task. Please try again."
+  },
+  "batchErrPause": {
+    "message": "Could not pause the task. Please try again."
+  },
+  "batchErrRestore": {
+    "message": "Could not load the previous task. Please reopen this page."
+  },
+  "batchErrResume": {
+    "message": "Could not resume the task. Please try again."
+  },
+  "batchErrRetry": {
+    "message": "Could not retry failed items. Please try again."
+  },
+  "batchErrStart": {
+    "message": "Could not start the task. Please try again."
+  },
+  "batchFormatLabel": {
+    "message": "Download format"
+  },
+  "batchHeading": {
+    "message": "Batch Link Download"
+  },
+  "batchImportAdded": {
+    "message": "Imported $1 links"
+  },
+  "batchImportIgnoredDup": {
+    "message": "Ignored $1 duplicates"
+  },
+  "batchImportLabel": {
+    "message": "Import TXT or CSV"
+  },
+  "batchImportReadError": {
+    "message": "Could not read file. Choose a UTF-8 TXT or CSV file."
+  },
+  "batchImportReading": {
+    "message": "Reading file…"
+  },
+  "batchImportWrongType": {
+    "message": "Please choose a TXT or CSV file."
+  },
+  "batchInvalidLinksCount": {
+    "message": "$1 unrecognized"
+  },
+  "batchLinksHelp": {
+    "message": "One link per line. In CSV files, links may appear in any column."
+  },
+  "batchLinksLabel": {
+    "message": "Instagram links"
+  },
+  "batchLinksProgress": {
+    "message": "Processed $1 / $2 links"
+  },
+  "batchLoadingPrevious": {
+    "message": "Loading previous task…"
+  },
+  "batchMaxLinksError": {
+    "message": "Up to $1 links per task"
+  },
+  "batchMediaLabel": {
+    "message": "Media type"
+  },
+  "batchMediaProgress": {
+    "message": "Saved $1 / $2 discovered media"
+  },
+  "batchMediaStaged": {
+    "message": "$1 awaiting ZIP"
+  },
+  "batchPageTitle": {
+    "message": "Batch Link Download · PhotoPocket"
+  },
+  "batchReadError": {
+    "message": "Could not read batch task. Refresh the page and try again."
+  },
+  "batchReadFailed": {
+    "message": "Failed to load"
+  },
+  "batchRetryFailed": {
+    "message": "Retry failed"
+  },
+  "batchStart": {
+    "message": "Start download"
+  },
+  "batchStatusCancelled": {
+    "message": "Cancelled"
+  },
+  "batchStatusComplete": {
+    "message": "Finished"
+  },
+  "batchStatusCooling": {
+    "message": "Cooling down"
+  },
+  "batchStatusIdle": {
+    "message": "Not started"
+  },
+  "batchStatusPaused": {
+    "message": "Paused"
+  },
+  "batchStatusPostsDoneDownloading": {
+    "message": "Posts processed, downloading media"
+  },
+  "batchStatusRunning": {
+    "message": "Processing"
+  },
+  "batchSubmittedLinksCount": {
+    "message": "$1 links submitted for this task"
+  },
+  "batchSubtitle": {
+    "message": "Save public or authorized Instagram posts and Reels."
+  },
+  "batchTaskHeading": {
+    "message": "Task progress"
+  },
+  "batchValidLinksCount": {
+    "message": "$1 valid links"
+  },
+  "bgDownloadError": {
+    "message": "Background downloader could not process the request. Please try again."
+  },
+  "bgMetaConnectError": {
+    "message": "Could not connect to Meta API. Try again later or choose auto-scroll in batch options."
+  },
+  "bgProfileSwitchedError": {
+    "message": "The profile changed. Please reopen the batch task on that profile."
+  },
+  "contentCollectingPhotos": {
+    "message": "Collecting photos…"
+  },
+  "contentDownloadAll": {
+    "message": "↓ Save all photos"
+  },
+  "contentDownloadAllTitle": {
+    "message": "Collect and save all photos in this post"
+  },
+  "contentDownloadSingle": {
+    "message": "↓ Save photo"
+  },
+  "contentDownloadSingleTitle": {
+    "message": "Save the currently displayed photo"
+  },
+  "contentDownloadVideo": {
+    "message": "↓ Save video"
+  },
+  "contentDownloadVideoCount": {
+    "message": "↓ Save videos ($1)"
+  },
+  "contentIncompleteCount": {
+    "message": "Read $1 photos so far."
+  },
+  "contentIncompleteCountExpected": {
+    "message": "Read $1 photos so far out of $2 items."
+  },
+  "contentIncompleteProgress": {
+    "message": "Incomplete carousel. $1 Download has not started."
+  },
+  "contentIncompleteRetry": {
+    "message": "Incomplete carousel, click to retry"
+  },
+  "contentLeftPost": {
+    "message": "Left the post."
+  },
+  "contentNoPhotoTitle": {
+    "message": "No savable photo right now"
+  },
+  "contentNoPhotosFound": {
+    "message": "No downloadable photos found in this post"
+  },
+  "contentOpenMediaSettings": {
+    "message": "Open media access settings"
+  },
+  "contentOpenSettingsFailedTitle": {
+    "message": "Could not open settings. Open them from the PhotoPocket popup."
+  },
+  "contentOpenSettingsHintTitle": {
+    "message": "Open Download Settings from the PhotoPocket popup."
+  },
+  "contentPhotoUnrecognized": {
+    "message": "Current photo not recognized. Please retry."
+  },
+  "contentPostActionsAriaLabel": {
+    "message": "Post downloads"
+  },
+  "contentPreparingDownload": {
+    "message": "Preparing download…"
+  },
+  "contentReadFailedRetry": {
+    "message": "Read failed, click to retry"
+  },
+  "contentReloadedTitle": {
+    "message": "PhotoPocket was reloaded. Refresh this page to download again."
+  },
+  "copiedAbsolutePath": {
+    "message": "Full path copied. Paste it in Finder (Cmd+Shift+G) to open."
+  },
+  "copiedDirPath": {
+    "message": "Folder path copied. Paste it in Finder (Cmd+Shift+G) to open."
+  },
+  "copiedFilePath": {
+    "message": "File path copied."
+  },
+  "copiedRelativePath": {
+    "message": "Relative path copied. Set the full path once to display absolute paths."
+  },
+  "copyFailed": {
+    "message": "Could not copy automatically. Select and copy the path above."
+  },
+  "downloadNoResponse": {
+    "message": "Download service did not respond. Please try again."
+  },
+  "extDescription": {
+    "message": "Save Instagram photos and available videos from posts, profiles, saved collections, or link lists with pause and resume."
+  },
+  "extName": {
+    "message": "PhotoPocket · Media Downloader for Instagram"
+  },
+  "formatFiles": {
+    "message": "Individual files"
+  },
+  "formatZip": {
+    "message": "ZIP archive"
+  },
+  "igRateLimitError": {
+    "message": "Instagram temporarily rate-limited requests (429)."
+  },
+  "igSignInRequiredError": {
+    "message": "Instagram requires signing in again (401). Sign in and click Resume."
+  },
+  "jobCancelledDetail": {
+    "message": "Remaining tasks cancelled. Downloads already sent to Chrome will continue."
+  },
+  "jobCooldownPaused": {
+    "message": "Instagram rate limit (429). Click Resume after $1."
+  },
+  "jobCooldownRunning": {
+    "message": "Instagram rate limit (429). Auto-resuming around $1."
+  },
+  "jobEmptyRangeError": {
+    "message": "No posts found in the selected range."
+  },
+  "jobMaxPostsError": {
+    "message": "Each task supports up to $1 posts. Please narrow your range."
+  },
+  "jobPostDateUnknown": {
+    "message": "Could not read the publish date for post $1. Retryable."
+  },
+  "jobPostIncompleteCarousel": {
+    "message": "Carousel for post $1 could not be read completely. Retryable."
+  },
+  "jobPostPreviewOnly": {
+    "message": "Only the grid preview was read for post $1."
+  },
+  "jobPostUnavailableVideo": {
+    "message": "Post $1 contains a video with no direct downloadable URL."
+  },
+  "jobPostUnreadable": {
+    "message": "Could not read downloadable media for post $1. Retryable."
+  },
+  "jobRecovered": {
+    "message": "Task recovered. You can resume from the last position."
+  },
+  "jobRepeatedRateLimit": {
+    "message": "Repeated Instagram rate limits (429). Cooldown ended; click Resume to continue."
+  },
+  "jobSaveRequestFailed": {
+    "message": "Save request failed. You can retry."
+  },
+  "listSeparator": {
+    "message": ", "
+  },
+  "mediaAll": {
+    "message": "Photos and videos"
+  },
+  "mediaPhotoOnly": {
+    "message": "Photos only"
+  },
+  "mediaTypeVideo": {
+    "message": "Video"
+  },
+  "mediaVideoOnly": {
+    "message": "Videos only"
+  },
+  "metaContinueError": {
+    "message": "Could not continue reading posts from Meta. Please try again."
+  },
+  "metaIncompleteList": {
+    "message": "Meta returned an incomplete post list. Processing the posts found so far."
+  },
+  "metaInvalidParams": {
+    "message": "Invalid Meta request parameters."
+  },
+  "metaPermissionDenied": {
+    "message": "Insufficient Meta permissions. Check app/token permissions or choose auto-scroll."
+  },
+  "metaQueryFailed": {
+    "message": "Meta query failed. Try again later or choose auto-scroll in batch options."
+  },
+  "metaRateLimited": {
+    "message": "Meta API rate limit reached. Please try again later."
+  },
+  "metaTokenExpired": {
+    "message": "Meta access token expired or invalid. Update it in PhotoPocket settings and retry."
+  },
+  "metaUnreadableList": {
+    "message": "Meta did not return a readable post list. Please try again."
+  },
+  "metricDownloading": {
+    "message": "Downloading"
+  },
+  "metricFailed": {
+    "message": "Failed"
+  },
+  "metricSaved": {
+    "message": "Saved"
+  },
+  "metricSkipped": {
+    "message": "Skipped"
+  },
+  "openDownloadFolder": {
+    "message": "Open downloads folder"
+  },
+  "openHistoryFailed": {
+    "message": "Could not open downloads. Visit chrome://downloads in the address bar."
+  },
+  "openSettingsFailed": {
+    "message": "Could not open settings. Click PhotoPocket in the toolbar → Settings."
+  },
+  "optionsBrowseDir": {
+    "message": "Browse folder…"
+  },
+  "optionsChooseDir": {
+    "message": "Choose folder…"
+  },
+  "optionsChooseDirFirst": {
+    "message": "Please choose a folder first."
+  },
+  "optionsDestDirectory": {
+    "message": "Custom folder"
+  },
+  "optionsDestDownloads": {
+    "message": "Chrome downloads folder"
+  },
+  "optionsDestinationLabel": {
+    "message": "Save location"
+  },
+  "optionsDirAccessFailed": {
+    "message": "Folder access failed. Choose a writable folder again."
+  },
+  "optionsDirBrowseFailed": {
+    "message": "Could not browse the custom folder. Check if it is still accessible."
+  },
+  "optionsDirGrantFailed": {
+    "message": "Folder authorization failed. Please reselect the folder."
+  },
+  "optionsDirPickerUnsupported": {
+    "message": "Folder picker is not supported in this browser. Use Chrome downloads instead."
+  },
+  "optionsFolderValidity": {
+    "message": "Enter a relative folder name without leading slashes or .."
+  },
+  "optionsGrantCdn": {
+    "message": "Allow cdninstagram.com"
+  },
+  "optionsGrantMedia": {
+    "message": "Allow required hosts"
+  },
+  "optionsGroupAuthor": {
+    "message": "Author"
+  },
+  "optionsGroupDate": {
+    "message": "Publish date"
+  },
+  "optionsGroupHelp": {
+    "message": "Creates up to 3 folder levels in the chosen order. Missing author/date uses an unknown folder."
+  },
+  "optionsGroupLayer": {
+    "message": "Level $1"
+  },
+  "optionsGroupNone": {
+    "message": "None"
+  },
+  "optionsGroupPost": {
+    "message": "Post"
+  },
+  "optionsGroupType": {
+    "message": "Media type"
+  },
+  "optionsHeading": {
+    "message": "PhotoPocket Download Settings"
+  },
+  "optionsInvalidRelativePath": {
+    "message": "Enter a valid relative path"
+  },
+  "optionsInvalidTemplate": {
+    "message": "Enter a valid naming template"
+  },
+  "optionsLayoutCustom": {
+    "message": "Custom grouping"
+  },
+  "optionsLayoutFlat": {
+    "message": "Put all media in one folder"
+  },
+  "optionsLayoutLabel": {
+    "message": "Folder organization"
+  },
+  "optionsLayoutPost": {
+    "message": "Group by post only"
+  },
+  "optionsLayoutProfile": {
+    "message": "Group by account and post on profiles"
+  },
+  "optionsLoadFailed": {
+    "message": "Failed to load settings. Please reopen this page."
+  },
+  "optionsLocalGranted": {
+    "message": "Write access granted for $1."
+  },
+  "optionsLocalNeedsGrant": {
+    "message": "$1 needs permission again."
+  },
+  "optionsLocalNone": {
+    "message": "No folder selected yet."
+  },
+  "optionsLocalPathHelp": {
+    "message": "Browsers cannot read a custom folder's disk path automatically. Enter it once to display and copy full file paths on completion."
+  },
+  "optionsLocalPathLabel": {
+    "message": "Local absolute folder path (optional)"
+  },
+  "optionsLocalPathPlaceholder": {
+    "message": "/Users/name/Pictures/Photos"
+  },
+  "optionsMediaAccessDesc": {
+    "message": "Required when building ZIP archives or writing to a custom folder. Granted hosts are reused automatically."
+  },
+  "optionsMediaAccessTitle": {
+    "message": "Media host permissions"
+  },
+  "optionsMediaAllGranted": {
+    "message": "All required media hosts are granted."
+  },
+  "optionsMediaCdnGranted": {
+    "message": "cdninstagram.com is granted."
+  },
+  "optionsMediaContinueGrant": {
+    "message": "Selected hosts granted. Continue granting the hosts listed above."
+  },
+  "optionsMediaGrantFailed": {
+    "message": "Host authorization failed. Please try again."
+  },
+  "optionsMediaNotAllGranted": {
+    "message": "Not all requested hosts were granted."
+  },
+  "optionsMediaPendingCount": {
+    "message": "$1 media host(s) still need permission."
+  },
+  "optionsMediaReturnRetry": {
+    "message": "You can return to Instagram and retry."
+  },
+  "optionsMetaAccountLabel": {
+    "message": "Querying Professional Account ID"
+  },
+  "optionsMetaCheckCreds": {
+    "message": "Check the professional account ID and access token."
+  },
+  "optionsMetaClear": {
+    "message": "Clear credentials"
+  },
+  "optionsMetaClearFailed": {
+    "message": "Could not clear Meta settings. Please try again."
+  },
+  "optionsMetaConnect": {
+    "message": "Authorize & save"
+  },
+  "optionsMetaDesc": {
+    "message": "When connected, batch downloads prefer Meta Business Discovery for business/creator profiles. Credentials stay in this Chrome session only. "
+  },
+  "optionsMetaDocLink": {
+    "message": "Meta API & permission guide ↗"
+  },
+  "optionsMetaNotGranted": {
+    "message": "Meta host permission was not granted."
+  },
+  "optionsMetaReadFailed": {
+    "message": "Could not read Meta settings. Please try again."
+  },
+  "optionsMetaRegrant": {
+    "message": "Credentials saved. Please re-authorize the Meta host."
+  },
+  "optionsMetaSaveFailed": {
+    "message": "Could not save Meta settings. Please try again."
+  },
+  "optionsMetaSaved": {
+    "message": "Credentials saved. Permissions and token are checked on the first query."
+  },
+  "optionsMetaTitle": {
+    "message": "Meta Professional Account API"
+  },
+  "optionsMetaTokenLabel": {
+    "message": "Facebook User Access Token"
+  },
+  "optionsMetaUnconfigured": {
+    "message": "Meta not configured. Full downloads will auto-scroll the current Instagram page."
+  },
+  "optionsNamingLabel": {
+    "message": "File naming"
+  },
+  "optionsNamingOriginal": {
+    "message": "Keep original filename"
+  },
+  "optionsNamingPrefixed": {
+    "message": "Post code + original filename"
+  },
+  "optionsNamingSequence": {
+    "message": "Post code + 3-digit index"
+  },
+  "optionsNamingTemplate": {
+    "message": "Custom template"
+  },
+  "optionsOpenChromeDownloads": {
+    "message": "Open Chrome download settings ↗"
+  },
+  "optionsPageTitle": {
+    "message": "Settings · PhotoPocket"
+  },
+  "optionsPreviewLabel": {
+    "message": "Profile batch download preview"
+  },
+  "optionsRegrantDir": {
+    "message": "Re-authorize folder"
+  },
+  "optionsSaveBtn": {
+    "message": "Save settings"
+  },
+  "optionsSaveFailed": {
+    "message": "Failed to save settings. Please try again."
+  },
+  "optionsSaved": {
+    "message": "Settings saved."
+  },
+  "optionsShowSavedPathHelp": {
+    "message": "When enabled, the completion card displays the last saved file path with a copy button."
+  },
+  "optionsShowSavedPathLabel": {
+    "message": "Show saved path on completion card"
+  },
+  "optionsSubfolderHelp": {
+    "message": "Use / for nested folders. Leave blank to save directly to the selected location."
+  },
+  "optionsSubfolderLabel": {
+    "message": "Download subfolder"
+  },
+  "optionsTemplateHelp": {
+    "message": "Tokens: {author}, {date}, {time}, {downloadTime} (UTC), {type}, {mediaId}, {code}, {index}, {name}. Extension is added automatically. Missing media ID falls back to post code."
+  },
+  "optionsTemplateLabel": {
+    "message": "Naming template"
+  },
+  "optionsTemplateValidity": {
+    "message": "Check template tokens. Filenames cannot contain slashes or invalid path characters."
+  },
+  "outputChromeQueueFailed": {
+    "message": "Some files could not be added to Chrome Downloads. Please try again."
+  },
+  "outputDirAccessError": {
+    "message": "Your custom folder needs permission again. Re-authorize it in PhotoPocket settings and retry."
+  },
+  "outputExpiredMediaLink": {
+    "message": "A media link expired. Refresh Instagram, reselect, and pack again."
+  },
+  "outputFetchMediaFailed": {
+    "message": "Failed to fetch media. Check your network and host permissions, then refresh and retry."
+  },
+  "outputInvalidFilePath": {
+    "message": "Invalid file path."
+  },
+  "outputInvalidMediaLink": {
+    "message": "Invalid media URL. Refresh Instagram and try again."
+  },
+  "outputLocalWriteFailed": {
+    "message": "Failed to save to folder. Check permissions, free space, and file size, then retry."
+  },
+  "outputMediaAccessError": {
+    "message": "Grant access to the required media hosts in PhotoPocket settings, then retry."
+  },
+  "outputMediaLinkUnavailable": {
+    "message": "Instagram media URL is unavailable. Refresh the post and try again."
+  },
+  "outputNoSavableMedia": {
+    "message": "No savable Instagram media found."
+  },
+  "outputPartialInvalidLinks": {
+    "message": "Some media URLs were invalid. Refresh Instagram and try again."
+  },
+  "outputSaveFailed": {
+    "message": "Save failed. Check your settings and try again."
+  },
+  "outputTooManyDuplicates": {
+    "message": "Too many duplicate filenames. Adjust your naming setting and retry."
+  },
+  "outputZipCreateFailed": {
+    "message": "Failed to create ZIP file. Please try again."
+  },
+  "outputZipInterrupted": {
+    "message": "ZIP packaging was interrupted. Please try again."
+  },
+  "outputZipLimitError": {
+    "message": "A single ZIP supports up to 200 files. Please split into smaller batches."
+  },
+  "popupBatchLinks": {
+    "message": "Batch links"
+  },
+  "popupCarouselHint": {
+    "message": "Media will keep being collected as you browse carousels."
+  },
+  "popupChromePathHint": {
+    "message": "Save location follows your Chrome download settings."
+  },
+  "popupCurrentMedia": {
+    "message": "Media on this page"
+  },
+  "popupCurrentMediaCount": {
+    "message": "Media on this page · $1"
+  },
+  "popupDeselectAll": {
+    "message": "Deselect all"
+  },
+  "popupDownloadSelected": {
+    "message": "Download selected"
+  },
+  "popupDownloadSelectedCount": {
+    "message": "Download selected ($1)"
+  },
+  "popupDownloadZip": {
+    "message": "Save as ZIP"
+  },
+  "popupGalleryLabel": {
+    "message": "Downloadable media"
+  },
+  "popupGridPreviewHint": {
+    "message": "Grid items save preview images. Open a post for larger versions."
+  },
+  "popupInitialStatus": {
+    "message": "Photos will keep being collected as you browse carousels."
+  },
+  "popupLimit": {
+    "message": "Showing the 200 most recently collected items."
+  },
+  "popupMediaAccessBtn": {
+    "message": "Media access"
+  },
+  "popupNoMediaCopy": {
+    "message": "Open a post or scroll the page, then rescan."
+  },
+  "popupNoMediaTitle": {
+    "message": "No media found yet"
+  },
+  "popupOpenFolderError": {
+    "message": "Could not open the downloads folder. Please try again."
+  },
+  "popupOpenIgCopy": {
+    "message": "Browse a post or profile, then click PhotoPocket."
+  },
+  "popupOpenIgTitle": {
+    "message": "Open Instagram to start"
+  },
+  "popupOpenInstagram": {
+    "message": "Open Instagram ↗"
+  },
+  "popupPackingZip": {
+    "message": "Packaging $1 items…"
+  },
+  "popupPreviewAlt": {
+    "message": "Preview $1"
+  },
+  "popupProcessedWithFailures": {
+    "message": "Processed $1 items, $2 failed. You can retry."
+  },
+  "popupProcessingMedia": {
+    "message": "Processing $1 items…"
+  },
+  "popupRefresh": {
+    "message": "Rescan"
+  },
+  "popupReloadTabHint": {
+    "message": "Tabs opened before enabling the extension need to be refreshed once."
+  },
+  "popupSavedCount": {
+    "message": "Saved $1 items."
+  },
+  "popupScanErrorCopy": {
+    "message": "If Instagram is already open, refresh the tab and try again."
+  },
+  "popupScanErrorTitle": {
+    "message": "Unable to scan"
+  },
+  "popupScanResults": {
+    "message": "Scan results"
+  },
+  "popupScanning": {
+    "message": "Scanning…"
+  },
+  "popupScanningCopy": {
+    "message": "Looking for photos loaded on the current page."
+  },
+  "popupScanningStatus": {
+    "message": "Scanning current page…"
+  },
+  "popupSelectAll": {
+    "message": "Select all"
+  },
+  "popupSelectPhotoIndex": {
+    "message": "Select photo $1"
+  },
+  "popupSelectVideoIndex": {
+    "message": "Select video $1"
+  },
+  "popupSettings": {
+    "message": "Settings"
+  },
+  "popupStoryHint": {
+    "message": "Step through the story to collect items already shown."
+  },
+  "popupStreamVideoHint": {
+    "message": "Some videos are streaming-only and cannot be saved directly."
+  },
+  "popupSubmitFailed": {
+    "message": "Download was not submitted. Rescan and try again."
+  },
+  "popupSubmittedCount": {
+    "message": "Submitted $1 items. Check Chrome Downloads."
+  },
+  "popupSubtitle": {
+    "message": "Instagram Media Downloader"
+  },
+  "popupThumbnailSuffix": {
+    "message": " (grid preview)"
+  },
+  "popupTitle": {
+    "message": "PhotoPocket"
+  },
+  "profileAutoLoadDownload": {
+    "message": "Auto-load & download"
+  },
+  "profileAutoLoadFailed": {
+    "message": "Auto-load failed. Please try again."
+  },
+  "profileAutoTitleOther": {
+    "message": "Auto-scroll to collect posts, then return to original position"
+  },
+  "profileAutoTitleProfile": {
+    "message": "Prefer Meta API for professional accounts; otherwise auto-scroll this page"
+  },
+  "profileBatchError": {
+    "message": "Batch task encountered an error."
+  },
+  "profileBatchOptions": {
+    "message": "Batch options"
+  },
+  "profileCardDownload": {
+    "message": "↓ Save post"
+  },
+  "profileCardDownloadAria": {
+    "message": "Save photos from this post"
+  },
+  "profileDownloadAllPhotos": {
+    "message": "↓ Download all photos"
+  },
+  "profileDownloadFailedRetry": {
+    "message": "Failed, retry"
+  },
+  "profileDownloadLoadedPhotos": {
+    "message": "↓ Download loaded photos"
+  },
+  "profileDownloadLoadedReels": {
+    "message": "↓ Download loaded Reels"
+  },
+  "profileDownloadSaved": {
+    "message": "↓ Download saved collection"
+  },
+  "profileDownloadSelectedPosts": {
+    "message": "Download selected posts"
+  },
+  "profileFoundPostsCount": {
+    "message": "Found $1 posts"
+  },
+  "profileItemIndex": {
+    "message": "Item $1"
+  },
+  "profileLeftProfile": {
+    "message": "Left the profile."
+  },
+  "profileLimitReachedNote": {
+    "message": "Reached the task limit of $1 posts."
+  },
+  "profileLoadStopped": {
+    "message": "Loading stopped. Download not started."
+  },
+  "profileLoadStoppedCount": {
+    "message": "Loading stopped · Found $1 posts. Download not started."
+  },
+  "profileLoadingAriaLabel": {
+    "message": "Loading profile posts"
+  },
+  "profileLoadingMeta": {
+    "message": "Loading via Meta API"
+  },
+  "profileLoadingScroll": {
+    "message": "Auto-scrolling"
+  },
+  "profileMediaAccessHint": {
+    "message": "Grant access in PhotoPocket settings."
+  },
+  "profileMediaCounters": {
+    "message": "Saved $1 · Downloading $2 · Failed $3 · Skipped $4"
+  },
+  "profileMediaProgressAriaLabel": {
+    "message": "Discovered media progress"
+  },
+  "profileMetaNoData": {
+    "message": "Meta returned no data for this profile; loading via webpage."
+  },
+  "profileMetaNotConnected": {
+    "message": "Meta not connected; loading via webpage."
+  },
+  "profileMetaSourceNote": {
+    "message": "Post list loaded from Meta API."
+  },
+  "profileMetaUnconfigured": {
+    "message": "Reconnect Meta in PhotoPocket settings to continue this task."
+  },
+  "profileMetaUnsupported": {
+    "message": "Meta cannot read this profile right now. Task paused."
+  },
+  "profileNoGridError": {
+    "message": "No loadable post grid on this page."
+  },
+  "profileNoPhotosInPost": {
+    "message": "No downloadable photos found in this post."
+  },
+  "profileNoPhotosShort": {
+    "message": "No photos"
+  },
+  "profileNoPostsInDateRange": {
+    "message": "No posts within the selected date range."
+  },
+  "profileNoPostsYet": {
+    "message": "No posts available on this profile yet."
+  },
+  "profileOpeningMediaSettings": {
+    "message": "Opening media access settings"
+  },
+  "profileOptFiles": {
+    "message": "Save individual files"
+  },
+  "profileOptFormat": {
+    "message": "Format"
+  },
+  "profileOptFromDate": {
+    "message": "Earliest date"
+  },
+  "profileOptFromIndex": {
+    "message": "Start index"
+  },
+  "profileOptLoadMode": {
+    "message": "Loading mode"
+  },
+  "profileOptManual": {
+    "message": "Pick posts manually after loading"
+  },
+  "profileOptMedia": {
+    "message": "Media"
+  },
+  "profileOptModeAuto": {
+    "message": "Auto (prefer Meta API)"
+  },
+  "profileOptModeLoaded": {
+    "message": "Loaded posts only"
+  },
+  "profileOptModeScroll": {
+    "message": "Auto-scroll current page"
+  },
+  "profileOptPhotosOnly": {
+    "message": "Photos only"
+  },
+  "profileOptStart": {
+    "message": "Start"
+  },
+  "profileOptToDate": {
+    "message": "Latest date"
+  },
+  "profileOptToIndex": {
+    "message": "End index"
+  },
+  "profileOptVideosOnly": {
+    "message": "Videos only"
+  },
+  "profileOptZip": {
+    "message": "Batch ZIP archives"
+  },
+  "profileOptionsTitle": {
+    "message": "Batch options"
+  },
+  "profileOwnerHeading": {
+    "message": "PhotoPocket · @$1"
+  },
+  "profilePanelAriaLabel": {
+    "message": "PhotoPocket batch download"
+  },
+  "profilePartialLabel": {
+    "message": "$1 · Partial"
+  },
+  "profilePartialSavedTag": {
+    "message": "Only read photos saved"
+  },
+  "profilePartialTitle": {
+    "message": "$1 Some photos in this post may not have been read."
+  },
+  "profilePostsNeedRetry": {
+    "message": "$1 post(s) need retry"
+  },
+  "profilePostsProgressSentence": {
+    "message": "$1 $2 / $3 posts."
+  },
+  "profilePreviewHint": {
+    "message": "Only the grid preview was read. Open the post to download more photos."
+  },
+  "profilePreviewSaved": {
+    "message": "Preview saved"
+  },
+  "profilePreviewSubmitted": {
+    "message": "Preview submitted"
+  },
+  "profilePreviewTag": {
+    "message": "Grid preview"
+  },
+  "profileProgressAriaLabel": {
+    "message": "Processed posts"
+  },
+  "profileReading": {
+    "message": "Reading…"
+  },
+  "profileReadingPostTitle": {
+    "message": "Reading photos from this post"
+  },
+  "profileRefreshPage": {
+    "message": "Refresh page"
+  },
+  "profileRetryAfterGrant": {
+    "message": "Retry after granting"
+  },
+  "profileRetryFailed": {
+    "message": "Retry failed"
+  },
+  "profileSavedHeading": {
+    "message": "PhotoPocket · Saved"
+  },
+  "profileScrollStalledNote": {
+    "message": "Timed out waiting for more posts. Processing posts found so far."
+  },
+  "profileSelectAtLeastOne": {
+    "message": "Select at least one post."
+  },
+  "profileSelectTitle": {
+    "message": "Select posts to save"
+  },
+  "profileStatusComplete": {
+    "message": "Processed"
+  },
+  "profileStopLoading": {
+    "message": "Stop loading"
+  },
+  "profileStoppingLoad": {
+    "message": "Stopping…"
+  },
+  "profileSubmitPostError": {
+    "message": "Could not submit photos for this post."
+  },
+  "progressActiveCount": {
+    "message": "$1 downloading"
+  },
+  "progressAriaLabel": {
+    "message": "PhotoPocket download progress"
+  },
+  "progressLastSaved": {
+    "message": "Last saved: $1"
+  },
+  "progressReadInterrupted": {
+    "message": "Progress tracking interrupted. Check Chrome Downloads."
+  },
+  "progressSavedSummary": {
+    "message": "Saved $1/$2"
+  },
+  "progressSubmittedViewHistory": {
+    "message": "Download submitted. Check Chrome Downloads."
+  },
+  "rangeOrderError": {
+    "message": "The end of the range must be greater than or equal to the start."
+  },
+  "reloadPageRetry": {
+    "message": "Click to refresh and retry"
+  },
+  "revealDirGeneric": {
+    "message": "Files were written to your authorized local folder. Chrome cannot open it directly; please open it in Finder or File Explorer."
+  },
+  "revealDirLastPath": {
+    "message": "Last saved: $1 (Browsers cannot open a custom local folder directly; copy the path and press Cmd+Shift+G in Finder)"
+  },
+  "revealDirNamed": {
+    "message": "Files were written to custom folder \"$1\". Chrome cannot open it directly; please open it in Finder or File Explorer."
+  },
+  "revealFailed": {
+    "message": "Could not open the downloads folder. Check Chrome Downloads."
+  },
+  "revealOpenedDefault": {
+    "message": "Opened Chrome's default downloads folder."
+  },
+  "revealOpenedFolder": {
+    "message": "Opened folder: $1"
+  },
+  "revealRequestedOpen": {
+    "message": "Requested the system to open the downloads folder."
+  },
+  "sentenceEnd": {
+    "message": "."
+  },
+  "statusFailedCount": {
+    "message": "$1 failed"
+  },
+  "statusLoadingCarousel": {
+    "message": "Loading full carousel in background…"
+  },
+  "statusOpening": {
+    "message": "Opening…"
+  },
+  "statusQueuedCount": {
+    "message": "$1 queued"
+  },
+  "statusReadingPostPhotos": {
+    "message": "Reading photos from this post…"
+  },
+  "statusSavedCount": {
+    "message": "$1 saved"
+  },
+  "statusSubmitting": {
+    "message": "Submitting…"
+  },
+  "storyControlsAriaLabel": {
+    "message": "PhotoPocket Story downloads"
+  },
+  "storyDownloadCurrent": {
+    "message": "↓ Save current story"
+  },
+  "storyDownloadCurrentHighlight": {
+    "message": "↓ Save current highlight"
+  },
+  "storyDownloadGroup": {
+    "message": "↓ Save viewed stories ($1)"
+  },
+  "storyDownloadGroupHighlight": {
+    "message": "↓ Save viewed highlights ($1)"
+  },
+  "storyPreparing": {
+    "message": "Preparing story download…"
+  },
+  "storySubmitFailed": {
+    "message": "Download was not submitted. Please retry."
+  },
+  "transferPanelAriaLabel": {
+    "message": "PhotoPocket downloads"
+  },
+  "videoNoDirectUrl": {
+    "message": "No direct downloadable URL for this video"
+  },
+  "zipBusyError": {
+    "message": "Another ZIP is already being built or downloaded. Please try again shortly."
+  },
+  "zipInvalidListError": {
+    "message": "Invalid ZIP file list. Please reselect your media."
+  },
+  "zipInvalidPathError": {
+    "message": "The ZIP contains an invalid or duplicate file path."
+  },
+  "zipMaxBytesError": {
+    "message": "A single ZIP supports up to 128 MiB of media. Please split into smaller batches."
+  },
+  "zipMaxEntriesError": {
+    "message": "A single ZIP supports up to 200 files."
+  },
+  "zipReadTimeoutError": {
+    "message": "Timed out while reading media. Try fewer files."
+  },
+  "zipSaveFailedError": {
+    "message": "ZIP save failed. Check your download settings and try again."
+  },
+  "zipTimeoutError": {
+    "message": "Packaging timed out. Try fewer files."
+  }
+}
